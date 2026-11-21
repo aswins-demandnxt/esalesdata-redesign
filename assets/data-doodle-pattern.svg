@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="320" viewBox="0 0 440 320" fill="none">
+  <g stroke="#7F1020" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- database -->
+    <g transform="translate(28 30)">
+      <ellipse cx="24" cy="8" rx="22" ry="8"/>
+      <path d="M2 8v32c0 4.4 9.8 8 22 8s22-3.6 22-8V8"/>
+      <path d="M2 24c0 4.4 9.8 8 22 8s22-3.6 22-8"/>
+    </g>
+
+    <!-- verified record -->
+    <g transform="translate(188 20)">
+      <rect x="0" y="0" width="46" height="56" rx="6"/>
+      <path d="M11 14h24M11 24h16M11 34h12"/>
+      <circle cx="35" cy="42" r="10" fill="#F7E7E2"/>
+      <path d="m30.5 42 3.2 3.2 6-7"/>
+    </g>
+
+    <!-- connected data nodes -->
+    <g transform="translate(332 30)">
+      <path d="m10 33 28-21 30 25-24 23-34-27Z"/>
+      <circle cx="10" cy="33" r="5" fill="#F7E7E2"/>
+      <circle cx="38" cy="12" r="5" fill="#F7E7E2"/>
+      <circle cx="68" cy="37" r="5" fill="#F7E7E2"/>
+      <circle cx="44" cy="60" r="5" fill="#F7E7E2"/>
+    </g>
+
+    <!-- search -->
+    <g transform="translate(108 104)">
+      <circle cx="20" cy="20" r="16"/>
+      <path d="m32 32 15 15M14 15h12M14 21h8"/>
+    </g>
+
+    <!-- bar chart -->
+    <g transform="translate(263 105)">
+      <path d="M2 54h61M8 48V31h10v17M27 48V19h10v29M46 48V6h10v42"/>
+      <path d="m9 22 17-11 14 5L57 2" stroke-dasharray="3 5"/>
+    </g>
+
+    <!-- spreadsheet -->
+    <g transform="translate(24 205)">
+      <rect x="0" y="0" width="66" height="50" rx="5"/>
+      <path d="M0 14h66M18 14v36M43 14v36M18 27h48M18 39h48"/>
+      <circle cx="9" cy="7" r="2" fill="#7F1020" stroke="none"/>
+    </g>
+
+    <!-- cloud data transfer -->
+    <g transform="translate(170 215)">
+      <path d="M13 38h43a13 13 0 0 0 1.5-25.9A20 20 0 0 0 20 13.5 12.5 12.5 0 0 0 13 38Z"/>
+      <path d="M35 18v28m0-28-7 7m7-7 7 7"/>
+    </g>
+
+    <!-- target audience -->
+    <g transform="translate(337 210)">
+      <circle cx="31" cy="25" r="22"/>
+      <circle cx="31" cy="25" r="11"/>
+      <circle cx="31" cy="25" r="3" fill="#7F1020"/>
+      <path d="m48 8 14-7-6 14-8-7Zm0 0L31 25"/>
+    </g>
+
+    <!-- small ambient marks -->
+    <path d="M112 30h16M120 22v16M284 50l7 7 12-15M76 146h13M82.5 139v14M390 142h22M401 131v22"/>
+    <path d="M152 284c7-8 17-8 24 0s17 8 24 0M265 276h28" stroke-dasharray="2 6"/>
+    <circle cx="236" cy="154" r="4"/>
+    <circle cx="415" cy="286" r="4"/>
+    <circle cx="120" cy="285" r="3" fill="#7F1020"/>
+  </g>
+</svg>
