@@ -4125,3 +4125,309 @@ h3 {
 .req-builder__k {
   font-family: "Familjen Grotesk", sans-serif;
 }
+
+/* ==========================================================================
+   Shared vertical rhythm and above-the-fold hero layout
+   ========================================================================== */
+:root {
+  --nav-height: 76px;
+  --section-pad: clamp(48px, 5.6vw, 80px);
+  --section-heading-gap: clamp(24px, 3vw, 40px);
+  --hero-column-gap: clamp(32px, 4vw, 56px);
+  --hero-inline-pad: clamp(20px, 3vh, 40px);
+  --builder-max: 560px;
+  --builder-pad: 18px;
+  --builder-gap: 10px;
+  --builder-radius: var(--radius-lg);
+}
+
+/* One shared section rhythm across both pages */
+.section,
+.industry-index-section,
+.industry-quality-section.delivery-format-section,
+.industries-faq,
+.contact-section {
+  padding-block: var(--section-pad);
+}
+
+.section-heading {
+  margin-bottom: var(--section-heading-gap);
+}
+
+.industry-catalog,
+.delivery-format-layout,
+.industries-page-hero .specification-board {
+  margin-top: var(--section-heading-gap);
+}
+
+.industry-quality-heading {
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.industry-quality-heading p {
+  padding-top: 0;
+  margin-top: 0;
+  align-self: end;
+}
+
+/* Landing hero: two columns, complete above the fold */
+.hero {
+  box-sizing: content-box;
+  min-height: calc(100svh - var(--nav-height));
+  padding: var(--nav-height) 0 0;
+  display: flex;
+  align-items: center;
+  background: var(--peach);
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  align-items: center;
+  gap: var(--hero-column-gap);
+  padding-block: var(--hero-inline-pad);
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-copy h1 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(2.85rem, 4vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.hero-summary-text {
+  max-width: 46ch;
+  margin: clamp(16px, 2.2vh, 24px) 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.hero-copy .hero-actions {
+  margin-top: clamp(18px, 2.6vh, 28px);
+}
+
+.hero .hero-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin: clamp(20px, 2.8vh, 32px) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.hero .hero-stats div {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  text-align: left;
+}
+
+.hero .hero-stats dt {
+  padding: 0;
+  color: var(--red-800);
+  font-size: clamp(1.25rem, 1.7vw, 1.6rem);
+  line-height: 1;
+}
+
+.hero .hero-stats dd {
+  max-width: none;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 10px;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-visual {
+  display: flex;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.hero-visual .req-builder {
+  width: 100%;
+  max-width: var(--builder-max);
+  margin-inline: 0;
+}
+
+/* Compact requirement builder for the hero */
+.hero-visual .req-builder__card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  border-radius: var(--builder-radius);
+}
+
+.hero-visual .req-builder__filters {
+  padding: var(--builder-pad);
+  gap: 12px;
+}
+
+.hero-visual .req-builder__group-label {
+  margin-bottom: 5px;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.hero-visual .req-builder__chips {
+  gap: 6px;
+}
+
+.hero-visual .req-builder__chip {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.hero-visual .req-builder__chip.is-on {
+  padding-left: 8px;
+}
+
+.hero-visual .req-builder__chip.is-on::before {
+  width: 12px;
+  height: 12px;
+}
+
+.hero-visual .req-builder__result {
+  padding: var(--builder-pad);
+  gap: var(--builder-gap);
+}
+
+.hero-visual .req-builder__k {
+  font-size: 11px;
+}
+
+.hero-visual .req-builder__stage {
+  font-size: clamp(22px, 2.1vw, 28px);
+}
+
+.hero-visual .req-builder__grid {
+  gap: 4px;
+}
+
+.hero-visual .req-builder__tray {
+  min-height: 116px;
+}
+
+.hero-visual .req-builder__note {
+  font-size: 12px;
+}
+
+.hero-visual .req-builder__rows {
+  gap: 6px;
+}
+
+.hero-visual .req-builder__row {
+  padding: 8px 10px;
+  gap: 8px;
+  border-radius: 9px;
+}
+
+.hero-visual .req-builder__row b {
+  width: 26px;
+  height: 26px;
+}
+
+.hero-visual .req-builder__row s {
+  height: 6px;
+  margin-bottom: 4px;
+}
+
+.hero-visual .req-builder__row small {
+  font-size: 11px;
+}
+
+.hero-visual .req-builder__row em {
+  padding: 3px 7px;
+  font-size: 10px;
+}
+
+.hero-visual .req-builder__progress {
+  gap: 6px;
+  padding-top: 12px;
+}
+
+.hero-visual .req-builder__progress span {
+  gap: 6px;
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.hero-visual .req-builder__progress i {
+  width: 6px;
+  height: 6px;
+}
+
+.hero-visual .req-builder__pause {
+  min-height: 38px;
+  margin: 10px 2px 0;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* Keep the two-column hero from 1024px up, then stack */
+@media (max-width: 1023px) {
+  .hero {
+    box-sizing: border-box;
+    min-height: 0;
+    padding: var(--nav-height) 0 var(--section-pad);
+    display: block;
+  }
+
+  .hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 40px);
+    padding-block: clamp(20px, 3vh, 32px) 0;
+  }
+
+  .hero-copy h1 {
+    max-width: 18ch;
+  }
+
+  .hero-visual {
+    justify-content: flex-start;
+  }
+
+  .hero-visual .req-builder {
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-copy h1 {
+    font-size: clamp(2.1rem, 9vw, 2.6rem);
+    line-height: 1.04;
+  }
+
+  .hero .hero-stats {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+  }
+
+  .hero-visual .req-builder__filters {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .hero-visual .req-builder__result {
+    padding: 16px;
+  }
+
+  .hero-visual .req-builder__tray {
+    min-height: 108px;
+  }
+}

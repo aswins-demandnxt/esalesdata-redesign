@@ -629,8 +629,8 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
     const notes = ["Choose filters to shape your list", "Industry set", "Region set", "Technology set", "Role set"];
     const keep = [1, 0.6, 0.34, 0.16, 0.06];
     const columns = 16;
-    const cellCount = columns * 8;
-    const widths = ["62%", "48%", "70%"];
+    const cellCount = columns * 6;
+    const widths = ["64%", "50%"];
     const card = builder.querySelector("[data-builder-card]");
     const filters = builder.querySelector("[data-builder-filters]");
     const grid = builder.querySelector("[data-builder-grid]");
@@ -673,7 +673,7 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
       grid.appendChild(dot);
       cells.push(dot);
     }
-    for (let index = 0; index < 3; index += 1) {
+    for (let index = 0; index < widths.length; index += 1) {
       const row = document.createElement("div");
       row.className = "req-builder__row";
       row.innerHTML = `<b></b><div><s style="width:${widths[index]}"></s><small></small></div><em><svg width="11" height="11" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="#0E3B22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Verified</em>`;
@@ -712,9 +712,13 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
       });
       if (selected) {
         const role = groups[3].options[selected[3]];
-        subtitles[0].textContent = `${role} · ${groups[1].options[selected[1]]}`;
-        subtitles[1].textContent = `${role} · ${groups[0].options[selected[0]]}`;
-        subtitles[2].textContent = `${role} · ${groups[2].options[selected[2]]} user`;
+        const subtitleCopy = [
+          `${role} · ${groups[1].options[selected[1]]}`,
+          `${role} · ${groups[0].options[selected[0]]}`,
+        ];
+        subtitleCopy.forEach((copy, index) => {
+          if (subtitles[index]) subtitles[index].textContent = copy;
+        });
       }
       tray.classList.toggle("is-showing", step === 4);
     };

@@ -115,12 +115,10 @@
     <main id="main">
       <section class="hero" id="top">
         <canvas class="hero-sonar" data-sonar-grid aria-hidden="true"></canvas>
-        <div class="shell hero-intro">
+        <div class="shell hero-layout">
           <div class="hero-copy" data-enter>
             <h1>B2B data built from your requirement, not our software.</h1>
-          </div>
-          <div class="hero-summary" data-enter>
-            <p>
+            <p class="hero-summary-text">
               For teams with a defined audience or a difficult database problem,
               eSalesData builds niche lists and scoped data services around the
               fields that matter.
@@ -132,35 +130,26 @@
                 <i class="ph ph-arrow-right" aria-hidden="true"></i
               ></a>
             </div>
+            <dl class="workbench-metrics hero-stats" aria-label="Delivery metrics">
+              <div>
+                <dt>12K+</dt>
+                <dd>Projects</dd>
+              </div>
+              <div>
+                <dt>2K+</dt>
+                <dd>Clients</dd>
+              </div>
+              <div>
+                <dt>4K+</dt>
+                <dd>Criteria</dd>
+              </div>
+              <div>
+                <dt>17+</dt>
+                <dd>Years of expertise</dd>
+              </div>
+            </dl>
           </div>
-        </div>
-        <div class="hero-workbench">
-          <div class="shell workbench-grid">
-            <div class="workbench-copy">
-              <p>
-                See how a customer brief becomes a verified delivery
-                specification.
-              </p>
-              <dl class="workbench-metrics" aria-label="Delivery metrics">
-                <div>
-                  <dt>12K+</dt>
-                  <dd>Projects</dd>
-                </div>
-                <div>
-                  <dt>2K+</dt>
-                  <dd>Clients</dd>
-                </div>
-               <div>
-                  <dt>4K+</dt>
-                  <dd>Criteria</dd>
-                </div>
-                  
-                <div class="workbench-expertise">
-                  <dt>17+</dt>
-                  <dd>Years of expertise</dd>
-                </div>
-              </dl>
-            </div>
+          <div class="hero-visual" data-enter>
             <div
               class="req-builder"
               data-req-builder
@@ -189,6 +178,14 @@
                   <svg class="req-builder__cursor" data-builder-cursor viewBox="0 0 26 26"><path d="M4 3l16 8.2-7 2.1-2.4 7z" fill="#fff" stroke="#4A0A12" stroke-width="1.6" stroke-linejoin="round"/></svg>
                 </div>
               </div>
+              <button
+                class="req-builder__pause"
+                type="button"
+                data-builder-pause
+                aria-pressed="false"
+              >
+                Pause animation
+              </button>
             </div>
           </div>
         </div>

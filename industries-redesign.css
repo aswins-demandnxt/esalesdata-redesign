@@ -1920,3 +1920,186 @@ svg {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   Shared vertical rhythm and above-the-fold hero layout
+   ========================================================================== */
+.industries-page-hero {
+  box-sizing: content-box;
+  min-height: calc(100svh - var(--nav-height));
+  padding: var(--nav-height) 0 0;
+  display: flex;
+  align-items: center;
+  background: var(--red-50);
+}
+
+.industries-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: var(--hero-column-gap);
+  padding-block: var(--hero-inline-pad);
+}
+
+.industries-hero-intro {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 2.2vh, 24px);
+}
+
+.industries-hero-intro h1 {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.6rem, 3.9vw, 3.9rem);
+  line-height: 1.02;
+}
+
+.industries-hero-copy {
+  width: 100%;
+  max-width: 46ch;
+  justify-self: start;
+  padding-bottom: 0;
+}
+
+.industries-hero-copy > p {
+  font-size: clamp(1rem, 1.1vw, 1.08rem);
+  line-height: 1.6;
+}
+
+.industries-hero-copy .hero-actions {
+  margin-top: clamp(18px, 2.4vh, 24px);
+}
+
+.industries-page-hero .specification-board {
+  margin-top: 0;
+  animation: none;
+}
+
+.industries-page-hero .specification-board-head {
+  min-height: 56px;
+  padding: 0 20px;
+}
+
+.industries-page-hero .specification-workspace {
+  grid-template-columns: 200px minmax(0, 1fr);
+  min-height: 0;
+}
+
+.industries-page-hero .specification-markets {
+  gap: 3px;
+  padding: 10px;
+}
+
+.industries-page-hero .specification-markets button {
+  min-height: 36px;
+  padding: 6px 9px;
+}
+
+.industries-page-hero .specification-detail {
+  padding: 18px 20px 0;
+}
+
+.industries-page-hero .specification-detail > p {
+  margin: 10px 0 14px;
+  font-size: 0.85rem;
+}
+
+.industries-page-hero .specification-fields-head {
+  min-height: 26px;
+}
+
+.industries-page-hero .specification-fields {
+  grid-template-rows: repeat(3, 48px);
+}
+
+.industries-page-hero .specification-fields > div {
+  min-height: 48px;
+}
+
+.industries-page-hero .specification-detail-footer {
+  min-height: 44px;
+  margin-inline: -20px;
+  padding-inline: 20px;
+}
+
+@media (max-width: 1023px) {
+  .industries-page-hero {
+    box-sizing: border-box;
+    min-height: 0;
+    padding: var(--nav-height) 0 var(--section-pad);
+    display: block;
+  }
+
+  .industries-hero-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(28px, 4vw, 40px);
+    padding-block: clamp(20px, 3vh, 32px) 0;
+  }
+
+  .industries-hero-intro h1 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 760px) {
+  .industries-page-hero {
+    padding-top: var(--nav-height);
+    padding-bottom: var(--section-pad);
+  }
+
+  .industries-hero-layout {
+    gap: 24px;
+  }
+
+  .industries-hero-intro h1 {
+    font-size: clamp(2.15rem, 9vw, 2.6rem);
+    line-height: 1.04;
+  }
+
+  .industries-page-hero .specification-board-head {
+    min-height: 52px;
+    padding: 0 16px;
+  }
+
+  .industries-page-hero .specification-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .industries-page-hero .specification-detail {
+    padding: 18px 16px 0;
+  }
+
+  .industries-page-hero .specification-detail-footer {
+    margin-inline: -16px;
+    padding-inline: 16px;
+  }
+}
+
+/* Shared section rhythm for the industries page */
+.industry-index-section,
+.industry-quality-section.delivery-format-section,
+.industries-faq,
+.contact-section {
+  padding-block: var(--section-pad);
+}
+
+.section-heading {
+  margin-bottom: var(--section-heading-gap);
+}
+
+.industry-catalog,
+.delivery-format-layout {
+  margin-top: var(--section-heading-gap);
+}
+
+.industry-quality-heading {
+  gap: clamp(32px, 4vw, 56px);
+}
+
+.industry-quality-heading p {
+  padding-top: 0;
+  margin-top: 0;
+  align-self: end;
+}
