@@ -1,0 +1,689 @@
+.healthcare-hero {
+  position: relative;
+  min-height: min(740px, 100svh);
+  padding: calc(var(--nav-height) + 54px) 0 72px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 88% 10%, rgba(201, 37, 62, 0.1), transparent 34%),
+    var(--red-50);
+}
+
+.healthcare-hero-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  align-items: center;
+  gap: clamp(40px, 7vw, 100px);
+}
+
+.healthcare-hero-copy {
+  max-width: 620px;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red-800);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.eyebrow .ph {
+  font-size: 18px;
+}
+
+.healthcare-hero h1 {
+  max-width: 12ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(3rem, 6.1vw, 5rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.healthcare-lead {
+  max-width: 54ch;
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+  font-size: clamp(17px, 1.55vw, 20px);
+  line-height: 1.6;
+}
+
+.healthcare-hero .hero-actions {
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.healthcare-hero-note {
+  margin: 24px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.healthcare-brief {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid rgba(127, 16, 32, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 28px 80px rgba(75, 10, 20, 0.1);
+}
+
+.healthcare-brief-top {
+  padding-bottom: 24px;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.healthcare-brief-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--red-50);
+  color: var(--red-800);
+  font-size: 25px;
+}
+
+.healthcare-brief-top > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+}
+
+.healthcare-brief-top small,
+.healthcare-brief-row > span {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.healthcare-brief-top strong {
+  font-size: 15px;
+}
+
+.healthcare-brief-status {
+  padding: 7px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: #edf6ed;
+  color: #315c3b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.healthcare-brief-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4e9560;
+}
+
+.healthcare-brief-row {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: minmax(88px, 0.55fr) minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.healthcare-brief-row strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.healthcare-brief-row > .ph {
+  color: var(--red-700);
+  font-size: 20px;
+}
+
+.healthcare-brief-footer {
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--red-800);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.healthcare-scope-strip {
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+  background: var(--white);
+}
+
+.healthcare-scope-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 26px;
+}
+
+.healthcare-scope-inner > span {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.healthcare-scope-inner > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.healthcare-scope-inner .ph {
+  color: var(--red-700);
+  font-size: 18px;
+}
+
+.healthcare-section-heading {
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 0.72fr);
+  align-items: end;
+}
+
+.healthcare-audience-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.healthcare-audience-card {
+  min-height: 280px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  transition:
+    border-color 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    transform 300ms var(--ease);
+}
+
+.healthcare-audience-card:hover,
+.healthcare-audience-card:focus-within {
+  border-color: rgba(127, 16, 32, 0.32);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.healthcare-audience-card > .ph {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--red-50);
+  color: var(--red-800);
+  font-size: 23px;
+  transition: transform 300ms var(--ease);
+}
+
+.healthcare-audience-card:hover > .ph {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+.healthcare-card-index {
+  color: var(--red-700);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.healthcare-audience-card h3 {
+  margin: 8px 0 8px;
+  font-size: 21px;
+  line-height: 1.15;
+}
+
+.healthcare-audience-card p {
+  margin: 0 0 20px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.healthcare-audience-card a {
+  min-height: 42px;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--red-800);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.healthcare-audience-card a .ph {
+  transition: transform 250ms var(--ease);
+}
+
+.healthcare-audience-card a:hover .ph {
+  transform: translateX(4px);
+}
+
+.healthcare-build-section,
+.healthcare-quality-section,
+.healthcare-contact {
+  padding-block: var(--section-pad);
+  background: var(--gradient-red-section);
+  color: var(--white);
+}
+
+.healthcare-build-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 112px);
+}
+
+.eyebrow-light {
+  color: var(--red-100);
+}
+
+.healthcare-build-layout h2,
+.healthcare-quality-heading h2,
+.healthcare-contact-copy h2 {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.2rem, 4vw, 3.25rem);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.healthcare-build-layout > div > p:not(.eyebrow),
+.healthcare-contact-copy > p:not(.eyebrow) {
+  max-width: 48ch;
+  margin: 22px 0 26px;
+  color: var(--red-100);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.healthcare-build-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.healthcare-build-steps li {
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.healthcare-build-steps li:first-child {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.healthcare-build-steps li > span {
+  color: var(--red-100);
+  font-family: var(--display);
+  font-size: 18px;
+}
+
+.healthcare-build-steps strong {
+  font-size: 17px;
+}
+
+.healthcare-build-steps p {
+  margin: 6px 0 0;
+  color: var(--red-100);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.healthcare-fields-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 112px);
+}
+
+.healthcare-fields-copy h2,
+.healthcare-faq-layout > div:first-child h2 {
+  margin: 0;
+  font-size: clamp(2.1rem, 3.7vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+
+.healthcare-fields-copy > p:not(.eyebrow),
+.healthcare-faq-layout > div:first-child > p:not(.eyebrow) {
+  margin: 20px 0 28px;
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.healthcare-fields-board {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.healthcare-fields-board > div {
+  min-height: 62px;
+  padding: 13px 20px;
+  display: grid;
+  grid-template-columns: minmax(160px, 0.75fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.healthcare-fields-head {
+  min-height: 44px !important;
+  color: var(--ink-soft);
+  background: var(--cream);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.healthcare-fields-board strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.healthcare-fields-board strong .ph {
+  color: var(--red-700);
+  font-size: 19px;
+}
+
+.healthcare-fields-board > div > span:last-child {
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.healthcare-fields-board > p {
+  margin: 0;
+  padding: 14px 20px;
+  display: flex;
+  gap: 8px;
+  color: var(--ink-soft);
+  background: var(--red-50);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.healthcare-fields-board > p .ph {
+  flex: none;
+  color: var(--red-700);
+}
+
+.healthcare-quality-heading {
+  margin-bottom: clamp(28px, 4vw, 48px);
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: end;
+  gap: 48px;
+}
+
+.healthcare-quality-heading .eyebrow {
+  margin-bottom: 14px;
+}
+
+.healthcare-quality-heading > p {
+  margin: 0;
+  color: var(--red-100);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.healthcare-quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.healthcare-quality-grid article {
+  min-height: 230px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.healthcare-quality-grid article > span {
+  color: var(--red-100);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.healthcare-quality-grid article > .ph {
+  margin: 18px 0 12px;
+  display: block;
+  color: var(--red-100);
+  font-size: 25px;
+}
+
+.healthcare-quality-grid h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.healthcare-quality-grid p {
+  margin: 10px 0 0;
+  color: var(--red-100);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.healthcare-faq-layout,
+.healthcare-contact-layout {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(48px, 8vw, 112px);
+}
+
+.healthcare-contact {
+  background: var(--red-800);
+}
+
+.healthcare-contact-copy > .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.healthcare-quote-form {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.healthcare-quote-form .field label {
+  color: var(--white);
+}
+
+.healthcare-quote-form .form-submit {
+  align-items: center;
+  flex-direction: row;
+}
+
+.healthcare-quote-form .form-status {
+  color: var(--white);
+}
+
+@media (max-width: 1023px) {
+  .healthcare-hero {
+    min-height: 0;
+    padding: calc(var(--nav-height) + 48px) 0 60px;
+  }
+
+  .healthcare-hero-layout,
+  .healthcare-build-layout,
+  .healthcare-fields-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .healthcare-hero-copy {
+    max-width: 760px;
+  }
+
+  .healthcare-brief {
+    width: min(100%, 680px);
+  }
+
+  .healthcare-build-layout,
+  .healthcare-fields-layout {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 760px) {
+  .healthcare-hero {
+    padding-top: calc(var(--nav-height) + 34px);
+    padding-bottom: 48px;
+  }
+
+  .healthcare-hero-layout {
+    gap: 34px;
+  }
+
+  .healthcare-hero h1 {
+    font-size: clamp(2.5rem, 10vw, 3.4rem);
+  }
+
+  .healthcare-hero .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .healthcare-brief {
+    padding: 20px;
+    border-radius: 18px;
+  }
+
+  .healthcare-brief-top {
+    grid-template-columns: 42px minmax(0, 1fr);
+  }
+
+  .healthcare-brief-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .healthcare-brief-status {
+    display: none;
+  }
+
+  .healthcare-brief-row {
+    grid-template-columns: 82px minmax(0, 1fr) 20px;
+    gap: 8px;
+  }
+
+  .healthcare-brief-row strong {
+    font-size: 12px;
+  }
+
+  .healthcare-scope-inner {
+    justify-content: flex-start;
+    gap: 12px 20px;
+  }
+
+  .healthcare-scope-inner > span {
+    flex-basis: 100%;
+  }
+
+  .healthcare-section-heading {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .healthcare-audience-grid,
+  .healthcare-quality-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .healthcare-audience-card {
+    min-height: 270px;
+    padding: 20px;
+  }
+
+  .healthcare-quality-heading,
+  .healthcare-faq-layout,
+  .healthcare-contact-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .healthcare-fields-board > div {
+    grid-template-columns: minmax(125px, 0.75fr) minmax(0, 1.25fr);
+    gap: 12px;
+    padding-inline: 14px;
+  }
+
+  .healthcare-fields-board strong,
+  .healthcare-fields-board > div > span:last-child {
+    font-size: 12px;
+  }
+
+  .healthcare-quote-form .form-submit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .healthcare-audience-grid,
+  .healthcare-quality-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .healthcare-audience-card {
+    min-height: 0;
+  }
+
+  .healthcare-fields-board > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .healthcare-fields-head {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .healthcare-audience-card,
+  .healthcare-audience-card > .ph,
+  .healthcare-audience-card a .ph {
+    transition: none;
+  }
+}

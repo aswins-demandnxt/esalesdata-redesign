@@ -1,172 +1,14 @@
 import Lenis from "./vendor/lenis.mjs";
+import("./hero-line-waves.js").catch((error) => {
+  console.error("Hero line waves failed to initialize:", error);
+  document
+    .querySelector("[data-line-waves]")
+    ?.classList.add("line-waves-fallback");
+});
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-const sonarGrid = document.querySelector("[data-sonar-grid]");
-if (sonarGrid) {
-  const context = sonarGrid.getContext("2d");
-  if (context) {
-    const settings = {
-      spacing: 30,
-      dotRadius: 1.15,
-      baseOpacity: 0.15,
-      pingEvery: 3600,
-      speed: 180,
-      ringWidth: 76,
-      amplitude: 1.35,
-    };
-    const rings = [];
-    const tau = Math.PI * 2;
-    let width = 1;
-    let height = 1;
-    let frame = 0;
-    let timer = 0;
-    let visible = true;
-    let seeded = false;
-    let dotColor = "";
-    let nextPing = performance.now() + settings.pingEvery;
 
-    const readColor = () => {
-      dotColor = getComputedStyle(sonarGrid).color;
-    };
-
-    const addRing = (x, y, born = performance.now()) => {
-      rings.push({ x, y, born });
-      if (rings.length > 3) rings.shift();
-    };
-
-    const draw = (now) => {
-      const lifetime =
-        (Math.hypot(width, height) + settings.ringWidth) / settings.speed;
-      while (rings.length && (now - rings[0].born) / 1000 >= lifetime)
-        rings.shift();
-      const activeRings = rings.map((ring) => {
-        const age = (now - ring.born) / 1000;
-        const radius = age * settings.speed;
-        return {
-          ...ring,
-          radius,
-          reach: radius + settings.ringWidth,
-          fade: 1 - age / lifetime,
-        };
-      });
-
-      context.clearRect(0, 0, width, height);
-      context.fillStyle = dotColor;
-      const columns = Math.ceil(width / settings.spacing) + 1;
-      const rows = Math.ceil(height / settings.spacing) + 1;
-      const offsetX = (width - (columns - 1) * settings.spacing) / 2;
-      const offsetY = (height - (rows - 1) * settings.spacing) / 2;
-      const activeDots = [];
-
-      context.globalAlpha = settings.baseOpacity;
-      context.beginPath();
-      for (let column = 0; column < columns; column += 1) {
-        const x = offsetX + column * settings.spacing;
-        for (let row = 0; row < rows; row += 1) {
-          const y = offsetY + row * settings.spacing;
-          let energy = 0;
-          activeRings.forEach((ring) => {
-            if (Math.abs(x - ring.x) > ring.reach || Math.abs(y - ring.y) > ring.reach)
-              return;
-            const distance = Math.abs(Math.hypot(x - ring.x, y - ring.y) - ring.radius);
-            if (distance >= settings.ringWidth) return;
-            const amount = 1 - distance / settings.ringWidth;
-            const smooth = amount * amount * (3 - 2 * amount) * ring.fade;
-            energy = Math.max(energy, smooth);
-          });
-          if (energy < 0.01) {
-            context.moveTo(x + settings.dotRadius, y);
-            context.arc(x, y, settings.dotRadius, 0, tau);
-          } else activeDots.push(x, y, energy);
-        }
-      }
-      context.fill();
-
-      activeDots.forEach((value, index) => {
-        if (index % 3) return;
-        const x = value;
-        const y = activeDots[index + 1];
-        const energy = activeDots[index + 2];
-        context.globalAlpha =
-          settings.baseOpacity + (0.72 - settings.baseOpacity) * energy;
-        context.beginPath();
-        context.arc(
-          x,
-          y,
-          settings.dotRadius * (1 + settings.amplitude * energy),
-          0,
-          tau,
-        );
-        context.fill();
-      });
-      context.globalAlpha = 1;
-    };
-
-    const resizeSonar = () => {
-      const rect = sonarGrid.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      const pixelRatio = Math.min(devicePixelRatio || 1, 2);
-      sonarGrid.width = Math.round(width * pixelRatio);
-      sonarGrid.height = Math.round(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      readColor();
-      if (!seeded && !reducedMotion.matches) {
-        seeded = true;
-        addRing(width * 0.68, height * 0.28, performance.now() - 650);
-      }
-      draw(performance.now());
-    };
-
-    const schedule = (delay) => {
-      clearTimeout(timer);
-      timer = setTimeout(() => tick(performance.now()), Math.max(16, delay));
-    };
-
-    const tick = (now) => {
-      frame = 0;
-      if (!visible || document.hidden) return;
-      if (reducedMotion.matches) {
-        rings.length = 0;
-        draw(now);
-        return;
-      }
-      if (now >= nextPing) {
-        addRing(
-          width * (0.18 + Math.random() * 0.64),
-          height * (0.16 + Math.random() * 0.56),
-          now,
-        );
-        nextPing = now + settings.pingEvery;
-      }
-      draw(now);
-      if (rings.length) frame = requestAnimationFrame(tick);
-      else schedule(nextPing - now);
-    };
-
-    const wakeSonar = () => {
-      if (frame) return;
-      clearTimeout(timer);
-      frame = requestAnimationFrame(tick);
-    };
-
-    const sonarResizeObserver = new ResizeObserver(resizeSonar);
-    const sonarVisibilityObserver = new IntersectionObserver(([entry]) => {
-      visible = entry?.isIntersecting ?? true;
-      if (visible) wakeSonar();
-    });
-    sonarResizeObserver.observe(sonarGrid);
-    sonarVisibilityObserver.observe(sonarGrid);
-    document.addEventListener("visibilitychange", wakeSonar);
-    reducedMotion.addEventListener("change", () => {
-      resizeSonar();
-      wakeSonar();
-    });
-    resizeSonar();
-    wakeSonar();
-  }
-}
 
 if (!reducedMotion.matches) {
   const lenis = new Lenis({
@@ -447,8 +289,12 @@ menuButton?.addEventListener("click", () => {
   menu?.classList.toggle("is-open", open);
   document.body.style.overflow = open ? "hidden" : "";
   if (!open) {
-    document.querySelectorAll(".mobile-submenu").forEach((panel) => (panel.hidden = true));
-    triggers.forEach((trigger) => trigger.setAttribute("aria-expanded", "false"));
+    document
+      .querySelectorAll(".mobile-submenu")
+      .forEach((panel) => (panel.hidden = true));
+    triggers.forEach((trigger) =>
+      trigger.setAttribute("aria-expanded", "false"),
+    );
   }
 });
 menu?.addEventListener("click", (event) => {
@@ -549,7 +395,9 @@ document.querySelectorAll("[data-process-timeline]").forEach((timeline) => {
   let timers = [];
 
   const nodeY = (index) => {
-    const nodeRect = steps[index].querySelector(".process-timeline__node").getBoundingClientRect();
+    const nodeRect = steps[index]
+      .querySelector(".process-timeline__node")
+      .getBoundingClientRect();
     const flowRect = flow.getBoundingClientRect();
     return nodeRect.top - flowRect.top + nodeRect.height / 2;
   };
@@ -578,7 +426,9 @@ document.querySelectorAll("[data-process-timeline]").forEach((timeline) => {
     timers.forEach(clearTimeout);
     timers = [];
     timeline.classList.remove("is-finale");
-    steps.forEach((step) => step.classList.remove("is-in", "is-active", "is-done"));
+    steps.forEach((step) =>
+      step.classList.remove("is-in", "is-active", "is-done"),
+    );
     glow.dataset.y = String(nodeY(0));
     const duration = 3200;
     const start = 500;
@@ -587,7 +437,8 @@ document.querySelectorAll("[data-process-timeline]").forEach((timeline) => {
         step.classList.add("is-in");
         setState(index);
         timeline.classList.add("is-live");
-        if (steps[index + 1]) later(900, () => steps[index + 1].classList.add("is-in"));
+        if (steps[index + 1])
+          later(900, () => steps[index + 1].classList.add("is-in"));
         track(index);
         later(500, () => track(index));
       });
@@ -600,7 +451,11 @@ document.querySelectorAll("[data-process-timeline]").forEach((timeline) => {
       });
       timeline.classList.add("is-finale");
     });
-    later(end + 2600, () => steps.forEach((step) => step.classList.remove("is-in", "is-active", "is-done")));
+    later(end + 2600, () =>
+      steps.forEach((step) =>
+        step.classList.remove("is-in", "is-active", "is-done"),
+      ),
+    );
     later(end + 3400, run);
   };
 
@@ -619,14 +474,47 @@ document.querySelectorAll("[data-process-timeline]").forEach((timeline) => {
 document.querySelectorAll("[data-req-builder]").forEach((builder) => {
   (() => {
     const groups = [
-      { label: "Industry", options: ["Manufacturing", "Healthcare", "Financial services", "Professional services"] },
-      { label: "Region", options: ["North America", "EMEA", "APAC", "Latin America"] },
-      { label: "Technology installed", options: ["SAP", "Oracle", "Salesforce", "Microsoft Dynamics"] },
-      { label: "Decision-maker role", options: ["Procurement", "IT", "Operations", "Finance"] },
+      {
+        label: "Industry",
+        options: [
+          "Manufacturing",
+          "Healthcare",
+          "Financial services",
+          "Professional services",
+        ],
+      },
+      {
+        label: "Region",
+        options: ["North America", "EMEA", "APAC", "Latin America"],
+      },
+      {
+        label: "Technology installed",
+        options: ["SAP", "Oracle", "Salesforce", "Microsoft Dynamics"],
+      },
+      {
+        label: "Decision-maker role",
+        options: ["Procurement", "IT", "Operations", "Finance"],
+      },
     ];
-    const scenarios = [[0, 0, 0, 0], [1, 1, 2, 1], [2, 0, 1, 3]];
-    const stages = ["Full database", "Industry matched", "Region matched", "Technology matched", "Your verified list"];
-    const notes = ["Choose filters to shape your list", "Industry set", "Region set", "Technology set", "Role set"];
+    const scenarios = [
+      [0, 0, 0, 0],
+      [1, 1, 2, 1],
+      [2, 0, 1, 3],
+    ];
+    const stages = [
+      "Full database",
+      "Industry matched",
+      "Region matched",
+      "Technology matched",
+      "Your verified list",
+    ];
+    const notes = [
+      "Choose filters to shape your list",
+      "Industry set",
+      "Region set",
+      "Technology set",
+      "Role set",
+    ];
     const keep = [1, 0.6, 0.34, 0.16, 0.06];
     const columns = 16;
     const cellCount = columns * 6;
@@ -640,8 +528,20 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
     const rows = builder.querySelector("[data-builder-rows]");
     const cursor = builder.querySelector("[data-builder-cursor]");
     const pauseButton = builder.querySelector("[data-builder-pause]");
-    const progressItems = [...builder.querySelectorAll("[data-builder-progress] span")];
-    if (!card || !filters || !grid || !stage || !note || !tray || !rows || !cursor) return;
+    const progressItems = [
+      ...builder.querySelectorAll("[data-builder-progress] span"),
+    ];
+    if (
+      !card ||
+      !filters ||
+      !grid ||
+      !stage ||
+      !note ||
+      !tray ||
+      !rows ||
+      !cursor
+    )
+      return;
 
     const chips = [];
     const groupElements = [];
@@ -690,13 +590,18 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
         [values[index], values[swapIndex]] = [values[swapIndex], values[index]];
       }
       const ranks = [];
-      values.forEach((cell, rank) => { ranks[cell] = rank; });
+      values.forEach((cell, rank) => {
+        ranks[cell] = rank;
+      });
       return ranks;
     };
     const render = (step, ranks, selected, focal) => {
       const limit = Math.round(keep[step] * cellCount);
       cells.forEach((cell, index) => {
-        const distance = Math.hypot(index % columns - focal[0], Math.floor(index / columns) - focal[1]);
+        const distance = Math.hypot(
+          (index % columns) - focal[0],
+          Math.floor(index / columns) - focal[1],
+        );
         cell.style.transitionDelay = `${step ? distance * 35 : 0}ms`;
         const hit = step > 0 && ranks[index] < limit;
         cell.classList.toggle("is-hit", hit);
@@ -704,7 +609,10 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
       });
       grid.classList.toggle("is-final", step === 4);
       stage.classList.add("is-swapping");
-      window.setTimeout(() => { stage.textContent = stages[step]; stage.classList.remove("is-swapping"); }, 200);
+      window.setTimeout(() => {
+        stage.textContent = stages[step];
+        stage.classList.remove("is-swapping");
+      }, 200);
       note.textContent = notes[step];
       progressItems.forEach((item, index) => {
         item.classList.toggle("is-current", index === Math.min(step, 3));
@@ -722,25 +630,37 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
       }
       tray.classList.toggle("is-showing", step === 4);
     };
-    const wait = (milliseconds) => new Promise((resolve) => {
-      let elapsed = 0;
-      const timer = window.setInterval(() => {
-        if (!paused) elapsed += 50;
-        if (elapsed >= milliseconds) { window.clearInterval(timer); resolve(); }
-      }, 50);
-    });
+    const wait = (milliseconds) =>
+      new Promise((resolve) => {
+        let elapsed = 0;
+        const timer = window.setInterval(() => {
+          if (!paused) elapsed += 50;
+          if (elapsed >= milliseconds) {
+            window.clearInterval(timer);
+            resolve();
+          }
+        }, 50);
+      });
     const moveTo = (element, xFactor, yFactor) => {
       const target = element.getBoundingClientRect();
       const bounds = card.getBoundingClientRect();
       cursor.style.transform = `translate(${target.left - bounds.left + target.width * xFactor}px,${target.top - bounds.top + target.height * yFactor}px)`;
     };
-    const tap = () => { cursor.classList.remove("is-clicking"); void cursor.offsetWidth; cursor.classList.add("is-clicking"); };
+    const tap = () => {
+      cursor.classList.remove("is-clicking");
+      void cursor.offsetWidth;
+      cursor.classList.add("is-clicking");
+    };
     const select = (groupIndex, optionIndex) => {
-      chips[groupIndex].forEach((chip, index) => chip.classList.toggle("is-on", index === optionIndex));
+      chips[groupIndex].forEach((chip, index) =>
+        chip.classList.toggle("is-on", index === optionIndex),
+      );
       groupElements[groupIndex].classList.add("is-done");
     };
     const clear = () => {
-      chips.forEach((set) => set.forEach((chip) => chip.classList.remove("is-on")));
+      chips.forEach((set) =>
+        set.forEach((chip) => chip.classList.remove("is-on")),
+      );
       groupElements.forEach((group) => group.classList.remove("is-done"));
     };
     const run = async () => {
@@ -750,7 +670,10 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
       while (builder.isConnected) {
         const selected = scenarios[scenarioIndex % scenarios.length];
         const ranks = orderedRanks(7 + scenarioIndex * 13);
-        const focal = [3 + Math.floor((scenarioIndex * 5) % 10), 2 + (scenarioIndex * 2) % 4];
+        const focal = [
+          3 + Math.floor((scenarioIndex * 5) % 10),
+          2 + ((scenarioIndex * 2) % 4),
+        ];
         clear();
         render(0, ranks, selected, focal);
         cursor.style.transition = "opacity 400ms var(--ease)";
@@ -783,14 +706,19 @@ document.querySelectorAll("[data-req-builder]").forEach((builder) => {
     if (reducedMotion.matches) {
       if (pauseButton) pauseButton.hidden = true;
       const selected = scenarios[0];
-      selected.forEach((optionIndex, groupIndex) => select(groupIndex, optionIndex));
+      selected.forEach((optionIndex, groupIndex) =>
+        select(groupIndex, optionIndex),
+      );
       render(4, orderedRanks(7), selected, [4, 3]);
     } else {
-      const observer = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        run();
-        observer.disconnect();
-      }, { threshold: 0.2 });
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          run();
+          observer.disconnect();
+        },
+        { threshold: 0.2 },
+      );
       observer.observe(builder);
     }
   })();
@@ -865,20 +793,22 @@ const testimonialCarousel = document.querySelector(
   "[data-testimonial-carousel]",
 );
 if (testimonialCarousel) {
-  const slides = [...testimonialCarousel.querySelectorAll(".testimonial-slide")];
+  const slides = [
+    ...testimonialCarousel.querySelectorAll(".testimonial-slide"),
+  ];
   const previous = testimonialCarousel.querySelector(
     "[data-testimonial-previous]",
   );
   const next = testimonialCarousel.querySelector("[data-testimonial-next]");
-  const status = testimonialCarousel.querySelector(
-    "[data-testimonial-status]",
-  );
+  const status = testimonialCarousel.querySelector("[data-testimonial-status]");
   let activeIndex = 0;
   let timer;
   let isVisible = false;
   let isSwitching = false;
   let isHovered = false;
   let isFocusWithin = false;
+
+  if (status) status.textContent = `1 of ${slides.length}`;
 
   const stopRotation = () => clearInterval(timer);
   const startRotation = () => {
@@ -944,9 +874,7 @@ if (testimonialCarousel) {
     startRotation();
   };
 
-  previous?.addEventListener("click", () =>
-    showSlide(activeIndex - 1, -1),
-  );
+  previous?.addEventListener("click", () => showSlide(activeIndex - 1, -1));
   next?.addEventListener("click", () => showSlide(activeIndex + 1, 1));
   testimonialCarousel.addEventListener("mouseenter", () => {
     isHovered = true;
@@ -1006,9 +934,12 @@ if (customSelect) {
     trigger.setAttribute("aria-expanded", "false");
     customSelect.classList.remove("is-open");
     menu.classList.remove("is-open");
-    closeTimer = setTimeout(() => {
-      menu.hidden = true;
-    }, reducedMotion.matches ? 0 : 240);
+    closeTimer = setTimeout(
+      () => {
+        menu.hidden = true;
+      },
+      reducedMotion.matches ? 0 : 240,
+    );
     if (returnFocus) trigger.focus();
   };
 
@@ -1035,7 +966,8 @@ if (customSelect) {
     option.addEventListener("keydown", (event) => {
       const currentIndex = options.indexOf(option);
       let nextIndex = currentIndex;
-      if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % options.length;
+      if (event.key === "ArrowDown")
+        nextIndex = (currentIndex + 1) % options.length;
       else if (event.key === "ArrowUp")
         nextIndex = (currentIndex - 1 + options.length) % options.length;
       else if (event.key === "Home") nextIndex = 0;
@@ -1093,3 +1025,143 @@ form?.querySelector("#work-email")?.addEventListener("input", (event) => {
 document
   .querySelector("[data-year]")
   ?.replaceChildren(String(new Date().getFullYear()));
+
+const requirementFlow = document.querySelector("[data-requirement-flow]");
+if (requirementFlow) {
+  const scenarios = [
+    {
+      values: ["Healthcare", "North America", "Decision makers"],
+      summary: "Healthcare · North America",
+    },
+    {
+      values: ["Manufacturing", "EMEA", "Procurement leads"],
+      summary: "Manufacturing · EMEA",
+    },
+    {
+      values: ["Banking and Finance", "APAC", "Finance leaders"],
+      summary: "Banking and Finance · APAC",
+    },
+  ];
+  const rows = [...requirementFlow.querySelectorAll("[data-flow-row]")];
+  const values = [...requirementFlow.querySelectorAll("[data-flow-value]")];
+  const connectors = [
+    ...requirementFlow.querySelectorAll("[data-flow-connector]"),
+  ];
+  const matching = requirementFlow.querySelector("[data-flow-matching]");
+  const matchingBadge = requirementFlow.querySelector("[data-matching-badge]");
+  const resultsBadge = requirementFlow.querySelector("[data-results-badge]");
+  const steps = [...requirementFlow.querySelectorAll("[data-flow-steps] > span")];
+  const checks = [...requirementFlow.querySelectorAll("[data-flow-check]")];
+  const echo = requirementFlow.querySelector("[data-flow-echo]");
+  const delay = (duration) =>
+    new Promise((resolve) => window.setTimeout(resolve, duration));
+  let started = false;
+
+  for (let index = 0; index < 28; index += 1) {
+    requirementFlow
+      .querySelector("[data-flow-matrix]")
+      .append(document.createElement("i"));
+  }
+
+  const setBadge = (badge, text, ready = false) => {
+    badge.textContent = text;
+    badge.classList.toggle("is-ready", ready);
+    badge.classList.toggle("is-selected", !ready && text !== "Idle");
+  };
+
+  const finishScenario = (scenario) => {
+    values.forEach((value, index) => {
+      value.textContent = scenario.values[index];
+    });
+    rows.forEach((row) => row.classList.add("is-active"));
+    connectors.forEach((connector) => {
+      connector.classList.remove("is-running");
+      connector.classList.add("is-complete");
+    });
+    matching.classList.remove("is-busy");
+    setBadge(matchingBadge, "Done", true);
+    setBadge(resultsBadge, "Ready", true);
+    steps.forEach((step) => step.classList.add("is-active"));
+    checks.forEach((check) => check.classList.add("is-complete"));
+    echo.textContent = scenario.summary;
+  };
+
+  const runFlow = async () => {
+    let scenarioIndex = 0;
+    while (requirementFlow.isConnected && !reducedMotion.matches) {
+      const scenario = scenarios[scenarioIndex % scenarios.length];
+      rows.forEach((row) => row.classList.remove("is-active", "is-swapping"));
+      connectors.forEach((connector) =>
+        connector.classList.remove("is-running", "is-complete"),
+      );
+      matching.classList.remove("is-busy");
+      steps.forEach((step) => step.classList.remove("is-active"));
+      checks.forEach((check) => check.classList.remove("is-complete"));
+      setBadge(matchingBadge, "Idle");
+      setBadge(resultsBadge, "Pending");
+
+      rows.forEach((row) => row.classList.add("is-swapping"));
+      await delay(240);
+      values.forEach((value, index) => {
+        value.textContent = scenario.values[index];
+      });
+      rows.forEach((row) => row.classList.remove("is-swapping"));
+      await delay(280);
+
+      for (const row of rows) {
+        row.classList.add("is-active");
+        await delay(380);
+      }
+
+      connectors[0].classList.add("is-running");
+      await delay(1000);
+      connectors[0].classList.remove("is-running");
+      connectors[0].classList.add("is-complete");
+      matching.classList.add("is-busy");
+      setBadge(matchingBadge, "Matching");
+      for (const step of steps) {
+        step.classList.add("is-active");
+        await delay(420);
+      }
+
+      matching.classList.remove("is-busy");
+      setBadge(matchingBadge, "Done", true);
+      connectors[1].classList.add("is-running");
+      await delay(1000);
+      connectors[1].classList.remove("is-running");
+      connectors[1].classList.add("is-complete");
+      setBadge(resultsBadge, "Ready", true);
+      echo.textContent = scenario.summary;
+      for (const check of checks) {
+        check.classList.add("is-complete");
+        await delay(400);
+      }
+      await delay(2200);
+      scenarioIndex += 1;
+    }
+  };
+
+  const startFlow = () => {
+    if (reducedMotion.matches) {
+      finishScenario(scenarios[0]);
+      return;
+    }
+    if (started) return;
+    started = true;
+    runFlow();
+  };
+
+  if (reducedMotion.matches) finishScenario(scenarios[0]);
+  else {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      startFlow();
+      observer.disconnect();
+    }, { threshold: 0.3 });
+    observer.observe(requirementFlow);
+  }
+
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) finishScenario(scenarios[0]);
+  });
+}

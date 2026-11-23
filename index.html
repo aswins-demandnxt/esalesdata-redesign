@@ -44,7 +44,6 @@
     <script src="redesign.js" type="module"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" data-header>
       <nav class="nav" aria-label="Main navigation">
         <a class="brand" href="#top" aria-label="eSalesData home"
@@ -113,82 +112,134 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero" id="top">
-        <canvas class="hero-sonar" data-sonar-grid aria-hidden="true"></canvas>
-        <div class="shell hero-layout">
-          <div class="hero-copy" data-enter>
-            <h1>B2B data built from your requirement, not our software.</h1>
-            <p class="hero-summary-text">
-              For teams with a defined audience or a difficult database problem,
-              eSalesData builds niche lists and scoped data services around the
-              fields that matter.
-            </p>
-            <div class="hero-actions">
-              <a class="button" href="#contact">Scope my data requirement</a
-              ><a class="text-link" href="#process"
-                >See how it works
-                <i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a>
-            </div>
-            <dl class="workbench-metrics hero-stats" aria-label="Delivery metrics">
-              <div>
-                <dt>12K+</dt>
-                <dd>Projects</dd>
-              </div>
-              <div>
-                <dt>2K+</dt>
-                <dd>Clients</dd>
-              </div>
-              <div>
-                <dt>4K+</dt>
-                <dd>Criteria</dd>
-              </div>
-              <div>
-                <dt>17+</dt>
-                <dd>Years of expertise</dd>
-              </div>
-            </dl>
-          </div>
-          <div class="hero-visual" data-enter>
-            <div
-              class="req-builder"
-              data-req-builder
-              role="region"
-              aria-label="Example of building a data requirement and watching the matching list narrow to verified contacts"
-            >
-              <div class="req-builder__stack">
-                <div class="req-builder__card" data-builder-card aria-hidden="true">
-                  <div class="req-builder__filters" data-builder-filters>
-                    <div class="req-builder__progress" data-builder-progress aria-hidden="true">
-                      <span><i></i>Shape brief</span>
-                      <span><i></i>Narrow match</span>
-                      <span><i></i>Verify fields</span>
-                      <span><i></i>Prepare delivery</span>
-                    </div>
-                  </div>
-                  <div class="req-builder__result">
-                    <div class="req-builder__k">Matching records</div>
-                    <div class="req-builder__stage" data-builder-stage>Full database</div>
-                    <div class="req-builder__grid" data-builder-grid></div>
-                    <div class="req-builder__tray" data-builder-tray>
-                      <div class="req-builder__note" data-builder-note>Choose filters to shape your list</div>
-                      <div class="req-builder__rows" data-builder-rows></div>
-                    </div>
-                  </div>
-                  <svg class="req-builder__cursor" data-builder-cursor viewBox="0 0 26 26"><path d="M4 3l16 8.2-7 2.1-2.4 7z" fill="#fff" stroke="#4A0A12" stroke-width="1.6" stroke-linejoin="round"/></svg>
-                </div>
-              </div>
-              <button
-                class="req-builder__pause"
-                type="button"
-                data-builder-pause
-                aria-pressed="false"
-              >
-                Pause animation
-              </button>
-            </div>
+      <section
+        class="hero hero-flow-section"
+        id="top"
+        aria-labelledby="hero-title"
+      >
+        <div class="hero-line-waves" data-line-waves aria-hidden="true">
+          <canvas></canvas>
+        </div>
+        <div class="hero-flow-intro" data-enter>
+          <h1 id="hero-title">
+            B2B data built from<br class="hero-flow-break" />
+            your requirement, not our software.
+          </h1>
+          <p class="hero-flow-summary">
+            For teams with a defined audience or a difficult database problem,
+            eSalesData builds niche lists and scoped data services around the
+            fields that matter.
+          </p>
+          <div class="hero-flow-actions">
+            <a class="button" href="#contact">Scope my data requirement</a>
+            <a class="hero-flow-link" href="#process">
+              See how it works
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </a>
           </div>
         </div>
+
+        <div class="hero-flow" data-requirement-flow aria-hidden="true">
+          <article class="hero-flow-card hero-flow-requirement">
+            <header class="hero-flow-card-head">
+              <h2>Your requirement</h2>
+              <span class="hero-flow-badge is-selected">Brief</span>
+            </header>
+            <div class="hero-flow-row" data-flow-row>
+              <span>Industry</span>
+              <div class="hero-flow-select">
+                <span data-flow-value>Healthcare</span>
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="hero-flow-row" data-flow-row>
+              <span>Region</span>
+              <div class="hero-flow-select">
+                <span data-flow-value>North America</span>
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="hero-flow-row" data-flow-row>
+              <span>Role</span>
+              <div class="hero-flow-select">
+                <span data-flow-value>Decision makers</span>
+                <i class="ph ph-caret-down" aria-hidden="true"></i>
+              </div>
+            </div>
+          </article>
+
+          <div class="hero-flow-connector" data-flow-connector>
+            <span class="hero-flow-line"></span>
+            <span class="hero-flow-arrow">
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </span>
+          </div>
+
+          <article class="hero-flow-card hero-flow-matching" data-flow-matching>
+            <header class="hero-flow-card-head">
+              <h2>Matching</h2>
+              <span class="hero-flow-badge" data-matching-badge>Idle</span>
+            </header>
+            <div class="hero-flow-matrix" data-flow-matrix></div>
+            <div class="hero-flow-steps" data-flow-steps>
+              <span><i class="ph ph-magnifying-glass"></i></span><b></b>
+              <span><i class="ph ph-link"></i></span><b></b>
+              <span><i class="ph ph-stack"></i></span>
+            </div>
+          </article>
+
+          <div class="hero-flow-connector" data-flow-connector>
+            <span class="hero-flow-line"></span>
+            <span class="hero-flow-arrow">
+              <i class="ph ph-arrow-right" aria-hidden="true"></i>
+            </span>
+          </div>
+
+          <article class="hero-flow-card hero-flow-results" data-flow-results>
+            <header class="hero-flow-card-head">
+              <h2>Your tailored dataset</h2>
+              <span class="hero-flow-badge" data-results-badge>Pending</span>
+            </header>
+            <p class="hero-flow-result-title">Verified contacts</p>
+            <p class="hero-flow-echo" data-flow-echo>
+              Tailored to your requirement
+            </p>
+            <div class="hero-flow-divider"></div>
+            <ul class="hero-flow-checks">
+              <li data-flow-check>
+                <span><i class="ph ph-check" aria-hidden="true"></i></span>
+                Enriched with firmographics
+              </li>
+              <li data-flow-check>
+                <span><i class="ph ph-check" aria-hidden="true"></i></span>
+                Validated for accuracy
+              </li>
+              <li data-flow-check>
+                <span><i class="ph ph-check" aria-hidden="true"></i></span>
+                Ready to use
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <dl class="hero-flow-stats" aria-label="Delivery metrics">
+          <div>
+            <dt><i class="ph ph-files" aria-hidden="true"></i>12K+</dt>
+            <dd>Projects</dd>
+          </div>
+          <div>
+            <dt><i class="ph ph-users-three" aria-hidden="true"></i>2K+</dt>
+            <dd>Clients</dd>
+          </div>
+          <div>
+            <dt><i class="ph ph-funnel-simple" aria-hidden="true"></i>4K+</dt>
+            <dd>Criteria</dd>
+          </div>
+          <div>
+            <dt><i class="ph ph-calendar-check" aria-hidden="true"></i>17+</dt>
+            <dd>Years of expertise</dd>
+          </div>
+        </dl>
       </section>
       <section class="section industries" id="industries">
         <div class="shell">
@@ -202,7 +253,7 @@
           </div>
           <div class="industry-grid">
             <div class="industry-list">
-              <a href="industries.html"
+              <a href="healthcare.html"
                 ><i class="ph ph-first-aid" aria-hidden="true"></i
                 ><strong>Healthcare</strong
                 ><span>Provider type, specialty and care setting</span
@@ -221,38 +272,32 @@
                 ><i class="ph ph-briefcase" aria-hidden="true"></i
                 ><strong>Professionals</strong
                 ><span>Practice area, tools and managing partners</span
-                ><i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a
+                ><i class="ph ph-arrow-right" aria-hidden="true"></i></a
               ><a href="industries.html"
                 ><i class="ph ph-desktop-tower" aria-hidden="true"></i
                 ><strong>IT</strong
                 ><span>Company size, tech stack and IT decision-makers</span
-                ><i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a
+                ><i class="ph ph-arrow-right" aria-hidden="true"></i></a
               ><a href="industries.html"
                 ><i class="ph ph-broadcast" aria-hidden="true"></i
                 ><strong>Telecom</strong
                 ><span>Operator type, network scope and procurement roles</span
-                ><i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a
+                ><i class="ph ph-arrow-right" aria-hidden="true"></i></a
               ><a href="industries.html"
                 ><i class="ph ph-graduation-cap" aria-hidden="true"></i
                 ><strong>Education</strong
                 ><span>Institution type, level and administrative roles</span
-                ><i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a
+                ><i class="ph ph-arrow-right" aria-hidden="true"></i></a
               ><a href="industries.html"
                 ><i class="ph ph-house-line" aria-hidden="true"></i
                 ><strong>Real Estate</strong
                 ><span>Property focus, firm size and acquisition roles</span
-                ><i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a
+                ><i class="ph ph-arrow-right" aria-hidden="true"></i></a
               ><a href="industries.html"
                 ><i class="ph ph-crane" aria-hidden="true"></i
                 ><strong>Construction</strong
                 ><span>Trade, project type and purchasing roles</span
-                ><i class="ph ph-arrow-right" aria-hidden="true"></i
-              ></a
+                ><i class="ph ph-arrow-right" aria-hidden="true"></i></a
               ><a href="industries.html"
                 ><i class="ph ph-truck" aria-hidden="true"></i
                 ><strong>Logistics</strong
@@ -261,7 +306,7 @@
               ></a>
             </div>
           </div>
-          <a class="button button-dark section-cta" href="industries.html"
+          <a class="section-cta button button-dark" href="industries.html"
             >View all industry coverage</a
           >
         </div>
@@ -334,7 +379,15 @@
                 Start broad or define a narrow audience. Volume, targeting and
                 validation are confirmed during scoping.
               </p>
-              <a class="button button-light" href="#contact"
+              <a
+                class="button button-light"
+                style="
+                  background-image: linear-gradient(var(--white), #ffc9c9);
+                  color: var(--red-900);
+                  font-weight: 500;
+                  border: 1px solid var(--red-50);
+                "
+                href="#contact"
                 >Discuss the right service</a
               >
             </div>
@@ -377,36 +430,114 @@
             <a class="button" href="#contact">Start with my requirement</a>
           </div>
           <div class="process-timeline-frame">
-            <div class="process-timeline" data-process-timeline role="list" aria-label="How eSalesData works, from requirement to delivery">
+            <div
+              class="process-timeline"
+              data-process-timeline
+              role="list"
+              aria-label="How eSalesData works, from requirement to delivery"
+            >
               <div class="process-timeline__glow" aria-hidden="true"></div>
               <div class="process-timeline__flow">
                 <div class="process-timeline__step" role="listitem">
-                  <div class="process-timeline__rail"><span class="process-timeline__node"><i class="ph ph-chat-circle-text" aria-hidden="true"></i></span><span class="process-timeline__track"><i></i></span></div>
-                  <div class="process-timeline__copy"><h3><span>Share the requirement</span></h3><div class="process-timeline__more"><div>
-                    <p>Define the audience, geography, fields, intended use and volume.</p>
-                    <div class="process-timeline__pills"><b style="--i:0">Audience</b><b style="--i:1">Geography</b><b style="--i:2">Fields</b><b style="--i:3">Intended use</b><b style="--i:4">Volume</b></div>
-                  </div></div></div>
+                  <div class="process-timeline__rail">
+                    <span class="process-timeline__node"
+                      ><i
+                        class="ph ph-chat-circle-text"
+                        aria-hidden="true"
+                      ></i></span
+                    ><span class="process-timeline__track"><i></i></span>
+                  </div>
+                  <div class="process-timeline__copy">
+                    <h3><span>Share the requirement</span></h3>
+                    <div class="process-timeline__more">
+                      <div>
+                        <p>
+                          Define the audience, geography, fields, intended use
+                          and volume.
+                        </p>
+                        <div class="process-timeline__pills">
+                          <b style="--i: 0">Audience</b
+                          ><b style="--i: 1">Geography</b
+                          ><b style="--i: 2">Fields</b
+                          ><b style="--i: 3">Intended use</b
+                          ><b style="--i: 4">Volume</b>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="process-timeline__step" role="listitem">
-                  <div class="process-timeline__rail"><span class="process-timeline__node"><i class="ph ph-sliders-horizontal" aria-hidden="true"></i></span><span class="process-timeline__track"><i></i></span></div>
-                  <div class="process-timeline__copy"><h3><span>Agree the scope</span></h3><div class="process-timeline__more"><div>
-                    <p>Confirm sources, quality rules, output structure and timing.</p>
-                    <div class="process-timeline__pills"><b style="--i:0">Sources</b><b style="--i:1">Quality rules</b><b style="--i:2">Output structure</b><b style="--i:3">Timing</b></div>
-                  </div></div></div>
+                  <div class="process-timeline__rail">
+                    <span class="process-timeline__node"
+                      ><i
+                        class="ph ph-sliders-horizontal"
+                        aria-hidden="true"
+                      ></i></span
+                    ><span class="process-timeline__track"><i></i></span>
+                  </div>
+                  <div class="process-timeline__copy">
+                    <h3><span>Agree the scope</span></h3>
+                    <div class="process-timeline__more">
+                      <div>
+                        <p>
+                          Confirm sources, quality rules, output structure and
+                          timing.
+                        </p>
+                        <div class="process-timeline__pills">
+                          <b style="--i: 0">Sources</b
+                          ><b style="--i: 1">Quality rules</b
+                          ><b style="--i: 2">Output structure</b
+                          ><b style="--i: 3">Timing</b>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="process-timeline__step" role="listitem">
-                  <div class="process-timeline__rail"><span class="process-timeline__node"><i class="ph ph-seal-check" aria-hidden="true"></i></span><span class="process-timeline__track"><i></i></span></div>
-                  <div class="process-timeline__copy"><h3><span>Build and verify</span></h3><div class="process-timeline__more"><div>
-                    <p>Research records and review them with automated and human checks.</p>
-                    <div class="process-timeline__pills"><b style="--i:0">Research</b><b style="--i:1">Automated checks</b><b style="--i:2">Human review</b></div>
-                  </div></div></div>
+                  <div class="process-timeline__rail">
+                    <span class="process-timeline__node"
+                      ><i class="ph ph-seal-check" aria-hidden="true"></i></span
+                    ><span class="process-timeline__track"><i></i></span>
+                  </div>
+                  <div class="process-timeline__copy">
+                    <h3><span>Build and verify</span></h3>
+                    <div class="process-timeline__more">
+                      <div>
+                        <p>
+                          Research records and review them with automated and
+                          human checks.
+                        </p>
+                        <div class="process-timeline__pills">
+                          <b style="--i: 0">Research</b
+                          ><b style="--i: 1">Automated checks</b
+                          ><b style="--i: 2">Human review</b>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div class="process-timeline__step" role="listitem">
-                  <div class="process-timeline__rail"><span class="process-timeline__node"><i class="ph ph-file-arrow-down" aria-hidden="true"></i></span></div>
-                  <div class="process-timeline__copy"><h3><span>Deliver and support</span></h3><div class="process-timeline__more"><div>
-                    <p>Receive a CRM ready file with support and refresh options.</p>
-                    <div class="process-timeline__pills"><b style="--i:0">CRM ready file</b><b style="--i:1">Support</b><b style="--i:2">Refresh</b></div>
-                  </div></div></div>
+                  <div class="process-timeline__rail">
+                    <span class="process-timeline__node"
+                      ><i class="ph ph-file-arrow-down" aria-hidden="true"></i
+                    ></span>
+                  </div>
+                  <div class="process-timeline__copy">
+                    <h3><span>Deliver and support</span></h3>
+                    <div class="process-timeline__more">
+                      <div>
+                        <p>
+                          Receive a CRM ready file with support and refresh
+                          options.
+                        </p>
+                        <div class="process-timeline__pills">
+                          <b style="--i: 0">CRM ready file</b
+                          ><b style="--i: 1">Support</b
+                          ><b style="--i: 2">Refresh</b>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -492,7 +623,7 @@
           <div
             class="testimonials testimonial-carousel"
             data-testimonial-carousel
-            aria-label="Sample testimonial carousel"
+            aria-label="Customer testimonial carousel"
           >
             <div class="testimonial-track" aria-live="polite">
               <div class="testimonial-slide is-active">
@@ -543,9 +674,33 @@
                   </footer>
                 </blockquote>
               </div>
+              <div class="testimonial-slide">
+                <blockquote>
+                  <p>
+                    “The brief gave us a clear way to define the accounts and
+                    decision makers we needed. The final data was ready for our
+                    team to use.”
+                  </p>
+                  <footer>
+                    <strong>Elena Martinez</strong
+                    ><span>Business Development Manager</span>
+                  </footer>
+                </blockquote>
+                <blockquote>
+                  <p>
+                    “The research team handled a complex regional scope with
+                    care. We received consistent records and a straightforward
+                    handoff.”
+                  </p>
+                  <footer>
+                    <strong>Marcus Chen</strong
+                    ><span>Marketing Operations Lead</span>
+                  </footer>
+                </blockquote>
+              </div>
             </div>
             <div class="testimonial-controls">
-              <span data-testimonial-status aria-live="polite">1 of 2</span>
+              <span data-testimonial-status aria-live="polite">1 of 3</span>
               <div>
                 <button
                   type="button"
@@ -587,22 +742,24 @@
               >
             </div>
           </div>
-          <form class="quote-form" data-quote-form novalidate >
-            <label
-              style="font-weight: 500;">Work email<input
+          <form class="quote-form" data-quote-form novalidate>
+            <label style="font-weight: 500"
+              >Work email<input
                 id="work-email"
                 name="email"
                 type="email"
                 autocomplete="email"
                 required
-                aria-describedby="email-error" 
-                /><span
+                aria-describedby="email-error" /><span
                 id="email-error"
                 class="field-error"
                 role="alert"
-              ></span></label
-            ><div class="form-field custom-select-field">
-              <span id="interest-label" style="font-weight: 500;">What do you need?</span>
+              ></span
+            ></label>
+            <div class="form-field custom-select-field">
+              <span id="interest-label" style="font-weight: 500"
+                >What do you need?</span
+              >
               <div class="custom-select" data-custom-select>
                 <button
                   class="custom-select-trigger"
@@ -622,13 +779,13 @@
                   id="interest-options"
                   role="listbox"
                   aria-labelledby="interest-label"
-                  hidden 
+                  hidden
                 >
                   <li
                     role="option"
                     tabindex="-1"
                     data-value="Custom B2B list"
-                    aria-selected="true" 
+                    aria-selected="true"
                   >
                     <span>Custom B2B list</span
                     ><i class="ph ph-check" aria-hidden="true"></i>
@@ -668,7 +825,8 @@
                   value="Custom B2B list"
                 />
               </div>
-            </div><label class="wide" style="font-weight: 500;"
+            </div>
+            <label class="wide" style="font-weight: 500"
               >Audience or data problem<textarea
                 id="context"
                 name="context"

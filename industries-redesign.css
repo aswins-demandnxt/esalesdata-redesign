@@ -137,7 +137,10 @@ body {
   background: var(--cream);
   font-size: 16px;
   line-height: 24px;
-  transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease), background-color 300ms var(--ease);
+  transition:
+    border-color 300ms var(--ease),
+    box-shadow 300ms var(--ease),
+    background-color 300ms var(--ease);
 }
 
 .contact-section input,
@@ -1050,7 +1053,6 @@ svg {
 /* Final Industries page alignment with the landing-page system */
 
 .industry-index-section,
-
 .contact-section {
   background: var(--cream);
 }
@@ -1148,7 +1150,10 @@ svg {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: color 300ms var(--ease), background-color 300ms var(--ease), transform 500ms var(--ease);
+  transition:
+    color 300ms var(--ease),
+    background-color 300ms var(--ease),
+    transform 500ms var(--ease);
 }
 
 .industry-jumps a:hover,
@@ -1175,7 +1180,10 @@ svg {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  transition: border-color 300ms var(--ease), background-color 300ms var(--ease), transform 500ms var(--ease);
+  transition:
+    border-color 300ms var(--ease),
+    background-color 300ms var(--ease),
+    transform 500ms var(--ease);
 }
 
 .industry-catalog-row:hover,
@@ -1339,12 +1347,6 @@ svg {
   font-size: 16px;
 }
 
-.contact-section .button-light {
-  color: var(--white);
-  background: var(--red-700);
-  gap: 5px;
-}
-
 @media (max-width: 760px) {
   .section-heading h2,
   .industry-quality-heading h2,
@@ -1458,7 +1460,7 @@ svg {
   background: var(--red-950);
 }
 
-.contact-section{
+.contact-section {
   background: var(--cream);
 }
 
@@ -1649,7 +1651,7 @@ svg {
   background: var(--white);
   border-radius: var(--radius);
   color: var(--ink);
-  border:1px solid rgb(133, 29, 44);
+  border: 1px solid rgb(133, 29, 44);
 }
 
 .delivery-sample > div {
@@ -1882,8 +1884,18 @@ svg {
     padding: 12px 48px 12px 12px;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 40px), transparent 100%);
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 40px), transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      #000 0,
+      #000 calc(100% - 40px),
+      transparent 100%
+    );
   }
 
   .specification-markets button {
@@ -2102,4 +2114,401 @@ svg {
   padding-top: 0;
   margin-top: 0;
   align-self: end;
+}
+
+.section-heading h2,
+.industry-quality-heading h2,
+.contact-copy h2,
+.industries-faq h2 {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.04;
+}
+
+.section-heading {
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.industry-data-spec-section {
+  padding-block: var(--section-pad);
+  background: var(--red-50);
+}
+
+.industry-data-spec-heading {
+  margin-bottom: 34px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.72fr);
+  align-items: end;
+  gap: clamp(32px, 6vw, 80px);
+}
+
+.industry-data-eyebrow {
+  margin: 0 0 14px;
+  color: var(--red-800);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.industry-data-spec-heading h2 {
+  max-width: 16ch;
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.industry-data-spec-heading > p {
+  margin: 0 0 4px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.industry-data-summary {
+  margin-bottom: 36px;
+  padding-block: 17px;
+  display: grid;
+  grid-template-columns: 0.8fr 0.9fr 1.3fr;
+  border-block: 1px solid rgba(127, 16, 32, 0.28);
+}
+
+.industry-data-summary > div {
+  min-width: 0;
+  padding: 0 24px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  border-left: 1px solid rgba(127, 16, 32, 0.18);
+}
+
+.industry-data-summary > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.industry-data-summary strong {
+  flex: none;
+  color: var(--red-800);
+  font-family: var(--display);
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.industry-data-summary > div:last-child strong {
+  font-family: var(--body);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+
+.industry-data-summary span {
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.industry-data-schema {
+  border-top: 1px solid var(--ink);
+}
+
+.industry-data-schema-head,
+.industry-data-schema-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1.1fr) minmax(0, 1.12fr);
+  gap: 28px;
+}
+
+.industry-data-schema-head {
+  min-height: 42px;
+  align-items: center;
+  border-bottom: 1px solid rgba(37, 7, 13, 0.24);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.industry-data-schema-row {
+  min-height: 76px;
+  padding-block: 16px;
+  align-items: baseline;
+  border-bottom: 1px solid rgba(37, 7, 13, 0.16);
+  transition: background-color 200ms ease;
+}
+
+.industry-data-schema-row:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.industry-data-schema-row > strong {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.industry-data-schema-row > strong span {
+  color: var(--red-700);
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.industry-data-schema-row > span {
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.industry-data-schema-foot {
+  padding-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 26px;
+}
+
+.industry-data-schema-foot p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.industry-data-schema-foot p strong {
+  margin-right: 5px;
+  color: var(--ink);
+}
+
+.industry-data-schema-foot .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.industry-data-schema-foot .text-link .ph {
+  transition: transform 250ms var(--ease);
+}
+
+.industry-data-schema-foot .text-link:hover .ph {
+  transform: translateX(4px);
+}
+
+@media (max-width: 1020px) {
+  .industry-data-spec-heading {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    gap: 30px;
+  }
+
+  .industry-data-schema-head,
+  .industry-data-schema-row {
+    grid-template-columns: minmax(130px, 0.75fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .industry-data-schema-foot {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .industry-data-schema-foot .text-link {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .industry-data-spec-heading {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .industry-data-summary {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .industry-data-summary > div,
+  .industry-data-summary > div:first-child {
+    min-height: 56px;
+    padding: 10px 0;
+    border-left: 0;
+    border-bottom: 1px solid rgba(127, 16, 32, 0.16);
+  }
+
+  .industry-data-summary > div:last-child {
+    border-bottom: 0;
+  }
+
+  .industry-data-schema-head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .industry-data-schema-row {
+    min-height: 0;
+    padding-block: 18px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .industry-data-schema-row > span::before {
+    margin-bottom: 3px;
+    display: block;
+    color: var(--red-800);
+    content: attr(data-label);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .industry-data-schema-foot {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .industry-data-schema-foot .text-link {
+    grid-column: auto;
+  }
+}
+
+/* Match the landing page's stronger hero headline scale. */
+.industries-hero-intro h1 {
+  font-size: clamp(2.75rem, 7.2vh, 4.5rem);
+}
+
+@media (max-width: 760px) {
+  .industries-hero-intro h1 {
+    font-size: clamp(2.25rem, 10vw, 3.25rem);
+    line-height: 1.04;
+  }
+}
+
+/* Keep the shared navigation comfortable at tablet widths on this page too. */
+@media (min-width: 761px) and (max-width: 940px) {
+  .site-header,
+  .site-header.is-scrolled {
+    top: 4px;
+    z-index: 1000;
+    padding-inline: 8px;
+    isolation: isolate;
+  }
+
+  .nav,
+  .site-header.is-scrolled .nav {
+    position: relative;
+    z-index: 3;
+    min-height: 54px;
+    padding: 4px 6px 4px 10px;
+  }
+
+  .brand,
+  .menu-toggle {
+    position: relative;
+    z-index: 5;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    width: 100vw;
+    height: 100dvh;
+    padding: 84px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(255, 250, 248, 0.98);
+    backdrop-filter: blur(20px);
+    transform: translateY(-110%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 500ms var(--ease),
+      opacity 300ms var(--ease),
+      visibility 0s linear 500ms;
+  }
+
+  .nav-links.is-open {
+    overflow-y: auto;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform 500ms var(--ease),
+      opacity 300ms var(--ease),
+      visibility 0s;
+  }
+
+  .nav-trigger {
+    flex: none;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 16px;
+    justify-content: space-between;
+    font-size: 16px;
+  }
+
+  .nav-links > a {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    font-size: 17px !important;
+  }
+
+  .nav-links > .button {
+    width: 100%;
+    margin-top: 12px;
+  }
+
+  .mega-wrap {
+    display: none;
+  }
+}
+
+/* Keep the industry-page header in step with the compact shared navigation */
+.site-header.is-scrolled {
+  top: 8px;
+  padding-inline: 16px;
+}
+
+.site-header.is-scrolled .nav {
+  min-height: 58px;
+  padding: 5px 14px 5px 20px;
+}
+
+@media (max-width: 760px) {
+  .site-header,
+  .site-header.is-scrolled {
+    top: 4px;
+    padding-inline: 8px;
+  }
+
+  .nav,
+  .site-header.is-scrolled .nav {
+    min-height: 54px;
+    padding: 4px 6px 4px 10px;
+  }
 }
