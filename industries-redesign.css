@@ -2109,7 +2109,8 @@ svg {
 .industry-index-section,
 .industry-quality-section.delivery-format-section,
 .industries-faq,
-.contact-section {
+.contact-section ,
+.precision-band{
   padding-block: var(--section-pad);
 }
 
@@ -2689,7 +2690,7 @@ svg {
 .precision-band {
   position: relative;
   overflow: hidden;
-  padding: clamp(72px, 8vw, 104px) 0 clamp(56px, 6vw, 80px);
+  /* padding: clamp(72px, 8vw, 104px) 0 clamp(56px, 6vw, 80px); */
   background:
     radial-gradient(circle at 82% 12%, rgba(255, 206, 214, 0.85), transparent 26%),
     radial-gradient(circle at 96% 38%, rgba(255, 226, 230, 0.95), transparent 22%),
