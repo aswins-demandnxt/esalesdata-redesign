@@ -1,172 +1,85 @@
 import "./redesign.js";
 
+// Example briefs showing how a requirement might be phrased.
 const marketContent = {
   healthcare: {
-    title: "Healthcare provider specification",
+    title: "Multi-site hospital groups, US South",
     fields: [
-      [
-        "Provider profile",
-        "Type, specialty and care setting",
-        "Category checked",
-      ],
-      [
-        "Operating systems",
-        "Clinical systems and equipment",
-        "Sources checked",
-      ],
-      [
-        "Decision roles",
-        "Clinical, operations and procurement",
-        "Role confirmed",
-      ],
+      ["Audience", "Hospital and health-system operators", "Three or more facilities"],
+      ["Narrowed by", "Care setting and region", "Acute care, southern states"],
+      ["Reaching", "Operations and procurement leads", "Director level and above"],
     ],
   },
   banking: {
-    title: "Banking and Finance specification",
+    title: "Community banks, Midwest",
     fields: [
-      [
-        "Institution profile",
-        "Type, scale and market focus",
-        "Registry checked",
-      ],
-      ["Platform signals", "Core banking, finance and CRM", "Sources compared"],
-      ["Decision roles", "Risk, operations and technology", "Role confirmed"],
+      ["Audience", "Community and regional banks", "Under a set asset size"],
+      ["Narrowed by", "Charter type and state", "State-chartered, Midwest"],
+      ["Reaching", "Risk and technology leaders", "VP level and above"],
     ],
   },
   manufacturing: {
-    title: "Manufacturing account specification",
+    title: "Food and beverage plants, North America",
     fields: [
-      [
-        "Company profile",
-        "Sub-industry, facilities and scale",
-        "Sources checked",
-      ],
-      [
-        "Operating systems",
-        "ERP, plant and supply systems",
-        "Technology confirmed",
-      ],
-      [
-        "Decision roles",
-        "Plant, operations and procurement",
-        "Title confirmed",
-      ],
+      ["Audience", "Food and beverage manufacturers", "Plants with 100+ employees"],
+      ["Narrowed by", "Sub-industry and location", "Packaged foods, US and Canada"],
+      ["Reaching", "Plant and supply chain managers", "Manager level and above"],
     ],
   },
   professionals: {
-    title: "Professionals firm specification",
+    title: "Mid-size law firms, England",
     fields: [
-      ["Firm profile", "Practice area, structure and scale", "Sources checked"],
-      ["Client systems", "Practice and client platforms", "Platform confirmed"],
-      [
-        "Decision roles",
-        "Partners, practice and operations",
-        "Title confirmed",
-      ],
+      ["Audience", "Law and accounting firms", "Mid-sized practices"],
+      ["Narrowed by", "Practice area and city", "Corporate law, major cities"],
+      ["Reaching", "Managing partners and COOs", "Firm leadership"],
     ],
   },
   it: {
-    title: "IT company specification",
+    title: "Managed service providers, Canada",
     fields: [
-      ["Company profile", "Size, business model and market", "Sources checked"],
-      ["Technology stack", "Cloud, CRM and infrastructure", "Sources compared"],
-      ["Decision roles", "IT, engineering and operations", "Title confirmed"],
+      ["Audience", "Managed service providers", "Growing mid-market firms"],
+      ["Narrowed by", "Services offered and headcount", "Cloud and security services"],
+      ["Reaching", "CTOs and heads of delivery", "Technology leadership"],
     ],
   },
   telecom: {
-    title: "Telecom operator specification",
+    title: "Regional broadband operators",
     fields: [
-      [
-        "Operator profile",
-        "Type, footprint and service scope",
-        "Sources checked",
-      ],
-      [
-        "Network signals",
-        "Network and service environment",
-        "Sources compared",
-      ],
-      [
-        "Decision roles",
-        "Network, operations and procurement",
-        "Role confirmed",
-      ],
+      ["Audience", "Regional broadband and fibre providers", "Operators outside the top tier"],
+      ["Narrowed by", "Network type and footprint", "Fibre, rural and suburban"],
+      ["Reaching", "Network and vendor management leads", "Director level"],
     ],
   },
   education: {
-    title: "Education institution specification",
+    title: "Community colleges, US",
     fields: [
-      [
-        "Institution profile",
-        "Type, level and enrollment context",
-        "Category checked",
-      ],
-      [
-        "Learning systems",
-        "Administrative and learning platforms",
-        "Sources checked",
-      ],
-      [
-        "Decision roles",
-        "Administration, IT and procurement",
-        "Role confirmed",
-      ],
+      ["Audience", "Community and technical colleges", "Public institutions"],
+      ["Narrowed by", "Enrollment band and state", "5,000 to 20,000 students"],
+      ["Reaching", "IT and administrative leaders", "Director level and above"],
     ],
   },
   realEstate: {
-    title: "Real Estate firm specification",
+    title: "Commercial property managers, Sun Belt",
     fields: [
-      [
-        "Firm profile",
-        "Property focus, portfolio and market",
-        "Sources checked",
-      ],
-      [
-        "Operating systems",
-        "Property and asset platforms",
-        "Platform confirmed",
-      ],
-      [
-        "Decision roles",
-        "Acquisition, asset and operations",
-        "Title confirmed",
-      ],
+      ["Audience", "Commercial property firms", "Office and retail portfolios"],
+      ["Narrowed by", "Portfolio size and metro area", "Texas and Florida metros"],
+      ["Reaching", "Asset and acquisition heads", "VP level and above"],
     ],
   },
   construction: {
-    title: "Construction company specification",
+    title: "Specialty contractors, Pacific Northwest",
     fields: [
-      ["Company profile", "Trade, project type and scale", "Sources checked"],
-      [
-        "Project signals",
-        "Active markets and operating systems",
-        "Sources compared",
-      ],
-      [
-        "Decision roles",
-        "Estimating, projects and purchasing",
-        "Role confirmed",
-      ],
+      ["Audience", "Mechanical and electrical contractors", "Commercial project work"],
+      ["Narrowed by", "Trade and revenue band", "Mid-sized firms"],
+      ["Reaching", "Estimators and project executives", "Owner or manager level"],
     ],
   },
   logistics: {
-    title: "Logistics network specification",
+    title: "Regional trucking fleets, Midwest",
     fields: [
-      [
-        "Network profile",
-        "Fleet, modes and service footprint",
-        "Sources checked",
-      ],
-      [
-        "Operating systems",
-        "Fleet, warehouse and transport tools",
-        "Platform confirmed",
-      ],
-      [
-        "Decision roles",
-        "Operations, supply chain and procurement",
-        "Title confirmed",
-      ],
+      ["Audience", "Trucking and freight carriers", "Regional fleets"],
+      ["Narrowed by", "Fleet size and lanes", "50 to 500 trucks"],
+      ["Reaching", "Fleet and operations managers", "Manager level and above"],
     ],
   },
 };
@@ -201,8 +114,8 @@ const activate = (index, automatic = false) => {
   panel.querySelector("[data-spec-title]").textContent = content.title;
   panel.querySelector("[data-spec-fields]").innerHTML = content.fields
     .map(
-      ([group, criteria, review]) =>
-        `<div><strong>${group}</strong><span>${criteria}</span><em>${review}</em></div>`,
+      ([label, value, detail]) =>
+        `<div><em>${label}</em><strong>${value}</strong><span>${detail}</span></div>`,
     )
     .join("");
   panel.querySelector("[data-spec-status]").textContent =

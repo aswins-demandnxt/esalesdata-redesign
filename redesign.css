@@ -3940,9 +3940,7 @@ h3 {
   line-height: 28px;
 }
 
-.why-section {
-  background: var(--peach);
-}
+
 
 .why-section .why-panel {
   margin-top: 0;
@@ -4668,7 +4666,7 @@ h3 {
 
 /* Dark proof interval to restore the light and dark page rhythm */
 .why-section {
-  background: var(--red-950);
+  background: var(--red-900);
   color: var(--white);
 }
 
@@ -4686,7 +4684,7 @@ h3 {
   height: 40px;
   display: grid;
   place-items: center;
-  color: var(--red-100);
+  color: var(--red-50);
   background: var(--red-800);
   border-radius: 50%;
 }
@@ -5438,7 +5436,7 @@ h3 {
 
 .hero-flow-stats > div {
   padding: 0 clamp(16px, 3vw, 38px);
-  border-left: 1px solid var(--line);
+  /* border-left: 1px solid var(--line); */
 }
 
 .hero-flow-stats > div:first-child {

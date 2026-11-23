@@ -383,12 +383,12 @@ svg {
 }
 .split-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 0.7fr);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
   align-items: end;
   gap: 80px;
 }
 .split-heading h2 {
-  max-width: 13ch;
+  max-width: 24ch;
 }
 .split-heading p {
   margin: 0 0 3px;
@@ -427,7 +427,7 @@ svg {
 .industries-hero-copy .button {
   min-height: 46px;
   padding-inline: 17px;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 .specification-board {
   position: relative;
@@ -678,7 +678,7 @@ svg {
     minmax(158px, 0.62fr);
   gap: 34px;
   align-items: start;
-  padding: 52px 0;
+  padding: 30px 0;
 }
 .industry-catalog-row > * {
   min-width: 0;
@@ -745,7 +745,7 @@ svg {
   gap: 100px;
 }
 .industry-quality-heading h2 {
-  max-width: 12ch;
+  max-width: 24ch;
 }
 .industry-quality-heading p {
   margin: 0 0 4px;
@@ -795,7 +795,7 @@ svg {
   gap: 100px;
 }
 .contact-copy h2 {
-  max-width: 12ch;
+  max-width: 16ch;
 }
 .contact-copy > p {
   margin: 23px 0 32px;
@@ -1211,6 +1211,7 @@ svg {
 .industry-catalog-name h3 {
   font-size: 24px;
   line-height: 32px;
+  margin: 5px 0;
 }
 
 .industry-catalog-row > p {
@@ -1218,6 +1219,7 @@ svg {
   margin: 0;
   font-size: 16px;
   line-height: 24px;
+  margin-left: 8px;
 }
 
 .industry-catalog-row ul {
@@ -1251,6 +1253,7 @@ svg {
   color: var(--red-800);
   font-size: 14px;
   line-height: 20px;
+  margin-left: 8px;
 }
 
 .industry-catalog-row .text-link .ph {
@@ -1270,6 +1273,11 @@ svg {
 .industry-quality-heading {
   grid-template-columns: 1fr 1fr;
   align-items: end;
+  margin-bottom: 2.4rem;
+  
+}
+.industry-quality-heading h2{
+  margin:0;
 }
 
 .industry-quality-heading h2,
@@ -2141,17 +2149,8 @@ svg {
   gap: clamp(32px, 6vw, 80px);
 }
 
-.industry-data-eyebrow {
-  margin: 0 0 14px;
-  color: var(--red-800);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .industry-data-spec-heading h2 {
-  max-width: 16ch;
+  max-width: 24ch;
   margin: 0;
   font-size: clamp(2rem, 3.5vw, 2.75rem);
   letter-spacing: -0.035em;
@@ -2167,137 +2166,134 @@ svg {
 }
 
 .industry-data-summary {
-  margin-bottom: 36px;
-  padding-block: 17px;
-  display: grid;
-  grid-template-columns: 0.8fr 0.9fr 1.3fr;
-  border-block: 1px solid rgba(127, 16, 32, 0.28);
+  margin-bottom: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 16px 56px;
 }
 
 .industry-data-summary > div {
   min-width: 0;
-  padding: 0 24px;
   display: flex;
   align-items: baseline;
   gap: 12px;
-  border-left: 1px solid rgba(127, 16, 32, 0.18);
-}
-
-.industry-data-summary > div:first-child {
-  padding-left: 0;
-  border-left: 0;
 }
 
 .industry-data-summary strong {
-  flex: none;
   color: var(--red-800);
   font-family: var(--display);
-  font-size: clamp(24px, 3vw, 34px);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   line-height: 1;
 }
 
-.industry-data-summary > div:last-child strong {
-  font-family: var(--body);
-  font-size: 14px;
-  letter-spacing: 0;
-}
-
 .industry-data-summary span {
+  max-width: 22ch;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.45;
 }
 
-.industry-data-schema {
-  border-top: 1px solid var(--ink);
-}
-
-.industry-data-schema-head,
-.industry-data-schema-row {
+.filter-grid {
   display: grid;
-  grid-template-columns: minmax(150px, 0.78fr) minmax(0, 1.1fr) minmax(0, 1.12fr);
-  gap: 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.industry-data-schema-head {
-  min-height: 42px;
-  align-items: center;
-  border-bottom: 1px solid rgba(37, 7, 13, 0.24);
-  color: var(--ink-soft);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.industry-data-schema-row {
-  min-height: 76px;
-  padding-block: 16px;
-  align-items: baseline;
-  border-bottom: 1px solid rgba(37, 7, 13, 0.16);
-  transition: background-color 200ms ease;
-}
-
-.industry-data-schema-row:hover {
-  background: rgba(255, 255, 255, 0.5);
-}
-
-.industry-data-schema-row > strong {
+.filter-card {
+  padding: 32px;
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 18px;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-card-name {
+  display: flex;
+  align-items: center;
   gap: 12px;
-  color: var(--ink);
-  font-size: 14px;
 }
 
-.industry-data-schema-row > strong span {
+.filter-card-name .ph {
   color: var(--red-700);
-  font-family: var(--display);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-size: 24px;
 }
 
-.industry-data-schema-row > span {
-  color: var(--ink-soft);
-  font-size: 13px;
-  line-height: 1.5;
+.filter-card-name h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.65rem;
+  line-height: 1.06;
 }
 
-.industry-data-schema-foot {
-  padding-top: 20px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
-  align-items: start;
-  gap: 26px;
+.filter-chips {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
 }
 
-.industry-data-schema-foot p {
+.filter-chips li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: var(--red-800);
+  background: var(--red-50);
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.filter-output {
   margin: 0;
   color: var(--ink-soft);
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.55;
 }
 
-.industry-data-schema-foot p strong {
-  margin-right: 5px;
+.filter-output strong {
+  margin-right: 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.filter-note {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.filter-note p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.filter-note p strong {
   color: var(--ink);
 }
 
-.industry-data-schema-foot .text-link {
+.filter-note .text-link {
   display: inline-flex;
+  flex: none;
   align-items: center;
   gap: 8px;
   white-space: nowrap;
 }
 
-.industry-data-schema-foot .text-link .ph {
+.filter-note .text-link .ph {
   transition: transform 250ms var(--ease);
 }
 
-.industry-data-schema-foot .text-link:hover .ph {
+.filter-note .text-link:hover .ph {
   transform: translateX(4px);
 }
 
@@ -2305,20 +2301,6 @@ svg {
   .industry-data-spec-heading {
     grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
     gap: 30px;
-  }
-
-  .industry-data-schema-head,
-  .industry-data-schema-row {
-    grid-template-columns: minmax(130px, 0.75fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
-  }
-
-  .industry-data-schema-foot {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .industry-data-schema-foot .text-link {
-    grid-column: 1 / -1;
   }
 }
 
@@ -2329,58 +2311,22 @@ svg {
   }
 
   .industry-data-summary {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .industry-data-summary > div,
-  .industry-data-summary > div:first-child {
-    min-height: 56px;
-    padding: 10px 0;
-    border-left: 0;
-    border-bottom: 1px solid rgba(127, 16, 32, 0.16);
-  }
-
-  .industry-data-summary > div:last-child {
-    border-bottom: 0;
-  }
-
-  .industry-data-schema-head {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .industry-data-schema-row {
-    min-height: 0;
-    padding-block: 18px;
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
-
-  .industry-data-schema-row > span::before {
-    margin-bottom: 3px;
-    display: block;
-    color: var(--red-800);
-    content: attr(data-label);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .industry-data-schema-foot {
-    grid-template-columns: 1fr;
+    flex-direction: column;
     gap: 14px;
   }
 
-  .industry-data-schema-foot .text-link {
-    grid-column: auto;
+  .filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-card {
+    padding: 24px;
+  }
+
+  .filter-note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
   }
 }
 
@@ -2511,4 +2457,222 @@ svg {
     min-height: 54px;
     padding: 4px 6px 4px 10px;
   }
+}
+
+/* ==========================================================================
+   Industries hero: stacked layout (no side-by-side)
+   Centered headline stack, then a full-width market rail and spec panel.
+   Sized with vh clamps so the whole hero fits above the fold.
+   ========================================================================== */
+.industries-page-hero .industries-hero-layout {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 3.4vh, 36px);
+  padding-block: clamp(16px, 3vh, 36px);
+}
+
+.industries-page-hero .industries-hero-intro {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.8vh, 18px);
+  text-align: center;
+}
+
+.industries-page-hero .industries-hero-intro h1 {
+  max-width: 30ch;
+  margin: 0;
+  font-size: clamp(2.25rem, 6.4vh, 4rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.industries-page-hero .industries-hero-copy {
+  display: flex;
+  max-width: 64ch;
+  flex-direction: column;
+  align-items: center;
+  justify-self: center;
+  gap: 0;
+  margin-inline: auto;
+}
+
+.industries-page-hero .industries-hero-copy > p {
+  margin: 0;
+  font-size: clamp(0.95rem, 2vh, 1.08rem);
+  line-height: 1.55;
+}
+
+.industries-page-hero .industries-hero-copy .hero-actions {
+  justify-content: center;
+  margin-top: clamp(14px, 2.4vh, 24px);
+}
+
+/* Board: one full-width panel */
+.industries-page-hero .specification-board {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0;
+}
+
+.industries-page-hero .specification-board-head {
+  min-height: 44px;
+  padding: 0 20px;
+}
+
+.industries-page-hero .specification-workspace {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* Market rail: a single horizontal row of pills */
+.industries-page-hero .specification-markets {
+  display: flex;
+  max-height: none;
+  align-content: normal;
+  gap: 6px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.industries-page-hero .specification-markets::-webkit-scrollbar {
+  display: none;
+}
+
+.industries-page-hero .specification-markets button {
+  display: inline-flex;
+  width: auto;
+  min-height: 40px;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.industries-page-hero .specification-markets button.is-active {
+  transform: none;
+}
+
+.industries-page-hero .specification-markets button > .ph {
+  font-size: 18px;
+}
+
+.industries-page-hero .specification-markets button strong {
+  overflow: visible;
+  font-size: 14px;
+}
+
+/* Detail: title row, then three field cards across */
+.industries-page-hero .specification-detail {
+  align-content: start;
+  padding: 16px 20px 0;
+}
+
+.industries-page-hero .specification-detail-head strong {
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.industries-page-hero .specification-fields-head {
+  display: none;
+}
+
+.industries-page-hero .specification-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: none;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.industries-page-hero .specification-fields > div {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--red-50);
+}
+
+.industries-page-hero .specification-fields strong {
+  color: var(--ink);
+}
+
+.industries-page-hero .specification-fields em {
+  margin-top: 4px;
+}
+
+.industries-page-hero .specification-detail-footer {
+  min-height: 40px;
+  margin: 16px -20px 0;
+  padding-inline: 20px;
+}
+
+/* Short laptop screens: drop the secondary title row to stay above the fold */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .industries-page-hero .specification-detail-head {
+    display: none;
+  }
+
+  .industries-page-hero .specification-detail {
+    padding-top: 12px;
+  }
+
+  .industries-page-hero .specification-fields {
+    margin-top: 0;
+  }
+}
+
+/* Tablet and mobile: natural height, stacked fields */
+@media (max-width: 1023px) {
+  .industries-page-hero .industries-hero-layout {
+    gap: 28px;
+  }
+
+  .industries-page-hero .industries-hero-intro h1 {
+    font-size: clamp(2.25rem, 7vw, 3.25rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .industries-page-hero .industries-hero-copy .hero-actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 20px;
+  }
+
+  .industries-page-hero .specification-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .industries-page-hero .specification-markets button {
+    flex: none;
+  }
+}
+
+/* Hero example cards: small label, then value and detail */
+.industries-page-hero .specification-fields em {
+  order: -1;
+  margin-top: 0;
+  color: var(--red-700);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.industries-page-hero .specification-fields strong {
+  font-size: 15px;
 }
