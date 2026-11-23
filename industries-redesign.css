@@ -1871,6 +1871,14 @@ svg {
   padding: 48px 0 80px;
 }
 
+/* Prevent "What do you need?" value from wrapping to two lines */
+.contact-section .custom-select-trigger [data-select-value] {
+  white-space: nowrap;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 @media (max-width: 760px) {
   .industries-page-hero {
     padding-bottom: 64px;
