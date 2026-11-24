@@ -5044,7 +5044,7 @@ h3 {
   max-width: 690px;
   margin: 0;
   color: var(--ink-soft);
-  font-size: clamp(0.875rem, 2.3vh, 1.125rem);
+  font-size: 1.05rem;
   line-height: 1.5;
   text-wrap: pretty;
 }
@@ -5417,11 +5417,15 @@ h3 {
 
 .hero-flow-stats {
   margin: 0;
-  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
+}
+
+.hero-stats-band {
+  padding: 40px 24px;
+  background: hsla(14, 57%, 93%, 0.7);
 }
 
 .hero-flow-stats > div {
@@ -5439,7 +5443,7 @@ h3 {
   justify-content: center;
   gap: 8px;
   color: var(--red-800);
-  font-size: clamp(1.375rem, 3.8vh, 2rem);
+  font-size: clamp(2rem, 5vh, 2.75rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -5454,9 +5458,9 @@ h3 {
 }
 
 .hero-flow-stats dd {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   color: var(--ink-soft);
-  font-size: clamp(0.75rem, 1.9vh, 0.875rem);
+  font-size: clamp(0.875rem, 2vh, 1rem);
 }
 
 /* Refine shared heading scale and section rhythm. */
@@ -5473,7 +5477,7 @@ h3 {
 }
 
 .hero-flow-intro h1 {
-  font-size: clamp(2.75rem, 7.2vh, 4.5rem);
+  font-size: clamp(3rem, 8.5vh, 5.5rem);
 }
 
 .section-heading {
@@ -5528,7 +5532,7 @@ h3 {
 
   .hero-flow-intro h1 {
     max-width: 17ch;
-    font-size: clamp(2.25rem, 10vw, 3.25rem);
+    font-size: clamp(2.5rem, 11vw, 3.75rem);
     line-height: 1.04;
   }
 
