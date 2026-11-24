@@ -624,7 +624,14 @@
           </div>
 
           <div class="precision-stage" aria-hidden="true">
-            <img src="assets/world-map.svg">
+            <img
+              src="assets/world-map.png"
+              width="1000"
+              height="667"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            >
             <div class="precision-filter precision-filter-industry">
               <i class="ph ph-factory" aria-hidden="true"></i>
               <span>
@@ -720,48 +727,108 @@
         <div class="shell industry-quality-heading">
           <h2>Review the sample before delivery.</h2>
           <p>
-            Approve the layout first. You confirm the fields, their order and
-            the checks applied before we prepare the complete file.
+            Explore an illustrative industry dataset, then choose which fields
+            appear in the preview.
           </p>
         </div>
         <div class="shell delivery-format-layout">
-          <div
-            class="delivery-sample"
-            aria-label="Example delivery field structure"
-          >
-            <div class="delivery-sample-head">
-              <strong>Field</strong
-              ><span style="color: var(--red-100)">Example value</span
-              ><span style="color: var(--red-100)">Set during scoping</span>
+          <div class="delivery-preview">
+            <div class="delivery-preview-toolbar">
+              <label for="sample-industry">Industry sample</label>
+              <select id="sample-industry" data-sample-industry>
+                <option value="logistics">Freight &amp; Logistics</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="banking">Banking &amp; Finance</option>
+                <option value="manufacturing">Manufacturing</option>
+                <option value="professionals">Professional Services</option>
+                <option value="it">IT &amp; Technology</option>
+                <option value="telecom">Telecommunications</option>
+                <option value="education">Education</option>
+                <option value="realEstate">Real Estate</option>
+                <option value="construction">Construction</option>
+              </select>
+              <p id="sample-disclaimer">
+                Illustrative sample records—not real contacts or verification claims.
+              </p>
             </div>
-            <div>
-              <strong>Company name</strong><span>Northwind Freight Ltd</span
-              ><em>Naming and format</em>
+
+            <fieldset class="delivery-field-picker">
+              <legend>Choose fields for this preview</legend>
+              <div class="delivery-field-groups">
+                <div class="delivery-field-group" role="group" aria-label="Contact information">
+                  <h3>Contact information</h3>
+                  <label><input type="checkbox" data-sample-field="contact" checked> Contact</label>
+                  <label><input type="checkbox" data-sample-field="jobTitle" checked> Job title</label>
+                  <label><input type="checkbox" data-sample-field="email"> Business email</label>
+                  <label><input type="checkbox" data-sample-field="phone"> Phone</label>
+                </div>
+                <div class="delivery-field-group" role="group" aria-label="Organization information">
+                  <h3>Organization information</h3>
+                  <label><input type="checkbox" data-sample-field="organization" checked> Organization</label>
+                  <label><input type="checkbox" data-sample-field="companySize"> Company size</label>
+                </div>
+                <div class="delivery-field-group" role="group" aria-label="Location">
+                  <h3>Location</h3>
+                  <label><input type="checkbox" data-sample-field="location" checked> City, state</label>
+                </div>
+                <div class="delivery-field-group" role="group" aria-label="Classification">
+                  <h3>Classification</h3>
+                  <label><input type="checkbox" data-sample-field="industryDetail" checked> Industry detail</label>
+                  <label><input type="checkbox" data-sample-field="reviewStatus"> Review state (example)</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="delivery-sample" data-sample-table-wrap>
+              <table aria-describedby="sample-disclaimer">
+                <caption data-sample-caption>Illustrative Freight &amp; Logistics records</caption>
+                <thead>
+                  <tr data-sample-head>
+                    <th scope="col" data-field="organization">Organization</th>
+                    <th scope="col" data-field="contact">Contact</th>
+                    <th scope="col" data-field="jobTitle">Job title</th>
+                    <th scope="col" data-field="location">City, state</th>
+                    <th scope="col" data-field="industryDetail">Service segment</th>
+                  </tr>
+                </thead>
+                <tbody data-sample-rows>
+                  <tr>
+                    <td data-field="organization">Northwind Freight Ltd</td>
+                    <td data-field="contact">Daniel Foster</td>
+                    <td data-field="jobTitle">Head of Operations</td>
+                    <td data-field="location">Dallas, TX</td>
+                    <td data-field="industryDetail">Regional freight carrier</td>
+                  </tr>
+                  <tr>
+                    <td data-field="organization">Meridian Haulage</td>
+                    <td data-field="contact">Priya Shah</td>
+                    <td data-field="jobTitle">Procurement Director</td>
+                    <td data-field="location">Chicago, IL</td>
+                    <td data-field="industryDetail">Intermodal transport</td>
+                  </tr>
+                  <tr>
+                    <td data-field="organization">Blue Ridge Distribution</td>
+                    <td data-field="contact">Marcus Lee</td>
+                    <td data-field="jobTitle">Fleet Operations Manager</td>
+                    <td data-field="location">Atlanta, GA</td>
+                    <td data-field="industryDetail">Third-party logistics</td>
+                  </tr>
+                  <tr>
+                    <td data-field="organization">Cedar Route Logistics</td>
+                    <td data-field="contact">Olivia Brooks</td>
+                    <td data-field="jobTitle">VP, Supply Chain</td>
+                    <td data-field="location">Denver, CO</td>
+                    <td data-field="industryDetail">Dedicated fleet services</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-            <div>
-              <strong>Industry</strong><span>Freight and logistics</span
-              ><em>Category level</em>
-            </div>
-            <div>
-              <strong>Decision role</strong><span>Head of Operations</span
-              ><em>Titles and seniority</em>
-            </div>
-            <div>
-              <strong>Business email</strong><span>name@company.com</span
-              ><em>Whether it is included</em>
-            </div>
-          </div>
-          <div class="delivery-options">
-            <small>Delivery formats</small>
-            <h3>Prepared for the system your team uses.</h3>
-            <p>
-              Choose the field order during scoping, then receive the agreed
-              structure in a common CRM-ready format.
-            </p>
-            <div>
-              <span>CSV</span><span>XLS</span><span>Text</span
-              ><span>CRM-ready fields</span>
-            </div>
+            <p class="delivery-sample-status" data-sample-status aria-live="polite"></p>
+
+            <footer class="delivery-preview-footer">
+              <p><strong>Delivery:</strong> CSV, XLSX or CRM-ready structure.</p>
+              <p>Field order and final output are agreed during project scoping.</p>
+            </footer>
           </div>
         </div>
       </section>

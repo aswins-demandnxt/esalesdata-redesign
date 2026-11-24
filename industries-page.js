@@ -184,3 +184,251 @@ document.querySelectorAll("[data-scope-market]").forEach((link) =>
     if (market) market.value = link.dataset.scopeMarket;
   }),
 );
+
+const sampleIndustrySelect = document.querySelector("[data-sample-industry]");
+const sampleTable = document.querySelector(".delivery-sample table");
+const sampleTableHead = sampleTable?.querySelector("[data-sample-head]");
+const sampleTableRows = sampleTable?.querySelector("[data-sample-rows]");
+const sampleTableCaption = sampleTable?.querySelector("[data-sample-caption]");
+const sampleStatus = document.querySelector("[data-sample-status]");
+const sampleFieldInputs = [
+  ...document.querySelectorAll("[data-sample-field]"),
+];
+
+const sampleFieldDefinitions = [
+  { key: "organization", label: "Organization" },
+  { key: "contact", label: "Contact" },
+  { key: "jobTitle", label: "Job title" },
+  { key: "email", label: "Business email" },
+  { key: "phone", label: "Phone" },
+  { key: "location", label: "City, state" },
+  { key: "companySize", label: "Company size" },
+  { key: "industryDetail", label: "Industry detail" },
+  { key: "reviewStatus", label: "Review state (example)" },
+];
+
+const illustrativeReviewStates = [
+  "Example: reviewed",
+  "Example: pending",
+  "Example: reviewed",
+  "Example: for review",
+];
+
+const createSampleRecords = (organizations, contacts, titles, locations, sizes, details) =>
+  organizations.map((organization, index) => ({
+    organization,
+    contact: contacts[index],
+    jobTitle: titles[index],
+    email: `${contacts[index].toLowerCase().replace(/[^a-z]+/g, ".").replace(/^\.+|\.+$/g, "")}@example.com`,
+    phone: `(202) 555-01${String(index + 1).padStart(2, "0")}`,
+    location: locations[index],
+    companySize: sizes[index],
+    industryDetail: details[index],
+    reviewStatus: illustrativeReviewStates[index],
+  }));
+
+const sampleIndustryData = {
+  logistics: {
+    label: "Freight & Logistics",
+    detailLabel: "Service segment",
+    records: createSampleRecords(
+      ["Northwind Freight Ltd", "Meridian Haulage", "Blue Ridge Distribution", "Cedar Route Logistics"],
+      ["Daniel Foster", "Priya Shah", "Marcus Lee", "Olivia Brooks"],
+      ["Head of Operations", "Procurement Director", "Fleet Operations Manager", "VP, Supply Chain"],
+      ["Dallas, TX", "Chicago, IL", "Atlanta, GA", "Denver, CO"],
+      ["201–500", "501–1,000", "51–200", "1,001–5,000"],
+      ["Regional freight carrier", "Intermodal transport", "Third-party logistics", "Dedicated fleet services"],
+    ),
+  },
+  healthcare: {
+    label: "Healthcare",
+    detailLabel: "Care setting",
+    records: createSampleRecords(
+      ["Harborview Medical Group", "Northline Health Partners", "Meridian Care Network", "Cedar Grove Clinics"],
+      ["Sarah Mitchell", "David Chen", "Rachel Adams", "Victor Patel"],
+      ["Director of Procurement", "VP, Supply Chain", "Director of Operations", "Practice Administrator"],
+      ["Seattle, WA", "Boston, MA", "Austin, TX", "Portland, OR"],
+      ["201–500", "1,001–5,000", "501–1,000", "51–200"],
+      ["Regional hospital", "Multi-site health system", "Ambulatory care", "Specialty clinics"],
+    ),
+  },
+  banking: {
+    label: "Banking & Finance",
+    detailLabel: "Institution type",
+    records: createSampleRecords(
+      ["Summit Ridge Capital", "Granite Harbor Bank", "Pinecrest Financial Group", "Cedar Valley Credit Union"],
+      ["Emily Foster", "Andrew Kim", "Nina Rodriguez", "Thomas Reed"],
+      ["Head of Technology", "Chief Information Officer", "VP, Risk Operations", "Director of Procurement"],
+      ["New York, NY", "Chicago, IL", "Miami, FL", "Minneapolis, MN"],
+      ["201–500", "1,001–5,000", "501–1,000", "51–200"],
+      ["Investment advisory", "Community banking", "Financial services", "Credit union"],
+    ),
+  },
+  manufacturing: {
+    label: "Manufacturing",
+    detailLabel: "Production focus",
+    records: createSampleRecords(
+      ["Crestline Components", "Redwood Industrial Systems", "Atlantic Motion Works", "Pine Harbor Materials"],
+      ["Michael Torres", "Lauren Patel", "James Walker", "Maya Brooks"],
+      ["Director of Procurement", "VP, Operations", "Supply Chain Manager", "Plant Director"],
+      ["Cleveland, OH", "Milwaukee, WI", "Charlotte, NC", "Grand Rapids, MI"],
+      ["201–500", "501–1,000", "51–200", "1,001–5,000"],
+      ["Precision components", "Industrial equipment", "Motion systems", "Packaging materials"],
+    ),
+  },
+  professionals: {
+    label: "Professional Services",
+    detailLabel: "Practice area",
+    records: createSampleRecords(
+      ["Westbridge Legal Group", "Cedar Hill Advisory", "Northstar Accounting Partners", "Summit Gate Counsel"],
+      ["Avery Collins", "Jordan Rivera", "Morgan Blake", "Taylor Kim"],
+      ["Managing Partner", "Chief Operating Officer", "Managing Director", "Director of Business Development"],
+      ["Boston, MA", "London, UK", "Toronto, ON", "Denver, CO"],
+      ["51–200", "11–50", "201–500", "51–200"],
+      ["Corporate law", "Management consulting", "Accounting", "Commercial litigation"],
+    ),
+  },
+  it: {
+    label: "IT & Technology",
+    detailLabel: "Service focus",
+    records: createSampleRecords(
+      ["Northstar Cloud Services", "Pinecrest Systems Group", "Blue Harbor Networks", "Cedar Stack Solutions"],
+      ["Casey Morgan", "Riley Thompson", "Samir Desai", "Jamie Chen"],
+      ["Chief Technology Officer", "VP, Service Delivery", "Director of IT", "Head of Security"],
+      ["Toronto, ON", "Vancouver, BC", "Denver, CO", "Raleigh, NC"],
+      ["51–200", "201–500", "11–50", "501–1,000"],
+      ["Cloud managed services", "IT consulting", "Network security", "Software services"],
+    ),
+  },
+  telecom: {
+    label: "Telecommunications",
+    detailLabel: "Network type",
+    records: createSampleRecords(
+      ["Cedar Valley Broadband", "Northline Fibre Networks", "Summit Ridge Telecom", "Bluewater Communications"],
+      ["Alex Bennett", "Robin Singh", "Cameron Price", "Drew Wilson"],
+      ["Director of Network Operations", "VP, Engineering", "Procurement Manager", "Head of Field Services"],
+      ["Boise, ID", "Calgary, AB", "Columbus, OH", "Tampa, FL"],
+      ["51–200", "201–500", "501–1,000", "51–200"],
+      ["Regional broadband", "Fibre provider", "Wireless operator", "Telecom infrastructure"],
+    ),
+  },
+  education: {
+    label: "Education",
+    detailLabel: "Institution type",
+    records: createSampleRecords(
+      ["Pine Valley Community College", "North Harbor Technical Institute", "Cedar Grove Learning Network", "Summit Ridge University"],
+      ["Jamie Parker", "Devin Brooks", "Morgan Ellis", "Taylor Nguyen"],
+      ["VP, Administration", "Director of IT", "Chief Operating Officer", "Procurement Director"],
+      ["Madison, WI", "Portland, ME", "Phoenix, AZ", "Columbus, OH"],
+      ["201–500", "51–200", "501–1,000", "1,001–5,000"],
+      ["Community college", "Technical institute", "Education services", "Public university"],
+    ),
+  },
+  realEstate: {
+    label: "Real Estate",
+    detailLabel: "Property focus",
+    records: createSampleRecords(
+      ["Cedar Key Property Group", "Northline Commercial Realty", "Summit Harbor Management", "Blue Ridge Property Partners"],
+      ["Reese Morgan", "Parker Shah", "Cameron Lewis", "Skylar James"],
+      ["VP, Asset Management", "Director of Acquisitions", "Property Operations Director", "Managing Partner"],
+      ["Dallas, TX", "Charlotte, NC", "Miami, FL", "Phoenix, AZ"],
+      ["51–200", "201–500", "11–50", "51–200"],
+      ["Commercial property", "Office and retail", "Multifamily", "Industrial real estate"],
+    ),
+  },
+  construction: {
+    label: "Construction",
+    detailLabel: "Trade focus",
+    records: createSampleRecords(
+      ["North Harbor Mechanical", "Cedar Ridge Contractors", "Summit Line Electric", "Pinecrest Building Group"],
+      ["Logan Hayes", "Harper Patel", "Elliot James", "Rowan Miller"],
+      ["Operations Director", "VP, Project Delivery", "Estimating Manager", "Owner"],
+      ["Seattle, WA", "Portland, OR", "Salt Lake City, UT", "Boise, ID"],
+      ["51–200", "201–500", "11–50", "201–500"],
+      ["Mechanical contracting", "Commercial construction", "Electrical contractor", "General contractor"],
+    ),
+  },
+};
+
+if (
+  sampleIndustrySelect &&
+  sampleTable &&
+  sampleTableHead &&
+  sampleTableRows &&
+  sampleTableCaption
+) {
+  let pendingRender;
+  let renderVersion = 0;
+
+  const renderSample = ({ enteringField = null } = {}) => {
+    const industry = sampleIndustryData[sampleIndustrySelect.value];
+    if (!industry) return;
+
+    const selectedFields = sampleFieldDefinitions.filter((field) =>
+      sampleFieldInputs.some(
+        (input) => input.dataset.sampleField === field.key && input.checked,
+      ),
+    );
+    if (!selectedFields.length) return;
+
+    const version = ++renderVersion;
+    const updateTable = () => {
+      if (version !== renderVersion) return;
+      sampleTableCaption.textContent = `Illustrative ${industry.label} records`;
+      sampleTableHead.replaceChildren(
+        ...selectedFields.map((field) => {
+          const heading = document.createElement("th");
+          heading.scope = "col";
+          heading.dataset.field = field.key;
+          heading.textContent =
+            field.key === "industryDetail"
+              ? industry.detailLabel
+              : field.label;
+          if (field.key === enteringField) heading.classList.add("is-entering");
+          return heading;
+        }),
+      );
+      sampleTableRows.replaceChildren(
+        ...industry.records.map((record) => {
+          const row = document.createElement("tr");
+          selectedFields.forEach((field) => {
+            const cell = document.createElement("td");
+            cell.dataset.field = field.key;
+            cell.textContent = record[field.key];
+            if (field.key === enteringField) cell.classList.add("is-entering");
+            row.append(cell);
+          });
+          return row;
+        }),
+      );
+      requestAnimationFrame(() => sampleTable.classList.remove("is-changing"));
+    };
+
+    window.clearTimeout(pendingRender);
+    if (reducedMotion.matches) {
+      updateTable();
+      return;
+    }
+
+    sampleTable.classList.add("is-changing");
+    pendingRender = window.setTimeout(updateTable, 140);
+  };
+
+  sampleIndustrySelect.addEventListener("change", () => renderSample());
+  sampleFieldInputs.forEach((input) => {
+    input.addEventListener("change", () => {
+      if (!sampleFieldInputs.some((field) => field.checked)) {
+        input.checked = true;
+        if (sampleStatus) sampleStatus.textContent = "Choose at least one field for the preview.";
+        return;
+      }
+
+      if (sampleStatus) sampleStatus.textContent = "";
+      renderSample({
+        enteringField: input.checked ? input.dataset.sampleField : null,
+      });
+    });
+  });
+
+  renderSample();
+}

@@ -1165,3 +1165,29 @@ if (requirementFlow) {
     if (reducedMotion.matches) finishScenario(scenarios[0]);
   });
 }
+
+const servicesSection = document.querySelector(".services");
+
+if (servicesSection) {
+  const servicesObserver = new IntersectionObserver(
+    ([entry]) => {
+      servicesSection.classList.toggle(
+        "is-active",
+        entry.isIntersecting && !reducedMotion.matches,
+      );
+    },
+    { threshold: 0.2 },
+  );
+
+  if (!reducedMotion.matches) servicesObserver.observe(servicesSection);
+  else servicesSection.classList.remove("is-active");
+
+  reducedMotion.addEventListener("change", (event) => {
+    if (event.matches) {
+      servicesSection.classList.remove("is-active");
+      servicesObserver.disconnect();
+    } else {
+      servicesObserver.observe(servicesSection);
+    }
+  });
+}

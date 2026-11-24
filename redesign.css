@@ -5705,3 +5705,1095 @@ h3 {
     top: 66px;
   }
 }
+
+/* Homepage services bento */
+.services .services-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(230px, auto);
+  gap: 18px;
+}
+
+.services .service-tile {
+  min-width: 0;
+  padding: clamp(20px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+}
+
+.services .service-tile-build {
+  grid-column: 1 / span 7;
+  grid-row: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(18px, 2vw, 26px);
+  background: var(--white);
+}
+
+.services .service-tile-clean {
+  grid-column: 8 / span 5;
+  grid-row: 1;
+  background: var(--red-50);
+}
+
+.services .service-tile-enrich {
+  grid-column: 8 / span 5;
+  grid-row: 2;
+  background: var(--cream);
+}
+
+.services .service-tile-verify {
+  grid-column: 1 / span 6;
+  grid-row: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 24px;
+  color: var(--white);
+  background: var(--red-950);
+}
+
+.services .service-tile-reactivate {
+  grid-column: 7 / span 3;
+  grid-row: 3;
+  background: var(--red-100);
+}
+
+.services .service-tile-maintain {
+  grid-column: 10 / span 3;
+  grid-row: 3;
+  background: var(--red-50);
+}
+
+.services .service-tile-copy {
+  min-width: 0;
+}
+
+.services .service-tile h3 {
+  margin: 0;
+  color: inherit;
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.services .service-tile-build h3 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.05;
+}
+
+.services .service-tile p {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.services .service-tile-verify p {
+  color: var(--red-100);
+}
+
+.services .service-tile a {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--red-800);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    color 250ms var(--ease),
+    gap 250ms var(--ease);
+}
+
+.services .service-tile-verify a {
+  color: var(--red-100);
+}
+
+.services .service-tile a:hover,
+.services .service-tile a:focus-visible {
+  gap: 11px;
+  color: var(--red-600);
+}
+
+.services .service-tile-verify a:hover,
+.services .service-tile-verify a:focus-visible {
+  color: var(--white);
+}
+
+.services .service-tile a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.services .service-viz {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.services .service-viz-build {
+  min-height: 0;
+  padding: clamp(18px, 2vw, 26px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) clamp(42px, 5vw, 60px) minmax(0, 0.9fr);
+  align-items: center;
+  gap: clamp(10px, 1.4vw, 18px);
+  background: var(--red-50);
+  border-radius: var(--radius);
+}
+
+.services .service-viz-criteria {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 10px;
+}
+
+.services .service-viz-criteria > div {
+  min-width: 0;
+  min-height: 76px;
+  padding: clamp(10px, 1.2vw, 15px);
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 250ms var(--ease),
+    transform 250ms var(--ease);
+}
+
+.services .service-criteria-field:hover,
+.services .service-criteria-field:focus-within {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.services .service-criteria-heading,
+.services .service-criteria-selection {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.services .service-viz-criteria span,
+.services .service-viz-audience > span,
+.services .service-viz-audience small {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.services .service-criteria-heading i {
+  flex: none;
+  color: var(--red-700);
+  font-size: 12px;
+}
+
+.services .service-criteria-selection {
+  padding-top: 6px;
+  border-top: 1px solid var(--red-50);
+}
+
+.services .service-viz-criteria b {
+  overflow: hidden;
+  color: var(--red-900);
+  font-size: 11px;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.services .service-criteria-selection i {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.services .service-viz-join {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+}
+
+.services .service-viz-join svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.services .service-viz-join path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    stroke 300ms var(--ease),
+    stroke-width 300ms var(--ease);
+}
+
+.services .service-viz-join .service-viz-flow-arrow {
+  stroke: var(--red-700);
+  stroke-width: 1.75;
+}
+
+.services .service-tile-build:hover .service-viz-join path,
+.services .service-tile-build:focus-within .service-viz-join path {
+  stroke: var(--red-600);
+}
+
+.services .service-tile-build:hover .service-viz-join .service-viz-flow-arrow,
+.services .service-tile-build:focus-within .service-viz-join .service-viz-flow-arrow {
+  stroke: var(--red-800);
+}
+
+.services .service-viz-audience {
+  grid-column: auto;
+  align-content: stretch;
+  min-height: 100%;
+  padding: clamp(14px, 1.6vw, 20px);
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  background: var(--red-100);
+  border-radius: var(--radius-sm);
+}
+
+.services .service-audience-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.services .service-audience-heading span {
+  color: var(--ink-soft);
+  font-size: 10px;
+}
+
+.services .service-audience-heading i {
+  flex: none;
+  color: var(--red-700);
+  font-size: 14px;
+}
+
+.services .service-viz-audience strong {
+  color: var(--red-950);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.services .service-audience-criteria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.services .service-audience-criteria span {
+  padding: 3px 6px;
+  color: var(--red-900);
+  background: rgb(255 255 255 / 55%);
+  border-radius: 4px;
+  font-size: 9px;
+}
+
+.services .service-audience-matches {
+  padding-top: 9px;
+  display: grid;
+  gap: 7px;
+  border-top: 1px solid rgb(112 0 22 / 12%);
+}
+
+.services .service-audience-matches span {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--red-900);
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.services .service-audience-matches i {
+  flex: none;
+  color: var(--red-700);
+  font-size: 11px;
+}
+
+.services .service-viz-clean {
+  min-height: 82px;
+  margin-top: auto;
+  padding: 12px;
+  display: grid;
+  gap: 6px;
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.services .service-record {
+  min-width: 0;
+  padding: 7px 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  background: var(--red-50);
+  border-radius: 6px;
+  transition:
+    transform 300ms var(--ease),
+    opacity 300ms var(--ease);
+}
+
+.services .service-record b {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.services .service-record span {
+  color: var(--ink-soft);
+  font-size: 9px;
+}
+
+.services .service-record em {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  color: var(--red-800);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.services .service-record-duplicate {
+  opacity: 0.55;
+  text-decoration: line-through;
+  text-decoration-color: var(--red-700);
+}
+
+.services .service-tile-clean:hover .service-record-duplicate,
+.services .service-tile-clean:focus-within .service-record-duplicate {
+  transform: translateX(-3px);
+}
+
+.services .service-record-merged {
+  background: var(--red-100);
+}
+
+.services .service-record-merged em {
+  color: var(--red-950);
+}
+
+.services .service-viz-enrich {
+  min-height: 82px;
+  margin-top: auto;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1.15fr);
+  align-items: center;
+  gap: 7px;
+  background: var(--red-50);
+  border-radius: var(--radius);
+}
+
+.services .service-viz-enrich > div {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.services .service-viz-enrich > i {
+  color: var(--red-700);
+  font-size: 15px;
+  transition: transform 300ms var(--ease);
+}
+
+.services .service-tile-enrich:hover .service-viz-enrich > i,
+.services .service-tile-enrich:focus-within .service-viz-enrich > i {
+  transform: translateX(3px);
+}
+
+.services .service-viz-enrich b,
+.services .service-viz-enrich span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.services .service-viz-enrich b {
+  font-size: 9px;
+}
+
+.services .service-viz-enrich span {
+  color: var(--ink-soft);
+  font-size: 8px;
+}
+
+.services .service-enriched-record span {
+  color: var(--red-900);
+  font-weight: 600;
+}
+
+.services .service-viz-verify {
+  min-width: 0;
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+  color: var(--ink);
+  background: var(--red-900);
+  border-radius: var(--radius);
+}
+
+.services .service-verify-step {
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.services .service-verify-step b {
+  color: var(--red-100);
+  font-size: 9px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.services .service-verify-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.services .service-verify-results span {
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--red-950);
+  background: var(--red-100);
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.services .service-verify-results span:first-child {
+  color: var(--red-950);
+  background: var(--white);
+}
+
+.services .service-verify-results i {
+  flex: none;
+  font-size: 12px;
+}
+
+.services .service-viz-reactivate {
+  min-height: 80px;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+
+.services .service-viz-reactivate > div {
+  min-width: 0;
+  padding: 9px;
+  display: grid;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.65);
+  border-radius: var(--radius-sm);
+}
+
+.services .service-viz-reactivate span,
+.services .service-viz-reactivate b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.services .service-viz-reactivate span {
+  color: var(--red-950);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.services .service-viz-reactivate b {
+  color: var(--ink-soft);
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.services .service-viz-reactivate > i {
+  color: var(--red-800);
+  font-size: 14px;
+  transition: transform 300ms var(--ease);
+}
+
+.services .service-tile-reactivate:hover .service-viz-reactivate > i,
+.services .service-tile-reactivate:focus-within .service-viz-reactivate > i {
+  transform: translateX(3px);
+}
+
+.services .service-viz-maintain {
+  min-height: 80px;
+  margin-top: auto;
+  padding: 12px;
+  display: grid;
+  align-content: center;
+  gap: 7px;
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.services .service-maintain-line,
+.services .service-maintain-labels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+
+.services .service-maintain-line {
+  height: 8px;
+  align-items: center;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+
+.services .service-maintain-line span {
+  width: 8px;
+  height: 8px;
+  justify-self: center;
+  background: var(--red-700);
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--red-700);
+}
+
+.services .service-maintain-labels b {
+  color: var(--ink-soft);
+  font-size: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.services .service-maintain-record {
+  padding-top: 7px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--red-50);
+  font-size: 9px;
+}
+
+.services .service-maintain-record strong {
+  color: var(--red-900);
+  font-weight: 650;
+}
+
+.services .service-facts {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+@media (max-width: 1020px) {
+  .services .services-bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: minmax(230px, auto);
+  }
+
+  .services .service-tile-build {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto;
+    align-items: center;
+    gap: clamp(20px, 3vw, 38px);
+  }
+
+  .services .service-viz-build {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 10px;
+  }
+
+  .services .service-viz-criteria {
+    gap: 7px;
+  }
+
+  .services .service-viz-criteria > div {
+    min-height: 0;
+    padding: 9px;
+  }
+
+  .services .service-viz-join span {
+    width: 1px;
+    height: 24px;
+    transform-origin: top;
+  }
+
+  .services .service-viz-audience {
+    grid-column: 1 / -1;
+    min-height: 0;
+    padding: 12px;
+    gap: 5px;
+  }
+
+  .services .service-viz-audience strong {
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .services .service-tile-clean,
+  .services .service-tile-enrich {
+    grid-column: span 3;
+    grid-row: auto;
+  }
+
+  .services .service-tile-verify {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .services .service-tile-reactivate,
+  .services .service-tile-maintain {
+    grid-column: span 3;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .services .services-bento {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    gap: 14px;
+  }
+
+  .services .service-tile,
+  .services .service-tile-build,
+  .services .service-tile-clean,
+  .services .service-tile-enrich,
+  .services .service-tile-verify,
+  .services .service-tile-reactivate,
+  .services .service-tile-maintain {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .services .service-tile-build,
+  .services .service-tile-verify {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .services .service-tile {
+    padding: 22px;
+    gap: 16px;
+  }
+
+  .services .service-viz-clean,
+  .services .service-viz-enrich,
+  .services .service-viz-reactivate,
+  .services .service-viz-maintain {
+    margin-top: 0;
+  }
+
+  .services .service-viz-build {
+    grid-template-columns: minmax(0, 1fr) 24px;
+  }
+
+  .services .service-viz-criteria > div {
+    padding: 7px;
+    gap: 4px;
+  }
+
+  .services .service-criteria-selection {
+    padding-top: 4px;
+  }
+
+  .services .service-viz-audience {
+    padding: 10px;
+    gap: 5px;
+  }
+
+  .services .service-audience-matches {
+    padding-top: 7px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .services .service-audience-matches span {
+    font-size: 9px;
+  }
+
+  .services .service-verify-results span {
+    font-size: 10px;
+  }
+}
+
+/* Purposeful service visualization sequences */
+@keyframes service-build-field {
+  0%, 8% {
+    background: var(--white);
+    transform: translateY(0);
+  }
+  18%, 68% {
+    background: var(--cream);
+    transform: translateY(-2px);
+  }
+  78%, 100% {
+    background: var(--white);
+    transform: translateY(0);
+  }
+}
+
+@keyframes service-build-path {
+  0%, 12% {
+    stroke-dashoffset: 180;
+  }
+  38%, 72% {
+    stroke-dashoffset: 0;
+  }
+  92%, 100% {
+    stroke-dashoffset: 180;
+  }
+}
+
+@keyframes service-build-output {
+  0%, 38% {
+    opacity: 0.72;
+    transform: translateX(4px);
+  }
+  58%, 78% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.services.is-active .service-tile-build .service-criteria-field {
+  animation: service-build-field 3.8s var(--ease) both;
+}
+
+.services.is-active .service-tile-build .service-criteria-field:nth-child(2) {
+  animation-delay: 360ms;
+}
+
+.services.is-active .service-tile-build .service-criteria-field:nth-child(3) {
+  animation-delay: 720ms;
+}
+
+.services.is-active .service-tile-build .service-criteria-field:nth-child(4) {
+  animation-delay: 1080ms;
+}
+
+.services.is-active .service-tile-build .service-viz-join path:not(.service-viz-flow-arrow) {
+  stroke-dasharray: 180;
+  animation: service-build-path 3.8s var(--ease) both;
+}
+
+.services.is-active .service-tile-build .service-viz-join path:nth-of-type(2) {
+  animation-delay: 140ms;
+}
+
+.services.is-active .service-tile-build .service-viz-join path:nth-of-type(3) {
+  animation-delay: 280ms;
+}
+
+.services.is-active .service-tile-build .service-viz-join path:nth-of-type(4) {
+  animation-delay: 420ms;
+}
+
+.services.is-active .service-tile-build .service-viz-audience {
+  animation: service-build-output 3.8s var(--ease) both;
+  animation-delay: 700ms;
+}
+
+.services.is-active .service-tile-build .service-audience-matches span {
+  animation: service-build-output 1.4s var(--ease) both;
+}
+
+.services.is-active .service-tile-build .service-audience-matches span:nth-child(2) {
+  animation-delay: 260ms;
+}
+
+@keyframes service-clean-duplicate {
+  0%, 18% {
+    opacity: 0.55;
+    transform: translateX(0);
+  }
+  38%, 52% {
+    opacity: 1;
+    transform: translateX(-3px);
+  }
+  68%, 100% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@keyframes service-clean-result {
+  0%, 44% {
+    opacity: 0.68;
+  }
+  62%, 82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.services.is-active .service-tile-clean .service-record-duplicate {
+  animation: service-clean-duplicate 3.4s var(--ease) 720ms both;
+}
+
+.services.is-active .service-tile-clean .service-record-merged {
+  animation: service-clean-result 3.4s var(--ease) 720ms both;
+}
+
+@keyframes service-enrich-field {
+  0%, 20% {
+    opacity: 0.45;
+    transform: translateY(3px);
+  }
+  42%, 82% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes service-enrich-arrow {
+  0%, 22% {
+    opacity: 0.45;
+    transform: translateX(-3px);
+  }
+  48%, 82% {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.services.is-active .service-tile-enrich .service-viz-enrich > div:first-child span {
+  animation: service-enrich-field 3.2s var(--ease) 900ms both;
+}
+
+.services.is-active .service-tile-enrich .service-enriched-record span {
+  opacity: 0.45;
+  animation: service-enrich-field 3.2s var(--ease) 900ms both;
+}
+
+.services.is-active .service-tile-enrich .service-enriched-record span:nth-of-type(2) {
+  animation-delay: 1260ms;
+}
+
+.services.is-active .service-tile-enrich .service-viz-enrich > i {
+  animation: service-enrich-arrow 3.2s var(--ease) 1050ms both;
+}
+
+@keyframes service-verify-step {
+  0%, 16% {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  32%, 72% {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  100% {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+@keyframes service-verify-result {
+  0%, 42% {
+    opacity: 0.58;
+  }
+  66%, 82% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.services.is-active .service-tile-verify .service-verify-step {
+  animation: service-verify-step 3.6s var(--ease) 420ms both;
+}
+
+.services.is-active .service-tile-verify .service-verify-step:nth-child(2) {
+  animation-delay: 860ms;
+}
+
+.services.is-active .service-tile-verify .service-verify-results span {
+  animation: service-verify-result 3.6s var(--ease) 1180ms both;
+}
+
+.services.is-active .service-tile-verify .service-verify-results span:nth-child(2) {
+  animation-delay: 1480ms;
+}
+
+@keyframes service-reactivate-old {
+  0%, 24% {
+    opacity: 0.72;
+  }
+  48%, 100% {
+    opacity: 1;
+  }
+}
+
+@keyframes service-reactivate-new {
+  0%, 32% {
+    background: rgba(255, 255, 255, 0.65);
+  }
+  58%, 82% {
+    background: var(--white);
+  }
+  100% {
+    background: rgba(255, 255, 255, 0.65);
+  }
+}
+
+@keyframes service-reactivate-arrow {
+  0%, 30% {
+    transform: translateX(-3px);
+  }
+  58%, 82% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.services.is-active .service-tile-reactivate .service-viz-reactivate > div:first-child {
+  animation: service-reactivate-old 3.8s var(--ease) 1050ms both;
+}
+
+.services.is-active .service-tile-reactivate .service-viz-reactivate > div:last-child {
+  animation: service-reactivate-new 3.8s var(--ease) 1050ms both;
+}
+
+.services.is-active .service-tile-reactivate .service-viz-reactivate > i {
+  animation: service-reactivate-arrow 3.8s var(--ease) 1050ms both;
+}
+
+@keyframes service-maintain-travel {
+  0% {
+    left: 16.66%;
+  }
+  28%, 34% {
+    left: 50%;
+  }
+  62%, 68% {
+    left: 83.33%;
+  }
+  94%, 100% {
+    left: 16.66%;
+  }
+}
+
+@keyframes service-maintain-label {
+  0%, 22% {
+    color: var(--ink-soft);
+  }
+  28%, 34% {
+    color: var(--red-800);
+  }
+  62%, 68% {
+    color: var(--red-800);
+  }
+  94%, 100% {
+    color: var(--ink-soft);
+  }
+}
+
+.services .service-maintain-line {
+  position: relative;
+}
+
+.services .service-maintain-line::after {
+  content: "";
+  position: absolute;
+  left: 16.66%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--red-50);
+  border-radius: 50%;
+  background: var(--red-700);
+  box-shadow: 0 0 0 1px var(--red-700);
+  opacity: 0.9;
+}
+
+.services.is-active .service-maintain-line::after {
+  animation: service-maintain-travel 4.2s var(--ease) 600ms infinite;
+}
+
+.services.is-active .service-maintain-labels b {
+  animation: service-maintain-label 4.2s var(--ease) 600ms infinite;
+}
+
+.services.is-active .service-maintain-labels b:nth-child(2) {
+  animation-delay: 900ms;
+}
+
+.services.is-active .service-maintain-labels b:nth-child(3) {
+  animation-delay: 1200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services .service-tile a,
+  .services .service-criteria-field,
+  .services .service-viz-join path,
+  .services .service-criteria-field,
+  .services .service-viz-audience,
+  .services .service-audience-matches span,
+  .services .service-record,
+  .services .service-viz-enrich > div,
+  .services .service-viz-enrich > i,
+  .services .service-enriched-record span,
+  .services .service-verify-step,
+  .services .service-verify-results span,
+  .services .service-viz-reactivate > div,
+  .services .service-viz-reactivate > i,
+  .services .service-maintain-line,
+  .services .service-maintain-line::after,
+  .services .service-maintain-labels b,
+  .services .service-viz-enrich > i,
+  .services .service-viz-reactivate > i {
+    transition: none;
+    animation: none !important;
+  }
+
+  .services .service-viz-enrich > div,
+  .services .service-viz-enrich span,
+  .services .service-audience-matches span {
+    opacity: 1;
+  }
+}
