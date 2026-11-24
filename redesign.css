@@ -2761,9 +2761,7 @@ textarea {
   font-size: 18px;
 }
 @media (max-width: 1020px) {
-  .nav {
-    padding-inline: 18px;
-  }
+  .nav,
   .site-header.is-scrolled {
     padding-inline: 18px;
   }
@@ -2814,9 +2812,7 @@ textarea {
   --shadow-md: 0 14px 34px rgba(59, 7, 16, 0.12);
   --shadow-lg: 0 22px 52px rgba(59, 7, 16, 0.16);
 }
-a {
-  text-decoration: none;
-}
+a,
 .text-link,
 .industry-feature a,
 .footer-bottom a {
@@ -3355,10 +3351,7 @@ h3 {
   clip-path: inset(0 -32px -32px -32px);
 }
 
-.hero-workbench {
-  background: var(--red-950);
-}
-
+.hero-workbench,
 .footer {
   background: var(--red-950);
 }
@@ -3852,10 +3845,7 @@ h3 {
 }
 
 @media (min-width: 761px) and (max-width: 1020px) {
-  .hero-intro {
-    gap: 48px;
-  }
-
+  .hero-intro,
   .workbench-grid {
     gap: 48px;
   }

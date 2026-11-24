@@ -160,18 +160,6 @@
   transform-origin: center;
 }
 
-.hc-node {
-  opacity: 0;
-}
-
-.hc-profile {
-  opacity: 0;
-}
-
-.hc-map {
-  opacity: 0;
-}
-
 .hc-marker {
   fill: #a3162b;
   stroke: #fff;
@@ -179,10 +167,6 @@
   opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-}
-
-.hc-stats {
-  opacity: 0;
 }
 
 .hc-stat {
@@ -239,10 +223,11 @@
   font-weight: 600;
 }
 
-.hc-stats-specialties {
-  opacity: 0;
-}
-
+.hc-node,
+.hc-profile,
+.hc-map,
+.hc-stats,
+.hc-stats-specialties,
 .hc-verification {
   opacity: 0;
 }
@@ -455,6 +440,88 @@
 .hc-pause:hover { background: var(--red-50); }
 .hc-pause:focus-visible { outline: 2px solid #a3162b; outline-offset: 2px; }
 
+/* Icons */
+.healthcare-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--red-700);
+  background: var(--red-100);
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+/* Badges invert against their surface: tinted on cream, white on tint. */
+.healthcare-fields .healthcare-icon,
+.industries-faq .healthcare-icon {
+  background: var(--white);
+}
+
+.healthcare-process-columns .healthcare-icon {
+  margin-bottom: 18px;
+}
+
+.healthcare-hero .healthcare-hero-note i,
+.healthcare-panel-note i {
+  margin-right: 6px;
+  color: var(--red-700);
+  font-size: 1.15em;
+  vertical-align: -0.18em;
+}
+
+.healthcare-tabs button i {
+  flex: none;
+  color: var(--red-700);
+  font-size: 1.3rem;
+}
+
+.healthcare-fields-list dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.healthcare-fields-list dt i {
+  color: var(--red-700);
+  font-size: 18px;
+}
+
+.healthcare-trust-list dt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.healthcare-icon-dark {
+  width: 40px;
+  height: 40px;
+  color: var(--red-100);
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 20px;
+}
+
+.contact-section .field label .icon {
+  flex: none;
+  font-size: 15px;
+}
+
+/* Quote form: keep an even 24px rhythm between fields. The validation
+   message sits in the gap under the input instead of reserving its own row. */
+.contact-section .quote-form .field {
+  position: relative;
+}
+
+.contact-section .quote-form .field-error {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-height: 0;
+  margin-top: 2px;
+  line-height: 20px;
+}
+
 /* Audience finder */
 .healthcare-finder-layout {
   margin-top: clamp(24px, 3vw, 40px);
@@ -470,6 +537,9 @@
 }
 
 .healthcare-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 10px 16px;
   border: 0;
   border-radius: 10px;
@@ -722,7 +792,7 @@
 
 .healthcare-trust-list dd {
   max-width: 52ch;
-  margin: 6px 0 0;
+  margin: 6px 0 0 54px;
   color: var(--red-100);
   font-size: 1rem;
   line-height: 1.6;
@@ -780,10 +850,6 @@
 }
 
 @media (max-width: 1023px) {
-  .healthcare-hero-intro {
-    width: 100%;
-  }
-
   .healthcare-hero-intro h1 {
     max-width: 18ch;
   }
@@ -830,7 +896,7 @@
   }
 
   .hc-node-label { font-size: 12px; }
-  .hc-node-equipment .hc-node-label { font-size: 11px; }
+  .hc-node-equipment .hc-node-label,
   .hc-profile-field,
   .hc-profile-value { font-size: 11px; }
   .hc-profile-role { font-size: 11.5px; }

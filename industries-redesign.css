@@ -114,10 +114,7 @@ body {
   line-height: 20px;
 }
 
-.contact-section .field-label .icon {
-  color: var(--red-700);
-}
-
+.contact-section .field-label .icon,
 .contact-section .field label .icon {
   color: var(--red-700);
 }
