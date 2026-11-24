@@ -192,183 +192,26 @@
             </div>
           </div>
 
-          <div
-            class="specification-board"
-            data-spec-workbench
-            aria-label="Interactive example of how an industry requirement can be briefed"
-          >
-            <div class="specification-board-head">
-              <div class="specification-title">
-                <svg class="icon" aria-hidden="true">
-                  <use href="#icon-brief" /></svg
-                ><span
-                  ><small>Industry briefs</small
-                  ><strong>How a requirement can be briefed</strong></span
-                >
-              </div>
+          <div class="industry-narrowing-viz" data-industry-narrowing aria-label="Interactive illustration showing how a broad industry market narrows to a scoped B2B audience">
+            <header class="industry-narrowing-head">
+              <div><strong>How a market narrows</strong><span>Illustrative scopes</span></div>
+              <div class="industry-narrowing-tabs" role="tablist" aria-label="Industry scope examples" data-narrowing-tabs></div>
+            </header>
+
+            <div class="industry-narrowing-stage">
+              <canvas data-narrowing-canvas aria-hidden="true"></canvas>
+              <h2 data-narrowing-name>Healthcare</h2>
+              <p data-narrowing-group>Grouped by specialty</p>
+              <p class="industry-narrowing-count"><strong data-narrowing-count>0</strong>records in view</p>
             </div>
-            <div class="specification-workspace">
-              <div
-                class="specification-markets"
-                role="tablist"
-                aria-label="Industry specification examples"
-              >
-                <button
-                  class="is-active"
-                  id="market-spec-healthcare"
-                  type="button"
-                  role="tab"
-                  aria-selected="true"
-                  aria-controls="industry-spec-panel"
-                  tabindex="0"
-                  data-market-spec="healthcare"
-                >
-                  <i class="ph ph-first-aid" aria-hidden="true"></i
-                  ><span><strong>Healthcare</strong></span>
-                </button>
-                <button
-                  id="market-spec-banking"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="banking"
-                >
-                  <i class="ph ph-bank" aria-hidden="true"></i
-                  ><span><strong>Banking and Finance</strong></span>
-                </button>
-                <button
-                  id="market-spec-manufacturing"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="manufacturing"
-                >
-                  <i class="ph ph-factory" aria-hidden="true"></i
-                  ><span><strong>Manufacturing</strong></span>
-                </button>
-                <button
-                  id="market-spec-professionals"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="professionals"
-                >
-                  <i class="ph ph-briefcase" aria-hidden="true"></i
-                  ><span><strong>Professionals</strong></span>
-                </button>
-                <button
-                  id="market-spec-it"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="it"
-                >
-                  <i class="ph ph-desktop-tower" aria-hidden="true"></i
-                  ><span><strong>IT</strong></span>
-                </button>
-                <button
-                  id="market-spec-telecom"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="telecom"
-                >
-                  <i class="ph ph-broadcast" aria-hidden="true"></i
-                  ><span><strong>Telecom</strong></span>
-                </button>
-                <button
-                  id="market-spec-education"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="education"
-                >
-                  <i class="ph ph-graduation-cap" aria-hidden="true"></i
-                  ><span><strong>Education</strong></span>
-                </button>
-                <button
-                  id="market-spec-real-estate"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="realEstate"
-                >
-                  <i class="ph ph-house-line" aria-hidden="true"></i
-                  ><span><strong>Real Estate</strong></span>
-                </button>
-                <button
-                  id="market-spec-construction"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="construction"
-                >
-                  <i class="ph ph-crane" aria-hidden="true"></i
-                  ><span><strong>Construction</strong></span>
-                </button>
-                <button
-                  id="market-spec-logistics"
-                  type="button"
-                  role="tab"
-                  aria-selected="false"
-                  aria-controls="industry-spec-panel"
-                  tabindex="-1"
-                  data-market-spec="logistics"
-                >
-                  <i class="ph ph-truck" aria-hidden="true"></i
-                  ><span><strong>Logistics</strong></span>
-                </button>
-              </div>
-              <div
-                class="specification-detail"
-                id="industry-spec-panel"
-                role="tabpanel"
-                aria-labelledby="market-spec-healthcare"
-              >
-                <div class="specification-detail-head">
-                  <div>
-                    <small>Example brief</small
-                    ><strong data-spec-title
-                      >Multi-site hospital groups, US South</strong
-                    >
-                  </div>
-                </div>
-                <div class="specification-fields" data-spec-fields>
-                  <div>
-                    <em>Audience</em><strong>Hospital and health-system operators</strong><span>Three or more facilities</span>
-                  </div>
-                  <div>
-                    <em>Narrowed by</em><strong>Care setting and region</strong><span>Acute care, southern states</span>
-                  </div>
-                  <div>
-                    <em>Reaching</em><strong>Operations and procurement leads</strong><span>Director level and above</span>
-                  </div>
-                </div>
-                <div class="specification-detail-footer">
-                  <span
-                    ><svg class="icon" aria-hidden="true">
-                      <use href="#icon-check" /></svg
-                    >Scope agreed with you before work begins</span
-                  ><span data-spec-status>Healthcare selected</span>
-                </div>
-              </div>
+
+            <div class="industry-narrowing-steps">
+              <div data-narrowing-step="1"><span>Audience</span><strong data-narrowing-value></strong></div>
+              <div data-narrowing-step="2"><span>Narrowed by</span><strong data-narrowing-value></strong></div>
+              <div data-narrowing-step="3"><span>Reaching</span><strong data-narrowing-value></strong></div>
             </div>
+
+            <footer class="industry-narrowing-foot"><span>Scope agreed with you before work begins</span><span>Illustrative</span></footer>
           </div>
         </div>
       </section>
@@ -734,19 +577,28 @@
         <div class="shell delivery-format-layout">
           <div class="delivery-preview">
             <div class="delivery-preview-toolbar">
-              <label for="sample-industry">Industry sample</label>
-              <select id="sample-industry" data-sample-industry>
-                <option value="logistics">Freight &amp; Logistics</option>
-                <option value="healthcare">Healthcare</option>
-                <option value="banking">Banking &amp; Finance</option>
-                <option value="manufacturing">Manufacturing</option>
-                <option value="professionals">Professional Services</option>
-                <option value="it">IT &amp; Technology</option>
-                <option value="telecom">Telecommunications</option>
-                <option value="education">Education</option>
-                <option value="realEstate">Real Estate</option>
-                <option value="construction">Construction</option>
-              </select>
+              <div class="delivery-industry-select" data-sample-dropdown>
+                <span id="sample-industry-label">Industry sample</span>
+                <div>
+                  <select id="sample-industry" class="delivery-native-select" data-sample-industry tabindex="-1" aria-hidden="true">
+                    <option value="logistics">Freight &amp; Logistics</option>
+                    <option value="healthcare">Healthcare</option>
+                    <option value="banking">Banking &amp; Finance</option>
+                    <option value="manufacturing">Manufacturing</option>
+                    <option value="professionals">Professional Services</option>
+                    <option value="it">IT &amp; Technology</option>
+                    <option value="telecom">Telecommunications</option>
+                    <option value="education">Education</option>
+                    <option value="realEstate">Real Estate</option>
+                    <option value="construction">Construction</option>
+                  </select>
+                  <button class="delivery-sample-select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="sample-industry-menu" aria-labelledby="sample-industry-label sample-industry-value">
+                    <span id="sample-industry-value" data-sample-dropdown-value>Freight &amp; Logistics</span>
+                    <i class="ph ph-caret-down" aria-hidden="true"></i>
+                  </button>
+                  <div class="delivery-sample-select-menu" id="sample-industry-menu" role="listbox" aria-labelledby="sample-industry-label" data-sample-dropdown-menu hidden></div>
+                </div>
+              </div>
               <p id="sample-disclaimer">
                 Illustrative sample records—not real contacts or verification claims.
               </p>
