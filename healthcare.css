@@ -644,6 +644,166 @@
   line-height: 1.6;
 }
 
+/* Sample delivery: a functional data surface, not a decorative card grid. */
+.healthcare-sample {
+  background: var(--cream);
+}
+
+.healthcare-sample-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.62fr) minmax(0, 1.38fr);
+  align-items: center;
+  gap: clamp(40px, 6vw, 80px);
+}
+
+.healthcare-sample-copy h2 {
+  max-width: 14ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.healthcare-sample-copy p {
+  max-width: 40ch;
+  margin: 20px 0 24px;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.healthcare-sample-copy .text-link {
+  color: var(--red-800);
+}
+
+.healthcare-sample-data {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+
+.healthcare-sample-head {
+  min-height: 72px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.healthcare-sample-head > div {
+  display: grid;
+  gap: 2px;
+}
+
+.healthcare-sample-head strong {
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.healthcare-sample-head span {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.healthcare-sample-format {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.healthcare-sample-format i {
+  color: var(--red-700);
+  font-size: 18px;
+}
+
+.healthcare-table-wrap {
+  overflow-x: auto;
+  scrollbar-color: var(--red-300) transparent;
+}
+
+.healthcare-table-wrap:focus-visible {
+  outline: 2px solid var(--red-700);
+  outline-offset: -2px;
+}
+
+.healthcare-table-wrap table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-size: 13px;
+  text-align: left;
+}
+
+.healthcare-table-wrap th,
+.healthcare-table-wrap td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.35;
+}
+
+.healthcare-table-wrap th {
+  background: var(--red-50);
+  color: var(--red-800);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.healthcare-table-wrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.healthcare-table-wrap tbody tr:hover {
+  background: #fffaf7;
+}
+
+.healthcare-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.healthcare-status i {
+  font-size: 14px;
+}
+
+.healthcare-status.is-verified {
+  color: #23613f;
+}
+
+.healthcare-status.is-review {
+  color: #865d14;
+}
+
+.healthcare-sample-note {
+  margin: 0;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.healthcare-sample-note i,
+.healthcare-fields-list > p i {
+  margin-right: 4px;
+  color: var(--red-700);
+  font-size: 1.15em;
+  vertical-align: -0.12em;
+}
+
 /* Fields: group name, then the fields as pills */
 .healthcare-fields {
   background: var(--red-50);
@@ -677,7 +837,8 @@
 .healthcare-fields-list dl {
   margin: 0;
   display: grid;
-  gap: 26px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 32px;
 }
 
 .healthcare-fields-list dt {
@@ -695,7 +856,8 @@
 }
 
 .healthcare-fields-list dd span {
-  padding: 7px 14px;
+  padding: 7px 12px;
+  border: 1px solid rgba(127, 16, 32, 0.1);
   border-radius: 999px;
   color: var(--red-800);
   background: var(--white);
@@ -854,6 +1016,7 @@
     max-width: 18ch;
   }
 
+  .healthcare-sample-layout,
   .healthcare-fields-layout,
   .healthcare-trust-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -891,6 +1054,18 @@
 }
 
 @media (max-width: 640px) {
+  .healthcare-sample-head {
+    align-items: flex-start;
+  }
+
+  .healthcare-sample-format {
+    display: none;
+  }
+
+  .healthcare-fields-list dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .healthcare-data-visual {
     width: min(100%, 430px);
   }
