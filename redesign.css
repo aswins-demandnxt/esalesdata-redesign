@@ -2375,7 +2375,7 @@ h3 {
 .hero-flow-summary {
   max-width: 690px;
   margin: 0;
-  color: var(--ink-soft);
+  color: var(--ink);
   font-size: 1.05rem;
   line-height: 1.5;
   text-wrap: pretty;
