@@ -8,10 +8,15 @@
       content="B2B contact data, email lists, sales leads and data appending from eSalesData."
     />
     <title>eSalesData | B2B contact data</title>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&amp;display=swap"
+      rel="stylesheet"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&amp;display=swap"
       rel="stylesheet"
     />
     <style>
@@ -47,7 +52,7 @@
         margin: 0;
         background: var(--paper);
         color: var(--ink);
-        font-family: "Manrope", Arial, sans-serif;
+        font-family: "Switzer", Arial, sans-serif;
         font-size: 17px;
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
@@ -66,6 +71,14 @@
       h3 {
         line-height: 1.05;
         letter-spacing: -0.035em;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif;
       }
       h1 {
         max-width: 780px;
@@ -1795,7 +1808,10 @@
         padding-right: 12px;
       }
       .b2b-tab {
+        display: flex;
         width: 100%;
+        align-items: center;
+        gap: 10px;
         border: 0;
         border-radius: 10px;
         padding: 12px 14px;
@@ -1807,6 +1823,17 @@
         line-height: 1.25;
         text-align: left;
         cursor: pointer;
+      }
+      .b2b-tab-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.72;
       }
       .b2b-tab:hover,
       .b2b-tab:focus-visible {
@@ -1932,17 +1959,22 @@
               hidden
             >
               <div class="b2b-tabs" role="tablist" aria-label="B2B Data">
-                <button
-                  class="b2b-tab"
-                  type="button"
-                  role="tab"
-                  id="b2b-tab-industries"
+                <a class="b2b-tab" href="industries.html" role="tab" id="b2b-tab-industries"
                   aria-controls="b2b-panel-industries"
                   aria-selected="true"
                   tabindex="0"
                 >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"
+                    />
+                  </svg>
                   Industries
-                </button>
+                </a>
                 <button
                   class="b2b-tab"
                   type="button"
@@ -1952,6 +1984,15 @@
                   aria-selected="false"
                   tabindex="-1"
                 >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
                   Professionals
                 </button>
                 <button
@@ -1963,6 +2004,14 @@
                   aria-selected="false"
                   tabindex="-1"
                 >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                    <path d="M12 8v8m-4-4h8" />
+                  </svg>
                   Healthcare
                 </button>
                 <button
@@ -1974,6 +2023,14 @@
                   aria-selected="false"
                   tabindex="-1"
                 >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M9 9l-2 3 2 3m6-6 2 3-2 3m-2-7-2 8" />
+                  </svg>
                   Technology
                 </button>
                 <button
@@ -1985,6 +2042,14 @@
                   aria-selected="false"
                   tabindex="-1"
                 >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M2 12h20m-10-10a15 15 0 0 1 0 20m0-20a15 15 0 0 0 0 20" />
+                  </svg>
                   International
                 </button>
               </div>
@@ -1995,12 +2060,9 @@
                 aria-labelledby="b2b-tab-industries"
               >
                 <ul>
-                  <li>
-                    <a href="industries.html#industry-index">All Industries</a>
-                  </li>
                   <li><a href="industries.html#healthcare">Healthcare</a></li>
                   <li>
-                    <a href="industries.html#it">Information Technology</a>
+                    <a href="it-industry.html">Information Technology</a>
                   </li>
                   <li>
                     <a href="industries.html#banking-finance"
@@ -2256,13 +2318,10 @@
               hidden
             >
               <li>
-                <a href="industries.html#industry-index">All Industries</a>
-              </li>
-              <li>
                 <a href="industries.html#healthcare">Healthcare</a>
               </li>
               <li>
-                <a href="industries.html#it">Information Technology</a>
+                <a href="it-industry.html">Information Technology</a>
               </li>
               <li>
                 <a href="industries.html#banking-finance">Financial Services</a>
@@ -3410,7 +3469,8 @@
           ><a href="#services">Data reseller services</a>
         </div>
         <div class="footer-column">
-          <strong>Company</strong><a href="https://www.esalesdata.com/about-us/">About us</a
+          <strong>Company</strong
+          ><a href="https://www.esalesdata.com/about-us/">About us</a
           ><a href="#process">Process</a><a href="#why">Why eSalesData</a
           ><a href="https://www.esalesdata.com/contact-us/">Contact us</a>
         </div>
@@ -3418,8 +3478,12 @@
       <div class="footer-bottom shell">
         <span>© 2026 eSalesData LLC</span>
         <div class="footer-legal" aria-label="Legal">
-          <a href="https://www.esalesdata.com/privacy-policy/">Privacy policy</a>
-          <a href="https://www.esalesdata.com/opt-out-request/">Opt-out request</a>
+          <a href="https://www.esalesdata.com/privacy-policy/"
+            >Privacy policy</a
+          >
+          <a href="https://www.esalesdata.com/opt-out-request/"
+            >Opt-out request</a
+          >
           <a href="https://www.esalesdata.com/disclaimer/">Disclaimer</a>
         </div>
       </div>
