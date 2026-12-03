@@ -5567,14 +5567,9 @@
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-
     <header class="site-header">
       <nav class="nav nav-shell" aria-label="Main navigation">
-        <a
-          class="wordmark"
-          href="esalesdata-landing.html#top"
-          aria-label="eSalesData home"
+        <a class="wordmark" href="index.html#top" aria-label="eSalesData home"
           >eSalesData</a
         >
         <div class="nav-links">
@@ -8352,29 +8347,96 @@
             id: "company",
             title: "Industry and company",
             sub: "Who the business is",
-            filters: ["Software Development", "Cloud Computing", "Cybersecurity", "Networking and Infrastructure", "Data and Analytics", "IT Services and Consulting", "Hardware and Semiconductors", "Telecom and Communications", "AI and Machine Learning", "ERP and Enterprise Software", "FinTech", "HealthTech", "Company size", "Revenue range"],
-            fields: ["Company Name", "Technology Vertical", "Annual Revenue", "Employee Count"],
+            filters: [
+              "Software Development",
+              "Cloud Computing",
+              "Cybersecurity",
+              "Networking and Infrastructure",
+              "Data and Analytics",
+              "IT Services and Consulting",
+              "Hardware and Semiconductors",
+              "Telecom and Communications",
+              "AI and Machine Learning",
+              "ERP and Enterprise Software",
+              "FinTech",
+              "HealthTech",
+              "Company size",
+              "Revenue range",
+            ],
+            fields: [
+              "Company Name",
+              "Technology Vertical",
+              "Annual Revenue",
+              "Employee Count",
+            ],
           },
           {
             id: "role",
             title: "Role and seniority",
             sub: "Who to reach inside it",
-            filters: ["CIO", "CTO", "CISO", "IT Manager", "IT Director", "Network Engineer", "System Administrator", "Software Developer", "DevOps Engineer", "Cloud Architect", "IT Procurement Manager", "Database Administrator", "Help Desk Manager", "Job function", "Seniority"],
-            fields: ["Job Title", "Department", "Seniority Level", "LinkedIn Profile"],
+            filters: [
+              "CIO",
+              "CTO",
+              "CISO",
+              "IT Manager",
+              "IT Director",
+              "Network Engineer",
+              "System Administrator",
+              "Software Developer",
+              "DevOps Engineer",
+              "Cloud Architect",
+              "IT Procurement Manager",
+              "Database Administrator",
+              "Help Desk Manager",
+              "Job function",
+              "Seniority",
+            ],
+            fields: [
+              "Job Title",
+              "Department",
+              "Seniority Level",
+              "LinkedIn Profile",
+            ],
           },
           {
             id: "location",
             title: "Location",
             sub: "Where they are",
-            filters: ["California", "Texas", "New York", "Florida", "Illinois", "United States", "United Kingdom", "Canada", "Australia", "India", "City", "ZIP code"],
+            filters: [
+              "California",
+              "Texas",
+              "New York",
+              "Florida",
+              "Illinois",
+              "United States",
+              "United Kingdom",
+              "Canada",
+              "Australia",
+              "India",
+              "City",
+              "ZIP code",
+            ],
             fields: ["Mailing Address", "City", "State", "ZIP Code", "Country"],
           },
           {
             id: "contact",
             title: "Contact details",
             sub: "How to reach them",
-            filters: ["Email", "Phone", "Direct mail", "Social media", "Excel", "CSV", "CRM-ready format"],
-            fields: ["Full Name", "Email Address", "Direct Phone", "Mobile Number"],
+            filters: [
+              "Email",
+              "Phone",
+              "Direct mail",
+              "Social media",
+              "Excel",
+              "CSV",
+              "CRM-ready format",
+            ],
+            fields: [
+              "Full Name",
+              "Email Address",
+              "Direct Phone",
+              "Mobile Number",
+            ],
           },
         ];
         const fbState = { family: "company" };
@@ -8416,26 +8478,28 @@
             return;
           }
           rail.dataset.mode = mode;
-          rail.innerHTML = industryFamilies.map((f) => {
-            const selected = f.id === fbState.family;
-            return (
-              '<button class="fb-family" type="button" role="tab" aria-selected="' +
-              String(selected) +
-              '" tabindex="' +
-              (selected ? "0" : "-1") +
-              '" id="fb-family-' +
-              f.id +
-              '" aria-controls="fb-panel" data-family="' +
-              f.id +
-              '"><span class="fb-family-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' +
-              fbFamilyIcons[f.id] +
-              '</svg></span><span class="fb-family-copy"><strong>' +
-              f.title +
-              "</strong><small>" +
-              f.sub +
-              "</small></span></button>"
-            );
-          }).join("");
+          rail.innerHTML = industryFamilies
+            .map((f) => {
+              const selected = f.id === fbState.family;
+              return (
+                '<button class="fb-family" type="button" role="tab" aria-selected="' +
+                String(selected) +
+                '" tabindex="' +
+                (selected ? "0" : "-1") +
+                '" id="fb-family-' +
+                f.id +
+                '" aria-controls="fb-panel" data-family="' +
+                f.id +
+                '"><span class="fb-family-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+                fbFamilyIcons[f.id] +
+                '</svg></span><span class="fb-family-copy"><strong>' +
+                f.title +
+                "</strong><small>" +
+                f.sub +
+                "</small></span></button>"
+              );
+            })
+            .join("");
         }
         function fbOptions(kind, items) {
           return items
@@ -8503,46 +8567,136 @@
           if (active === "it") {
             const filterLabel =
               family.id === "contact" ? "Reach them via" : "Filter by";
-            const filterGroups = family.id === "company"
-              ? [
-                  { title: "By Tech Vertical", desc: "Pick the technology segment you want to target", count: "12 verticals", items: family.filters.slice(0, 12), kind: "filter" },
-                  { title: "Also selectable", desc: "Refine by organisation scale", count: "2 criteria", items: family.filters.slice(12), kind: "filter" },
-                ]
-              : family.id === "role"
+            const filterGroups =
+              family.id === "company"
                 ? [
-                    { title: "By Job Title", desc: "Reach the exact IT decision-makers you need", count: "13 titles", items: family.filters.slice(0, 13), kind: "filter" },
-                    { title: "Also selectable", desc: "Narrow by function and level", count: "2 criteria", items: family.filters.slice(13), kind: "filter" },
+                    {
+                      title: "By Tech Vertical",
+                      desc: "Pick the technology segment you want to target",
+                      count: "12 verticals",
+                      items: family.filters.slice(0, 12),
+                      kind: "filter",
+                    },
+                    {
+                      title: "Also selectable",
+                      desc: "Refine by organisation scale",
+                      count: "2 criteria",
+                      items: family.filters.slice(12),
+                      kind: "filter",
+                    },
                   ]
-                : family.id === "location"
+                : family.id === "role"
                   ? [
-                      { title: "By State", desc: "Target any US state, up to all 50", count: "50 states", items: family.filters.slice(0, 5), kind: "filter" },
-                      { title: "By Country", desc: "Extend campaigns across global markets", count: "190+ countries", items: family.filters.slice(5, 10), kind: "filter" },
-                      { title: "Also selectable", desc: "Go down to city or postal code", count: "2 criteria", items: family.filters.slice(10), kind: "filter" },
+                      {
+                        title: "By Job Title",
+                        desc: "Reach the exact IT decision-makers you need",
+                        count: "13 titles",
+                        items: family.filters.slice(0, 13),
+                        kind: "filter",
+                      },
+                      {
+                        title: "Also selectable",
+                        desc: "Narrow by function and level",
+                        count: "2 criteria",
+                        items: family.filters.slice(13),
+                        kind: "filter",
+                      },
                     ]
-                  : [
-                      { title: "Delivery channels", desc: "Multichannel outreach from one verified dataset", count: "4 channels", items: family.filters.slice(0, 4), kind: "filter" },
-                      { title: "Delivered as", desc: "Ready to load into your tools", count: "3 formats", items: family.filters.slice(4), kind: "filter" },
-                    ];
-            const groupMarkup = filterGroups.map((group) =>
-              '<div class="fb-it-group"><div class="fb-it-group-head"><span class="fb-it-group-icon" aria-hidden="true">' +
-              fbFilterIcon +
-              '</span><strong class="fb-it-group-title">' + group.title +
-              '</strong><span class="fb-it-group-desc">' + group.desc +
-              '</span><span class="fb-it-group-count">' + group.count +
-              '</span></div><div class="fb-it-chips">' +
-              group.items.map((label) => '<span class="fb-option is-static"><span class="fb-item-icon" aria-hidden="true">' + fbFilterIcon + '</span>' + label + '</span>').join("") +
-              '</div></div>'
-            ).join("");
-            const fieldMarkup = family.fields.map((label) =>
-              '<span class="fb-option is-static"><span class="fb-item-icon" aria-hidden="true">' + fbFieldIcon + '</span>' + label + '</span>'
-            ).join("");
+                  : family.id === "location"
+                    ? [
+                        {
+                          title: "By State",
+                          desc: "Target any US state, up to all 50",
+                          count: "50 states",
+                          items: family.filters.slice(0, 5),
+                          kind: "filter",
+                        },
+                        {
+                          title: "By Country",
+                          desc: "Extend campaigns across global markets",
+                          count: "190+ countries",
+                          items: family.filters.slice(5, 10),
+                          kind: "filter",
+                        },
+                        {
+                          title: "Also selectable",
+                          desc: "Go down to city or postal code",
+                          count: "2 criteria",
+                          items: family.filters.slice(10),
+                          kind: "filter",
+                        },
+                      ]
+                    : [
+                        {
+                          title: "Delivery channels",
+                          desc: "Multichannel outreach from one verified dataset",
+                          count: "4 channels",
+                          items: family.filters.slice(0, 4),
+                          kind: "filter",
+                        },
+                        {
+                          title: "Delivered as",
+                          desc: "Ready to load into your tools",
+                          count: "3 formats",
+                          items: family.filters.slice(4),
+                          kind: "filter",
+                        },
+                      ];
+            const groupMarkup = filterGroups
+              .map(
+                (group) =>
+                  '<div class="fb-it-group"><div class="fb-it-group-head"><span class="fb-it-group-icon" aria-hidden="true">' +
+                  fbFilterIcon +
+                  '</span><strong class="fb-it-group-title">' +
+                  group.title +
+                  '</strong><span class="fb-it-group-desc">' +
+                  group.desc +
+                  '</span><span class="fb-it-group-count">' +
+                  group.count +
+                  '</span></div><div class="fb-it-chips">' +
+                  group.items
+                    .map(
+                      (label) =>
+                        '<span class="fb-option is-static"><span class="fb-item-icon" aria-hidden="true">' +
+                        fbFilterIcon +
+                        "</span>" +
+                        label +
+                        "</span>",
+                    )
+                    .join("") +
+                  "</div></div>",
+              )
+              .join("");
+            const fieldMarkup = family.fields
+              .map(
+                (label) =>
+                  '<span class="fb-option is-static"><span class="fb-item-icon" aria-hidden="true">' +
+                  fbFieldIcon +
+                  "</span>" +
+                  label +
+                  "</span>",
+              )
+              .join("");
             document.querySelector("#fb-panel").innerHTML =
-              '<div class="fb-it-panel"><div class="fb-panel-head"><div><h3>' + family.title +
-              '</h3><p>' + family.sub + '</p></div></div>' +
-              '<div class="fb-it-zone is-grow"><div class="fb-it-zone-head"><span class="fb-zone-icon">' + fbFilterIcon +
-              '</span><h4>' + filterLabel + '</h4></div><div class="fb-it-groups">' + groupMarkup + '</div></div>' +
-              '<div class="fb-it-zone"><div class="fb-it-zone-head"><span class="fb-zone-icon">' + fbFieldIcon +
-              '</span><h4>Available fields</h4><span>' + family.fields.length + ' fields</span></div><div class="fb-it-chips">' + fieldMarkup + '</div></div>' +
+              '<div class="fb-it-panel"><div class="fb-panel-head"><div><h3>' +
+              family.title +
+              "</h3><p>" +
+              family.sub +
+              "</p></div></div>" +
+              '<div class="fb-it-zone is-grow"><div class="fb-it-zone-head"><span class="fb-zone-icon">' +
+              fbFilterIcon +
+              "</span><h4>" +
+              filterLabel +
+              '</h4></div><div class="fb-it-groups">' +
+              groupMarkup +
+              "</div></div>" +
+              '<div class="fb-it-zone"><div class="fb-it-zone-head"><span class="fb-zone-icon">' +
+              fbFieldIcon +
+              "</span><h4>Available fields</h4><span>" +
+              family.fields.length +
+              ' fields</span></div><div class="fb-it-chips">' +
+              fieldMarkup +
+              "</div></div>" +
               '<div class="fb-custom-banner"><span class="fb-custom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div class="fb-custom-copy"><h4><span>Custom fields &amp; specialist criteria supported</span><span class="fb-custom-badge">Tailored on Demand</span></h4><p>Need an attribute not listed here? Our research team can add tailored IT criteria to your file.</p></div></div></div>';
             renderFbSchema(family, industry);
             return;
