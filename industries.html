@@ -1727,8 +1727,24 @@
         .navchev {
           transition: transform 150ms ease-out;
         }
-        .dd-menu:not([hidden]) {
+        .dd-menu:not([hidden]):not(.is-closing) {
           animation: dropdown-in 200ms ease-out both;
+        }
+        .dd-menu.is-closing {
+          pointer-events: none;
+          animation: dropdown-out 180ms ease-in both;
+        }
+        .b2b-tab {
+          transition:
+            background-color 160ms ease,
+            color 160ms ease,
+            transform 160ms ease;
+        }
+        .b2b-tab[aria-selected="true"] {
+          transform: translateX(3px);
+        }
+        .b2b-panel:not([hidden]) {
+          animation: b2b-panel-in 200ms ease-out both;
         }
       }
       @keyframes dropdown-in {
@@ -1739,6 +1755,26 @@
         to {
           opacity: 1;
           transform: translateX(-50%) translateY(0);
+        }
+      }
+      @keyframes dropdown-out {
+        from {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-8px);
+        }
+      }
+      @keyframes b2b-panel-in {
+        from {
+          opacity: 0;
+          transform: translateX(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
         }
       }
       .dd-menu {
@@ -5715,7 +5751,6 @@
                 aria-labelledby="b2b-tab-industries"
               >
                 <ul>
-                  <li><a href="industries.html#healthcare">Healthcare</a></li>
                   <li>
                     <a href="it-industry.html">Information Technology</a>
                   </li>
@@ -5978,9 +6013,6 @@
               aria-label="Industries categories"
               hidden
             >
-              <li>
-                <a href="industries.html#healthcare">Healthcare</a>
-              </li>
               <li>
                 <a href="it-industry.html">Information Technology</a>
               </li>
@@ -6303,6 +6335,9 @@
               </li>
               <li>
                 <a href="esalesdata-landing.html#services">Email Marketing</a>
+              </li>
+              <li>
+                <a href="esalesdata-landing.html#services">Data Resellers</a>
               </li>
             </ul>
           </div>
@@ -6949,35 +6984,6 @@
                 <p class="field-error" id="work-email-error"></p>
               </div>
               <div class="wc-v3-field is-wide">
-                <label for="service-required">Service required</label>
-                <div class="wc-v3-control">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 5h16v14H4zM8 9h8M8 13h5" /></svg
-                  ><select id="service-required" name="service">
-                    <option>Tailored dataset</option>
-                    <option>B2B Data</option>
-                    <option>B2C Data</option>
-                    <option>Data management services</option>
-                    <option>Data reseller services</option></select
-                  ><svg
-                    class="wc-v3-chevron"
-                    viewBox="0 0 12 8"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    aria-hidden="true"
-                  >
-                    <path d="m1 1.5 5 5 5-5" />
-                  </svg>
-                </div>
-              </div>
-              <div class="wc-v3-field is-wide">
                 <label for="project-requirements">Requirements</label>
                 <div class="wc-v3-control is-textarea">
                   <svg
@@ -7609,7 +7615,6 @@
           const sets = {
             "menu-company": ["users", "scale", "megaphone", "messages"],
             "b2b-panel-industries": [
-              "factory",
               "landmark",
               "building",
               "leaf",
@@ -7676,7 +7681,9 @@
               "users",
               "server",
               "megaphone",
+              "briefcase",
             ],
+            "menu-resources": ["chart", "messages"],
           };
 
           Object.entries(sets).forEach(([menuId, names]) => {
@@ -8792,6 +8799,7 @@
       (() => {
         const header = document.querySelector(".site-header");
         const hoverMenus = matchMedia("(hover: hover) and (pointer: fine)");
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
         document.querySelectorAll(".b2b-menu").forEach((menu) => {
           const tabs = [...menu.querySelectorAll('[role="tab"]')];
@@ -8841,16 +8849,30 @@
           }))
           .filter(({ button, menu }) => button && menu);
         let closeTimer;
+        const finishClose = (menu) => {
+          clearTimeout(menu.closeTimer);
+          menu.classList.remove("is-closing");
+          menu.hidden = true;
+        };
+        const closeMenu = ({ button, menu }, returnFocus = false) => {
+          if (menu.hidden || menu.classList.contains("is-closing")) return;
+          if (returnFocus) button.focus();
+          button.setAttribute("aria-expanded", "false");
+          if (reducedMotion.matches) {
+            finishClose(menu);
+            return;
+          }
+          menu.classList.add("is-closing");
+          menu.closeTimer = setTimeout(() => finishClose(menu), 190);
+        };
         const closeAll = (returnFocus = false) => {
           clearTimeout(closeTimer);
-          dropdowns.forEach(({ button, menu }) => {
-            if (!menu.hidden && returnFocus) button.focus();
-            menu.hidden = true;
-            button.setAttribute("aria-expanded", "false");
-          });
+          dropdowns.forEach((dropdown) => closeMenu(dropdown, returnFocus));
         };
         const openMenu = ({ button, menu }) => {
           closeAll(false);
+          clearTimeout(menu.closeTimer);
+          menu.classList.remove("is-closing");
           menu.hidden = false;
           button.setAttribute("aria-expanded", "true");
           const top = header.getBoundingClientRect().bottom;
@@ -8867,7 +8889,9 @@
         dropdowns.forEach((dropdown) => {
           dropdown.button.addEventListener("click", (event) => {
             event.stopPropagation();
-            openMenu(dropdown);
+            dropdown.menu.hidden
+              ? openMenu(dropdown)
+              : closeMenu(dropdown, false);
           });
           dropdown.button.addEventListener("mouseenter", () => {
             if (hoverMenus.matches) openMenu(dropdown);
