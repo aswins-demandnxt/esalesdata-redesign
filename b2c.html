@@ -5935,483 +5935,2722 @@
         }
       }
     </style>
-  <style id="b2c-styles">
-.b2c{--ink:#061426;--char:#061426;--mar:#7a1230;--mar2:#c91839;--rose:#f3e8ec;--blush:#f7e3e8;--line:#d8dee7;--muted:#5b2635;--soft:#eef2f7;--teal:#d8dee7;--page:1240px}
-.b2c *{box-sizing:border-box}
-.b2c{scroll-behavior:smooth;scroll-padding-top:90px}
-.b2c{margin:0;font-family:inherit;font-size:17px;line-height:1.55;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.b2c h1,.b2c h2,.b2c h3,.b2c p,.b2c ul{margin-top:0}
-.b2c h1,.b2c h2,.b2c h3{line-height:1.05;letter-spacing:-.035em}
-.b2c a{color:inherit;text-decoration:none}
+    <style id="b2c-styles">
+      .b2c {
+        --ink: #061426;
+        --char: #061426;
+        --mar: #7a1230;
+        --mar2: #c91839;
+        --rose: #f3e8ec;
+        --blush: #f7e3e8;
+        --line: #d8dee7;
+        --muted: #5b2635;
+        --soft: #eef2f7;
+        --teal: #d8dee7;
+        --page: 1240px;
+      }
+      .b2c * {
+        box-sizing: border-box;
+      }
+      .b2c {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+      }
+      .b2c {
+        margin: 0;
+        font-family: inherit;
+        font-size: 17px;
+        line-height: 1.55;
+        color: var(--ink);
+        background: #fff;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+      .b2c h1,
+      .b2c h2,
+      .b2c h3,
+      .b2c p,
+      .b2c ul {
+        margin-top: 0;
+      }
+      .b2c h1,
+      .b2c h2,
+      .b2c h3 {
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+      }
+      .b2c a {
+        color: inherit;
+        text-decoration: none;
+      }
 
-.b2c .section{padding-block:76px;position:relative;overflow:hidden}
-.b2c h2{font-size:clamp(1.8rem,4vw,3rem);font-weight:700;margin-bottom:14px}
-.b2c .eyebrow{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--mar);margin-bottom:12px}
-.b2c .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:11px 22px;border-radius:8px;background:var(--mar);border:1px solid var(--mar);color:#fff;font-weight:700;transition:transform .2s,background .2s,box-shadow .2s}
-.b2c .btn:hover{background:#5e0d25;transform:translateY(-2px);box-shadow:0 10px 22px rgba(122,18,48,.28)}
-.b2c .btn.ghost{background:transparent;border-color:rgba(255,255,255,.4)}
-.b2c .btn.ghost:hover{background:rgba(255,255,255,.1)}
-.b2c .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
-.b2c .wm{font-weight:800;font-size:1.2rem;letter-spacing:-.04em}
-.b2c .nl{display:flex;gap:22px;font-size:14px;font-weight:700}
-.b2c .nl a:hover,.b2c .nl .on{color:var(--mar)}
-.b2c .nav .btn{min-height:40px;padding:8px 14px;font-size:13px}
-.b2c .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
-.b2c .rv.in{opacity:1;transform:none}
-.b2c .hero{padding:18px 0 28px}
-.b2c .stage{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;background:var(--char);color:#fff;min-height:600px;display:grid;grid-template-columns:1.25fr .75fr}
-.b2c .wmk{position:absolute;inset:-20% -10%;z-index:-1;display:grid;gap:30px;transform:rotate(-9deg);opacity:.9;pointer-events:none}
-.b2c .wmk span{display:block;white-space:nowrap;font-weight:800;font-size:44px;letter-spacing:.02em;color:rgba(255,255,255,.045);animation:b2c-drift 40s linear infinite}
-.b2c .wmk span:nth-child(even){animation-direction:reverse;margin-left:-160px}
-@keyframes b2c-drift{from{transform:translateX(0)}to{transform:translateX(-280px)}}
-.b2c .tag{position:absolute;top:26px;left:30px;font-weight:800;font-size:15px;line-height:1.15;letter-spacing:.04em;text-transform:uppercase;color:#ff8296}
-.b2c .hc{padding:80px 44px 70px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.b2c .hc .kick{font-size:14px;letter-spacing:.34em;text-transform:uppercase;color:#ff8296;margin-bottom:16px;font-weight:600}
-.b2c .hc h1{font-size:clamp(2rem,4.6vw,4rem);font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;margin-bottom:22px}
-.b2c .hc h1 .a{color:#ff8296;display:block}
-.b2c .hc h1 .w{display:block;color:#fff}
-.b2c .hc h1 .ln{display:block;overflow:hidden}
-.b2c .hc h1 .ln i{display:block;font-style:normal;transform:translateY(105%);animation:b2c-up .9s cubic-bezier(.2,.8,.2,1) forwards}
-.b2c .hc h1 .ln:nth-child(2) i{animation-delay:.15s}
-.b2c .hc h1 .ln:nth-child(3) i{animation-delay:.3s}
-@keyframes b2c-up{to{transform:none}}
-.b2c .hc p{max-width:560px;color:#f5dbe2;margin-bottom:28px;opacity:0;animation:b2c-fade .9s .6s forwards}
-.b2c .hc .acts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;opacity:0;animation:b2c-fade .9s .8s forwards}
-@keyframes b2c-fade{to{opacity:1}}
-.b2c .vis{position:relative;background:linear-gradient(160deg,#12304f,#061426);clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);overflow:hidden;filter:grayscale(.15)}
-.b2c .vis svg{position:absolute;inset:0;width:100%;height:100%}
-.b2c .orbit{transform-origin:260px 280px;animation:b2c-spin 28s linear infinite}
-.b2c .orbit.r{animation-duration:42s;animation-direction:reverse}
-@keyframes b2c-spin{to{transform:rotate(360deg)}}
-.b2c .pulse{transform-origin:260px 280px;animation:b2c-pls 3.4s ease-out infinite}
-.b2c .pulse:nth-of-type(2){animation-delay:1.1s}
-.b2c .pulse:nth-of-type(3){animation-delay:2.2s}
-@keyframes b2c-pls{0%{transform:scale(.4);opacity:.7}100%{transform:scale(1.5);opacity:0}}
-.b2c .chipf{position:absolute;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);font-size:12.5px;font-weight:700;box-shadow:0 8px 20px rgba(0,0,0,.28);animation:b2c-flt 5s ease-in-out infinite}
-.b2c .chipf b{color:var(--mar)}
-.b2c .c1{top:16%;left:26%}
-.b2c .c2{top:36%;right:6%;animation-delay:-1.2s}
-.b2c .c3{bottom:28%;left:20%;animation-delay:-2.4s}
-.b2c .c4{bottom:12%;right:12%;animation-delay:-3.4s}
-@keyframes b2c-flt{50%{transform:translateY(-10px)}}
-.b2c .cta-tag{position:absolute;right:26px;bottom:26px;background:#7a1230;color:#fff;padding:13px 26px;font-weight:800;font-size:14px;transition:transform .2s}
-.b2c .cta-tag:hover{transform:translateY(-3px)}
-.b2c .center{text-align:center}
-.b2c .center .rule{width:130px;height:2px;background:var(--mar);margin:14px auto 18px;transform:scaleX(0);transition:transform .9s .2s}
-.b2c .in .rule,.b2c .rule.in{transform:scaleX(1)}
-.b2c .center p.lead{max-width:620px;margin:0 auto 50px;color:var(--muted)}
-.b2c .deco{position:absolute;pointer-events:none}
-.b2c .stripe{width:90px;height:90px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--mar) 0 5px,transparent 5px 11px);opacity:.28;animation:b2c-flt 7s ease-in-out infinite}
-.b2c .ring{border:1.5px solid var(--mar);border-radius:50%;opacity:.35;animation:b2c-spin 30s linear infinite}
-.b2c .lg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.b2c .lens{text-align:center;padding:0 6px}
-.b2c .cf{position:relative;width:170px;height:170px;margin:0 auto 20px;border-radius:50%;background:var(--rose);display:grid;place-items:center;transition:transform .4s}
-.b2c .cf::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1.5px dashed rgba(122,18,48,.4);animation:b2c-spin 24s linear infinite}
-.b2c .cf::after{content:"";position:absolute;right:-6px;top:10px;width:46px;height:46px;border-radius:50%;background:repeating-linear-gradient(135deg,var(--mar) 0 3px,transparent 3px 7px);opacity:.55}
-.b2c .lens:hover .cf{transform:scale(1.06) rotate(-3deg)}
-.b2c .cf svg{width:62px;height:62px;fill:none;stroke:var(--mar);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.b2c .lens h3{font-size:1.1rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
-.b2c .lens p{font-size:14.5px;color:var(--muted);margin-bottom:12px}
-.b2c .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
-.b2c .chips span{border:1px solid #e6c8d1;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
-.b2c .note{margin-top:34px;text-align:center;color:var(--muted);font-size:13.5px}
-.b2c .pastel{background:#f7f4f1}
-.b2c .ig{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.b2c .blob{position:relative;min-height:230px;padding:34px 30px;background:#fff;border:1px solid #d8dee7;border-radius:34px 90px 34px 90px;overflow:hidden;box-shadow:0 14px 30px rgba(91,38,53,.1);transition:transform .35s,box-shadow .35s}
-.b2c .blob:nth-child(even){border-radius:90px 34px 90px 34px}
-.b2c .blob:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 22px 40px rgba(91,38,53,.18)}
-.b2c .blob::before{content:"";position:absolute;left:-30px;bottom:-40px;width:200px;height:120px;border-radius:50%;background:#f3e8ec;opacity:1;transition:transform .5s}
-.b2c .blob:nth-child(3n+2)::before{background:#eef2f7}
-.b2c .blob:hover::before{transform:scale(1.25) translateX(18px)}
-.b2c .blob::after{content:"";position:absolute;right:20px;top:18px;width:70px;height:46px;background:radial-gradient(var(--mar) 1.6px,transparent 2px) 0 0/14px 14px;opacity:.35}
-.b2c .blob svg.w{position:absolute;right:-10px;bottom:10px;width:150px;opacity:.5}
-.b2c .blob svg.w path{fill:none;stroke:#7a1230;stroke-width:1.4;stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s}
-.b2c .in .blob svg.w path,.b2c .blob.in svg.w path{stroke-dashoffset:0}
-.b2c .blob h3{position:relative;font-size:1.4rem;color:#7a1230;font-weight:700;margin-bottom:6px}
-.b2c .blob p{position:relative;font-size:14.5px;color:#5b2635;max-width:230px}
-.b2c .blob .go{position:relative;display:inline-block;margin-top:10px;background:#7a1230;color:#fff;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:7px 14px}
-.b2c .brief{background:linear-gradient(180deg,#f3e8ec,#fff)}
-.b2c .bwrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px rgba(122,18,48,.14)}
-.b2c .chev{position:absolute;left:46%;top:-10%;height:120%;width:120px;z-index:2;pointer-events:none}
-.b2c .chev i{position:absolute;top:0;bottom:0;width:70px;clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%);background:#7a1230;animation:b2c-slide 4s ease-in-out infinite}
-.b2c .chev i:nth-child(2){left:40px;background:#e9c3cf;animation-delay:.4s}
-@keyframes b2c-slide{50%{transform:translateX(12px)}}
-.b2c .bl{padding:42px 40px 42px 42px;z-index:1}
-.b2c .bl h2{font-weight:500}
-.b2c .bl h2 b{font-weight:800;color:#7a1230;display:block}
-.b2c .bl p{color:#555;max-width:380px}
-.b2c .badge{display:inline-block;border:1px solid #f0b8c0;background:#fff2f4;color:var(--mar);border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px}
-.b2c .hexf{position:relative;margin:30px 30px 30px 70px;padding:6px;background:linear-gradient(135deg,#fff,#fde5e8);clip-path:polygon(7% 0,100% 0,100% 88%,93% 100%,0 100%,0 12%);z-index:1}
-.b2c .fr{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin-bottom:10px;opacity:0;transform:translateX(18px);transition:.6s}
-.b2c .in .fr{opacity:1;transform:none}
-.b2c .in .fr:nth-child(2){transition-delay:.15s}
-.b2c .in .fr:nth-child(3){transition-delay:.3s}
-.b2c .in .fr:nth-child(4){transition-delay:.45s}
-.b2c .in .fr:nth-child(5){transition-delay:.6s}
-.b2c .in .fr:nth-child(6){transition-delay:.75s}
-.b2c .fr label{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.b2c .fv{display:flex;justify-content:space-between;border:1px solid var(--line);background:#f8f9fb;border-radius:10px;padding:9px 12px;font-size:14px}
-.b2c .fv span{color:var(--muted);font-size:11.5px}
-.b2c .fn{font-size:12px;color:var(--muted);margin:6px 0 0}
-.b2c .sc{border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 12px 34px rgba(6,20,38,.06);background:#fff}
-.b2c .sh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 20px;background:#f8f9fb;border-bottom:1px solid var(--line)}
-.b2c .sh h3{margin:0}
-.b2c .tw{overflow-x:auto;max-height:300px}
-.b2c table{width:100%;min-width:820px;border-collapse:collapse;font-size:14.5px}
-.b2c th,.b2c td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
-.b2c th{position:sticky;top:0;background:#fff;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-.b2c tbody tr{transition:background .2s}
-.b2c tbody tr:hover{background:#fdf3f6}
-.b2c .mk{display:inline-block;background:#eef2f7;color:#5b6b7d;border-radius:6px;padding:2px 8px;font-size:12.5px;font-weight:700}
-.b2c .sn{padding:13px 20px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-.b2c .proc{background:#eef2f7}
-.b2c .pg{display:grid;grid-template-columns:.8fr 1.4fr;gap:20px;align-items:center}
-.b2c .hub{position:relative;width:min(100%,360px);aspect-ratio:1;margin:auto}
-.b2c .hub svg{width:100%;height:100%}
-.b2c .hub .arc{transform-origin:50% 50%;animation:b2c-spin 14s linear infinite}
-.b2c .hub .core{position:absolute;inset:18%;border-radius:50%;background:#fff;box-shadow:inset 0 4px 14px rgba(0,0,0,.12),0 6px 20px rgba(0,0,0,.08);display:grid;place-items:center;text-align:center;font-weight:800;letter-spacing:.08em;font-size:15px}
-.b2c .hub .core small{display:block;font-weight:500;letter-spacing:.2em;color:#666;font-size:12px}
-.b2c .steps{display:grid;gap:18px;position:relative}
-.b2c .steps::before{content:"";position:absolute;left:-8%;top:12%;bottom:12%;width:2px;background:repeating-linear-gradient(#9aa 0 6px,transparent 6px 12px)}
-.b2c .st{display:grid;grid-template-columns:150px 1fr;align-items:stretch;filter:drop-shadow(0 8px 12px rgba(0,0,0,.12));transition:transform .3s}
-.b2c .st:hover{transform:translateX(8px)}
-.b2c .sl{background:#fff;display:flex;align-items:center;gap:10px;padding:10px 22px;font-weight:800;font-size:1.15rem;clip-path:polygon(26px 0,100% 0,calc(100% - 20px) 50%,100% 100%,26px 100%,0 50%)}
-.b2c .sl svg{width:26px;height:26px;fill:none;stroke:var(--mar);stroke-width:1.6}
-.b2c .sr{margin-left:-24px;padding:18px 36px 18px 42px;color:#fff;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,24px 50%)}
-.b2c .sr h3{margin:0 0 4px;font-size:1rem;letter-spacing:.14em;text-transform:uppercase}
-.b2c .sr p{margin:0;font-size:14px;opacity:.92}
-.b2c .st:nth-child(1) .sr{background:#7a1230}
-.b2c .st:nth-child(2) .sr{background:#061426}
-.b2c .st:nth-child(3) .sr{background:#c91839}
-.b2c .st:nth-child(4) .sr{background:#5b2635}
-.b2c .faq{display:grid;gap:12px;max-width:900px;margin:auto}
-.b2c details{border:1px solid var(--line);border-radius:16px;padding:6px 20px;background:#fff;transition:box-shadow .2s}
-.b2c details[open]{box-shadow:0 10px 24px rgba(6,20,38,.07)}
-.b2c summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none;display:flex;justify-content:space-between}
-.b2c summary::after{content:"+";color:var(--mar);font-size:1.4rem;line-height:1;transition:transform .3s}
-.b2c details[open] summary::after{transform:rotate(45deg)}
-.b2c details p{color:var(--muted);font-size:15px;margin:0 0 16px}
-.b2c .cta{background:#061426;color:#fff;padding:0}
-.b2c .ci{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;min-height:520px}
-.b2c .rings{position:relative;height:100%;min-height:420px}
-.b2c .rings svg{position:absolute;inset:0;width:100%;height:100%}
-.b2c .rings .r1,.b2c .rings .r2,.b2c .rings .r3{transform-origin:100% 50%;animation:b2c-ringp 4s ease-in-out infinite}
-.b2c .rings .r2{animation-delay:.3s}
-.b2c .rings .r3{animation-delay:.6s}
-@keyframes b2c-ringp{50%{transform:scale(1.04)}}
-.b2c .rings .dot{position:absolute;left:12%;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.6rem}
-.b2c .rings .dot i{width:42px;height:42px;border-radius:50%;background:#7a1230;box-shadow:0 0 0 6px rgba(255,130,150,.25)}
-.b2c .cr{padding:60px 40px;background:#7a1230}
-.b2c .cr h2{color:#fff;max-width:520px}
-.b2c .cr p{color:#f5dbe2;max-width:520px}
-.b2c .fm{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px;margin-top:20px}
-.b2c .fm input,.b2c .fm textarea{width:100%;min-height:46px;border-radius:8px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.18);color:#fff;padding:11px 13px;font:inherit}
-.b2c .fm input::placeholder,.b2c .fm textarea::placeholder{color:#f1c4cf}
-.b2c .fm .full{grid-column:1/-1}
-.b2c .fm textarea{min-height:92px}
-.b2c .fm .btn{background:#061426;border-color:#061426}
-.b2c .fr2{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:1020px){.b2c .stage{grid-template-columns:1fr}
-.b2c .vis{display:none}
-.b2c .hc{padding:90px 22px 80px}
-.b2c .lg{grid-template-columns:repeat(2,1fr);row-gap:44px}
-.b2c .ig{grid-template-columns:repeat(2,1fr)}
-.b2c .bwrap{grid-template-columns:1fr}
-.b2c .chev{display:none}
-.b2c .hexf{margin:0 18px 26px}
-.b2c .pg{grid-template-columns:1fr}
-.b2c .steps::before{display:none}
-.b2c .ci{grid-template-columns:1fr}
-.b2c .rings{min-height:200px}
-.b2c .nl{display:none}}
-@media(max-width:620px){.b2c .lg,.b2c .ig{grid-template-columns:1fr}
-.b2c .st{grid-template-columns:1fr}
-.b2c .sr{margin:-6px 0 0}
-.b2c .fm{grid-template-columns:1fr}
-.b2c .cta-tag{position:static;display:inline-block;margin:0 0 24px}}
-@media(prefers-reduced-motion:reduce){.b2c *,.b2c *::before,.b2c *::after{animation:none!important;transition:none!important}
-.b2c .rv{opacity:1;transform:none}
-.b2c .hc h1 .ln i{transform:none}
-.b2c .hc p,.b2c .hc .acts{opacity:1}}
-.b2c .chipf em{display:inline-block;width:8px;height:8px;border-radius:50%;background:#7a1230;margin-right:8px}
-.b2c .c5{top:7%;right:12%;animation-delay:-.6s}
-@media(min-width:1021px){.b2c .hc h1 .ln{white-space:nowrap}
-.b2c .hc h1{font-size:clamp(2rem,3.9vw,3.6rem)}}
-.b2c .svc-sec{position:relative;background:#eef2f7;padding:84px 0 88px;overflow:hidden}
-.b2c .svc-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(#c9d2de 1.2px,transparent 1.4px) 0 0/22px 22px;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000,transparent 70%);mask-image:linear-gradient(180deg,#000,transparent 70%)}
-.b2c .svc-sec .shell{position:relative}
-.b2c .svc-head{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;margin-bottom:34px}
-.b2c .svc-head h2{margin:0;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800;letter-spacing:-.035em}
-.b2c .svc-head p{margin:0;color:#5b2635;font-size:16px;max-width:460px;justify-self:end}
-.b2c .svc{display:grid;grid-template-columns:350px 1fr;min-height:640px;background:#fff;border:1px solid #d8dee7;border-radius:6px;overflow:hidden;box-shadow:0 22px 50px rgba(6,20,38,.1);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
-.b2c .rail{background:#061426;padding:26px 22px;display:flex}
-.b2c .idx{display:grid;grid-auto-rows:1fr;gap:10px;width:100%}
-.b2c .idx button{display:grid;grid-template-columns:52px 1fr 44px;align-items:center;gap:14px;width:100%;text-align:left;padding:8px 10px 8px 8px;border:1px solid rgba(245,219,226,.14);border-radius:4px;background:rgba(255,255,255,.03);color:#fff;font:inherit;cursor:pointer;transition:background .3s,transform .3s,border-color .3s,box-shadow .3s}
-.b2c .idx button:hover{background:rgba(255,255,255,.09);transform:translateX(4px)}
-.b2c .idx .th{display:grid;place-items:center;width:52px;height:52px;background:rgba(245,219,226,.12);color:#ff8296;transition:.3s}
-.b2c .idx .th svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.b2c .idx .tt{font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.25}
-.b2c .idx .nb{display:grid;place-items:center;width:44px;height:44px;background:#fff;color:#061426;font-weight:800;font-size:14px;transition:.3s}
-.b2c .idx button[aria-selected=true]{background:#7a1230;border-color:#7a1230;box-shadow:0 12px 26px rgba(0,0,0,.35)}
-.b2c .idx button[aria-selected=true] .th{background:#fff;color:#7a1230}
-.b2c .idx button[aria-selected=true] .nb{background:#061426;color:#fff}
-.b2c .pageb{position:relative;display:flex;flex-direction:column;padding:34px 36px 24px;background:linear-gradient(180deg,#fff,#f7f4f1)}
-.b2c .pageb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(6,20,38,.16),transparent);pointer-events:none}
-.b2c .pb-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:end;padding-bottom:20px;margin-bottom:20px;background:linear-gradient(90deg,#061426 0 100%) bottom/100% 2px no-repeat}
-.b2c .pb-top h3{margin:0;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;text-transform:uppercase;letter-spacing:-.025em;line-height:1}
-.b2c .pb-top p{margin:0;color:#5b2635;font-size:15px}
-.b2c .mos{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:12px}
-.b2c .mos.m3{grid-template-columns:1fr}
-.b2c .tile{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:18px;overflow:hidden;color:#fff;opacity:0;transform:translateY(16px) scale(.98);animation:b2c-tin .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.07s);transition:transform .3s,box-shadow .3s}
-.b2c .tile:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(6,20,38,.25)}
-@keyframes b2c-tin{to{opacity:1;transform:none}}
-.b2c .ti{display:grid;place-items:center;width:42px;height:42px;background:rgba(255,255,255,.16)}
-.b2c .ti svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.b2c .tx b{display:block;font-size:1.12rem;line-height:1.15;letter-spacing:-.015em;margin-bottom:5px}
-.b2c .tx p{margin:0;font-size:13.5px;line-height:1.4;opacity:.88}
-.b2c .m3 .tile{flex-direction:row;align-items:center;justify-content:flex-start;gap:22px;padding:22px 26px}
-.b2c .m3 .ti{width:56px;height:56px}
-.b2c .m3 .tx b{font-size:1.35rem}
-.b2c .m3 .tx p{font-size:15px}
-.b2c .tile:nth-child(1){background:#7a1230}
-.b2c .tile:nth-child(2){background:#061426}
-.b2c .tile:nth-child(3){background:#c91839}
-.b2c .tile:nth-child(4){background:#5b2635}
-.b2c .tile:nth-child(5){background:#12304f}
-.b2c .tile:nth-child(6){background:#f3e8ec;color:#061426}
-.b2c .tile:nth-child(6) .ti{background:rgba(122,18,48,.12);color:#7a1230}
-.b2c .tile.dash{background:transparent;color:#061426;border:1.5px dashed #7a1230}
-.b2c .tile.dash .ti{background:#f3e8ec;color:#7a1230}
-.b2c .tile:nth-child(1)::after,.b2c .tile:nth-child(4)::after{content:"";position:absolute;right:-20px;top:-20px;width:76px;height:76px;border-radius:50%;background:repeating-linear-gradient(135deg,rgba(255,255,255,.32) 0 3px,transparent 3px 8px)}
-.b2c .pb-note{margin:16px 0 0;color:#5b2635;font-size:12.5px}
-.b2c .sw{animation:b2c-swp .5s ease both}
-@keyframes b2c-swp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.b2c .how{position:relative;background:#061426;color:#fff;padding:88px 0;overflow:hidden}
-.b2c .how::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 380px at 90% 0%,rgba(122,18,48,.5),transparent 62%),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/100% 56px}
-.b2c .how .shell{position:relative}
-.b2c .how-head{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;margin-bottom:40px}
-.b2c .how-head h2{margin:0;color:#fff;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800;letter-spacing:-.035em}
-.b2c .how-head p{margin:0;color:#f5dbe2;max-width:440px;justify-self:end}
-.b2c .infog{position:relative;display:grid;grid-template-columns:380px 1fr;gap:90px;align-items:center}
-.b2c .infog .lines{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
-.b2c .infog .lines path{fill:none;stroke:rgba(245,219,226,.35);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke .4s}
-.b2c .infog .lines path.on{stroke:#ff8296;stroke-dasharray:.04 .02;animation:b2c-flow 1.4s linear infinite}
-@keyframes b2c-flow{to{stroke-dashoffset:-.12}}
-.b2c .infog .lines circle{fill:#061426;stroke:rgba(245,219,226,.5);stroke-width:3;transition:.4s}
-.b2c .infog .lines circle.on{fill:#ff8296;stroke:#fff}
-.b2c .hubw{position:relative;z-index:1}
-.b2c .hub{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:auto;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#e4e7ec);box-shadow:0 0 0 14px rgba(255,255,255,.07),0 30px 60px rgba(0,0,0,.45),inset 0 -8px 20px rgba(0,0,0,.12)}
-.b2c .hub svg{position:absolute;inset:0;width:100%;height:100%}
-.b2c .hub .seg{opacity:.3;transition:opacity .5s,stroke-width .5s}
-.b2c .hub .seg.on{opacity:1;stroke-width:19}
-.b2c .hub .core{position:absolute;inset:19%;border-radius:50%;background:#fff;box-shadow:inset 0 4px 16px rgba(0,0,0,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#061426}
-.b2c .hub .core b{font-size:1.25rem;letter-spacing:.14em;font-weight:800}
-.b2c .hub .core span{margin-top:4px;font-size:10.5px;letter-spacing:.22em;color:#5b2635;font-weight:600}
-.b2c .hub .core i{display:flex;gap:7px;margin-top:12px}
-.b2c .hub .core u{width:13px;height:15px;background:#7a1230;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
-.b2c .hub .core u:nth-child(2){background:#c91839}
-.b2c .hub .core u:nth-child(3){background:#061426}
-.b2c .hub::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(255,255,255,.3);animation:b2c-hspin 40s linear infinite}
-@keyframes b2c-hspin{to{transform:rotate(360deg)}}
-.b2c .hsteps{list-style:none;margin:0;padding:0;display:grid;grid-auto-rows:1fr;gap:14px;position:relative;z-index:1}
-.b2c .hs{display:grid;grid-template-columns:150px 1fr;align-items:stretch;filter:drop-shadow(0 10px 16px rgba(0,0,0,.3));transition:transform .35s}
-.b2c .hs.on{transform:translateX(12px)}
-.b2c .hl{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#7a1230;clip-path:polygon(24px 0,100% 0,calc(100% - 20px) 50%,100% 100%,24px 100%,0 50%);padding:12px 22px 12px 26px}
-.b2c .hn{font-weight:800;font-size:1.6rem;color:#061426}
-.b2c .hl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.b2c .hr{margin-left:-24px;padding:20px 40px 20px 44px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%,24px 50%);opacity:.88;transition:opacity .35s,filter .35s}
-.b2c .hs:nth-child(1) .hr{background:#7a1230}
-.b2c .hs:nth-child(2) .hr{background:#1a3f66}
-.b2c .hs:nth-child(3) .hr{background:#c91839}
-.b2c .hs:nth-child(4) .hr{background:#5b2635}
-.b2c .hs.on .hr{opacity:1;filter:brightness(1.12)}
-.b2c .hr h3{margin:0 0 5px;font-size:1.12rem;letter-spacing:.02em;color:#fff}
-.b2c .hr p{margin:0;color:#f5dbe2;font-size:14.5px;line-height:1.45}
-.b2c .smp{background:#fff;padding:88px 0}
-.b2c .smp-head{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:end;margin-bottom:32px}
-.b2c .smp-head h2{margin:0;font-size:clamp(1.9rem,3.6vw,3rem);font-weight:800;letter-spacing:-.035em}
-.b2c .smp-head p{margin:0;color:#5b2635;max-width:440px;justify-self:end}
-.b2c .smp-card{border:1px solid #d8dee7;border-radius:8px;overflow:hidden;box-shadow:0 18px 44px rgba(6,20,38,.08)}
-.b2c .smp-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 20px;background:#061426;color:#fff}
-.b2c .smp-bar>b{font-size:15px}
-.b2c .cfx{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 7px;border:1.5px dashed #ff8296;border-radius:999px;background:rgba(255,130,150,.1);color:#fff}
-.b2c .cfx svg{width:26px;height:26px;padding:5px;border-radius:50%;background:#c91839;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;animation:b2c-cfp 2.4s ease-in-out infinite}
-.b2c .cfx b{font-size:13px;letter-spacing:.02em}
-@keyframes b2c-cfp{0%,100%{box-shadow:0 0 0 0 rgba(255,130,150,.6)}50%{box-shadow:0 0 0 8px rgba(255,130,150,0)}}
-.b2c .smp-tw{overflow:auto;max-height:340px}
-.b2c .smp table{width:100%;min-width:700px;border-collapse:collapse;font-size:14.5px}
-.b2c .smp th,.b2c .smp td{padding:13px 14px;border-bottom:1px solid #d8dee7;text-align:left}
-.b2c .smp th,.b2c .smp td:first-child{white-space:nowrap}
-.b2c .smp th{position:sticky;top:0;z-index:1;background:#f7f4f1;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5b2635}
-.b2c .smp tbody tr{transition:background .2s}
-.b2c .smp tbody tr:hover{background:#fdf3f6}
-.b2c .mk{display:inline-block;background:#eef2f7;color:#5b6b7d;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:700;letter-spacing:.04em}
-.b2c .smp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 20px;border-top:1px solid #d8dee7;background:#f7f4f1;font-size:13px;color:#5b2635}
-.b2c .smp-foot span{font-weight:700;color:#061426}
-.b2c .smp-foot i{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.08em;background:#061426;color:#fff;padding:4px 10px;border-radius:4px}
-.b2c .smp-foot p{margin:0 0 0 auto}
-.b2c .smp-cta{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:18px;margin-top:22px;padding:26px 30px;background:#7a1230;color:#fff;border-radius:8px;position:relative;overflow:hidden;text-align:left}
-.b2c .smp-cta::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:repeating-linear-gradient(135deg,rgba(255,255,255,.2) 0 4px,transparent 4px 10px)}
-.b2c .smp-cta h3{margin:0 0 4px;font-size:1.4rem;color:#fff}
-.b2c .smp-cta p{margin:0;color:#f5dbe2}
-.b2c .smp-cta .btn{position:relative;z-index:1;background:#fff;color:#7a1230;border-color:#fff}
-.b2c .smp-cta .btn:hover{background:#f5dbe2}
-.b2c .wy{background:#f7f4f1;padding:84px 0}
-.b2c .wy-box{position:relative;width:min(1208px,calc(100% - 48px));margin:0 auto;display:grid;grid-template-columns:56% 1fr;min-height:700px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 26px 60px rgba(6,20,38,.14)}
-.b2c .wy-s{position:absolute;left:0;top:0;bottom:0;--tip:84px;clip-path:polygon(0 0,calc(100% - var(--tip)) 0,100% 50%,calc(100% - var(--tip)) 100%,0 100%);transform:translateX(-40px);opacity:0;animation:b2c-wyin .9s cubic-bezier(.2,.8,.2,1) forwards}
-.b2c .wy-s.s1{width:56%;background:#061426;animation-delay:.1s}
-.b2c .wy-s.s2{width:calc(56% + 22px);background:#fff}
-.b2c .wy-s.s3{width:calc(56% + 44px);background:#7a1230}
-@keyframes b2c-wyin{to{transform:none;opacity:1}}
-.b2c .wy-s .tri{position:absolute;left:0;top:0;width:82%;height:290px;background:linear-gradient(135deg,#c91839,#7a1230 70%);clip-path:polygon(0 0,100% 0,46% 100%,0 70%)}
-.b2c .wy-s.s1::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(122,18,48,.28));pointer-events:none}
-.b2c .wy-l{position:relative;z-index:2;padding:44px 96px 44px 40px;color:#fff;display:flex;flex-direction:column;gap:30px}
-.b2c .wy-h h2{margin:0 0 12px;font-size:clamp(1.8rem,2.9vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;max-width:430px;color:#fff}
-.b2c .wy-h p{margin:0;color:#f5dbe2;max-width:360px;font-size:15px}
-.b2c .wy-g{display:grid;grid-template-columns:1fr 1fr;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.b2c .wt{padding:22px 22px 24px;min-height:190px;transition:filter .35s}
-.b2c .wt:hover{filter:brightness(1.05)}
-.b2c .wt h3{margin:14px 0 6px;font-size:1.08rem;letter-spacing:-.01em}
-.b2c .wt p{margin:0;font-size:13.5px;line-height:1.45}
-.b2c .wi{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid currentColor;transition:transform .5s}
-.b2c .wt:hover .wi{transform:rotate(-8deg) scale(1.08)}
-.b2c .wi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.b2c .t1{background:#faf8f6;color:#061426}
-.b2c .t1 .wi{background:#f3e8ec;color:#7a1230;border-color:#e6c8d1}
-.b2c .t1 p{color:#5b2635}
-.b2c .t2{background:#2a1a20;color:#fff}
-.b2c .t2 .wi{background:rgba(255,255,255,.1);color:#f5dbe2;border-color:rgba(255,255,255,.3)}
-.b2c .t2 p{color:#f5dbe2}
-.b2c .t3{background:#f5dbe2;color:#061426}
-.b2c .t3 .wi{background:#fff;color:#7a1230;border-color:#e6a9b8}
-.b2c .t3 p{color:#5b2635}
-.b2c .t4{background:#7a1230;color:#fff}
-.b2c .t4 .wi{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
-.b2c .t4 p{color:#f5dbe2}
-.b2c .wy-r{position:relative;z-index:2;display:flex;align-items:center;padding:36px 36px 36px 58px}
-.b2c .wf{width:100%;background:#8c1736;color:#fff;border-radius:18px;padding:30px 28px 28px;box-shadow:0 22px 46px rgba(122,18,48,.35)}
-.b2c .wf h3{margin:0 0 6px;font-size:1.5rem;letter-spacing:-.02em}
-.b2c .wf .sub{margin:0 0 20px;color:#f5dbe2;font-size:14.5px}
-.b2c .wf-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.b2c .wf label{display:block;font-weight:700;font-size:13.5px;min-width:0}
-.b2c .wf .full{grid-column:1/-1}
-.b2c .wf .lb{display:flex;justify-content:space-between;align-items:baseline}
-.b2c .wf .lb em{font-style:normal;font-weight:500;font-size:12px;color:#f5dbe2}
-.b2c .wf .fld{display:flex;align-items:center;gap:10px;margin-top:7px;background:#fff;border-radius:12px;padding:0 14px;height:50px;border:2px solid transparent;transition:border-color .25s,box-shadow .25s}
-.b2c .wf .fld:focus-within{border-color:#ff8296;box-shadow:0 0 0 4px rgba(255,130,150,.3)}
-.b2c .wf .fld svg{flex:none;width:18px;height:18px;fill:none;stroke:#8a8f98;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.b2c .wf .fld input,.b2c .wf .fld textarea{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-weight:500;font-size:14.5px;color:#061426;width:100%}
-.b2c .wf .fld ::placeholder{color:#8a8f98}
-.b2c .wf .ta{height:112px;align-items:flex-start;padding-top:15px}
-.b2c .wf .ta svg{margin-top:2px}
-.b2c .wf .ta textarea{height:100%;resize:none;padding:0}
-.b2c .wf-b{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;height:52px;border:0;border-radius:12px;background:#fff;color:#061426;font:inherit;font-weight:800;font-size:15.5px;cursor:pointer;transition:transform .25s,background .25s}
-.b2c .wf-b:hover{background:#f5dbe2;transform:translateY(-2px)}
-.b2c .wf-b svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-.b2c .wf-b:hover svg{transform:translateX(4px)}
-.b2c .fq{background:#eef2f7;padding:92px 0}
-.b2c .fq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:start}
-.b2c .fq-l{position:sticky;top:96px}
-.b2c .fq-l h2{margin:0 0 16px;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.12;color:#061426}
-.b2c .fq-l>p{margin:0 0 34px;color:#5b2635;font-size:16px}
-.b2c .fq-card{position:relative;overflow:hidden;background:#061426;color:#fff;border-radius:10px;padding:26px 26px 28px;max-width:420px}
-.b2c .fq-card::after{content:"";position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:repeating-linear-gradient(135deg,rgba(255,130,150,.35) 0 3px,transparent 3px 9px)}
-.b2c .fq-card h3{margin:0 0 6px;font-size:1.25rem;color:#fff;position:relative}
-.b2c .fq-card p{margin:0 0 18px;color:#f5dbe2;font-size:14.5px;position:relative}
-.b2c .fq-card .btn{position:relative;background:#7a1230;border-color:#7a1230;color:#fff}
-.b2c .fq-card .btn:hover{background:#c91839}
-.b2c .fq-list{display:grid}
-.b2c .fqi{border-bottom:1px solid #d8dee7}
-.b2c .fqi:last-child{border-bottom:0}
-.b2c .fq-q{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;padding:26px 4px;background:none;border:0;text-align:left;font:inherit;font-weight:800;font-size:1.1rem;letter-spacing:-.01em;color:#061426;cursor:pointer;transition:color .25s}
-.b2c .fq-q:hover{color:#7a1230}
-.b2c .fqi.open .fq-q{color:#7a1230}
-.b2c .fq-ic{position:relative;flex:none;width:36px;height:36px;border-radius:50%;background:#f5dbe2;transition:background .3s,transform .3s}
-.b2c .fq-ic::before,.b2c .fq-ic::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;background:#7a1230;transform:translate(-50%,-50%);transition:transform .3s,background .3s}
-.b2c .fq-ic::after{transform:translate(-50%,-50%) rotate(90deg)}
-.b2c .fqi.open .fq-ic{background:#7a1230}
-.b2c .fqi.open .fq-ic::before{background:#fff}
-.b2c .fqi.open .fq-ic::after{background:#fff;transform:translate(-50%,-50%) rotate(0)}
-.b2c .fq-q:focus-visible{outline:3px solid #ff8296;outline-offset:2px;border-radius:6px}
-.b2c .fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
-.b2c .fq-a>div{overflow:hidden}
-.b2c .fqi.open .fq-a{grid-template-rows:1fr}
-.b2c .fq-a p{margin:0;padding:0 56px 26px 4px;color:#5b2635;font-size:1.02rem;line-height:1.6}
-@media(max-width:1020px){.b2c .svc-head,.b2c .how-head,.b2c .smp-head{grid-template-columns:1fr}
-.b2c .svc-head p,.b2c .how-head p,.b2c .smp-head p{justify-self:start}
-.b2c .svc{grid-template-columns:1fr;min-height:0;clip-path:none}
-.b2c .rail{padding:18px 14px}
-.b2c .idx{grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);grid-auto-rows:auto;overflow-x:auto;padding-bottom:6px}
-.b2c .pageb{padding:26px 18px 20px}
-.b2c .pageb::before{display:none}
-.b2c .pb-top{grid-template-columns:1fr;gap:10px}
-.b2c .mos{grid-template-columns:repeat(2,minmax(0,1fr))}
-.b2c .tile{min-height:150px}
-.b2c .infog{grid-template-columns:1fr;gap:34px}
-.b2c .hub{max-width:280px}
-.b2c .hs.on{transform:none}
-.b2c .smp-foot p{margin:6px 0 0}
-.b2c .wy-box{grid-template-columns:1fr;min-height:0}
-.b2c .wy-s{display:none}
-.b2c .wy-l{background:#061426;padding:36px 22px;gap:24px;overflow:hidden}
-.b2c .wy-l::before{content:"";position:absolute;left:0;top:0;width:75%;height:230px;background:linear-gradient(135deg,#c91839,#7a1230 70%);clip-path:polygon(0 0,100% 0,46% 100%,0 70%);z-index:-1}
-.b2c .wy-r{padding:28px 18px}
-.b2c .fq-grid{grid-template-columns:1fr;gap:34px}
-.b2c .fq-l{position:static}}
-@media(max-width:620px){.b2c .mos,.b2c .mos.m3{grid-template-columns:1fr}
-.b2c .m3 .tile{flex-direction:column;align-items:flex-start}
-.b2c .hs{grid-template-columns:1fr}
-.b2c .hr{margin:-6px 0 0;padding:26px 28px 24px;clip-path:none}
-.b2c .hl{clip-path:none;justify-content:flex-start}
-.b2c .wy-g{grid-template-columns:1fr}
-.b2c .wf-g{grid-template-columns:1fr}
-.b2c .wt{min-height:0}
-.b2c .wf{padding:24px 18px}
-.b2c .fq-q{font-size:1rem;padding:20px 2px}
-.b2c .fq-a p{padding-right:8px}
-.b2c .cfx{font-size:12px}}
-@media(min-width:1021px){.b2c .svc{min-height:660px}}
-@media(prefers-reduced-motion:reduce){.b2c .tile{opacity:1;transform:none;animation:none}
-.b2c .wy-s{animation:none;transform:none;opacity:1}
-.b2c .cfx svg,.b2c .hub::after{animation:none}
-.b2c .fq-a{transition:none}}
-.b2c .fq{padding:96px 0}
-.b2c .fq-grid{grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
-.b2c .fq-l h2{font-size:clamp(2.2rem,3.6vw,3.1rem);line-height:1.45;letter-spacing:-.04em;margin:0 0 4px}
-.b2c .fq-l>p{margin:0;font-size:16px}
-.b2c .fqi{border-bottom:0}
-.b2c .fq-q{padding:34px 4px;font-size:1.1rem}
-.b2c .fq-ic{width:34px;height:34px;background:#f8e1e7}
-.b2c .fq-a p{padding:0 70px 34px 4px;font-size:1.1rem;line-height:1.65}
-@media(max-width:1020px){.b2c .fq-l h2{line-height:1.2}
-.b2c .fq-q{padding:24px 2px}
-.b2c .fq-a p{padding:0 8px 24px 2px}}
-.b2c .fq-grid>*{min-width:0}
-.b2c .fq-q span{min-width:0}
-.b2c .fq-q{box-sizing:border-box}
-.b2c .fq-a p{overflow-wrap:anywhere}
-.nav-links > a[aria-current="page"]{color:var(--green)}
-.b2c{--edge:28px}
-@media(max-width:1020px){.b2c{--edge:20px}}
-.b2c .stage{border-radius:var(--edge)}
-.b2c .svc{border-radius:var(--edge);clip-path:none}
-.b2c .smp-card{border-radius:var(--edge)}
-.b2c .smp-cta{border-radius:var(--edge)}
-.b2c .wy-box{border-radius:var(--edge)}
-.b2c .wf{border-radius:calc(var(--edge) - 8px)}
-.b2c .wy-g{border-radius:calc(var(--edge) - 12px)}
-.b2c .fq-card{border-radius:calc(var(--edge) - 8px)}
-
-</style>
-</head>
+      .b2c .section {
+        padding-block: 76px;
+        position: relative;
+        overflow: hidden;
+      }
+      .b2c h2 {
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+      .b2c .eyebrow {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--mar);
+        margin-bottom: 12px;
+      }
+      .b2c .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 11px 22px;
+        border-radius: 8px;
+        background: var(--mar);
+        border: 1px solid var(--mar);
+        color: #fff;
+        font-weight: 700;
+        transition:
+          transform 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+      }
+      .b2c .btn:hover {
+        background: #5e0d25;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(122, 18, 48, 0.28);
+      }
+      .b2c .btn.ghost {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+      .b2c .btn.ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .b2c .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 68px;
+      }
+      .b2c .wm {
+        font-weight: 800;
+        font-size: 1.2rem;
+        letter-spacing: -0.04em;
+      }
+      .b2c .nl {
+        display: flex;
+        gap: 22px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .b2c .nl a:hover,
+      .b2c .nl .on {
+        color: var(--mar);
+      }
+      .b2c .nav .btn {
+        min-height: 40px;
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+      .b2c .rv {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+          transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        transition-delay: var(--d, 0s);
+      }
+      .b2c .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .b2c .hero {
+        padding: 18px 0 28px;
+      }
+      .b2c .stage {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border-radius: 22px;
+        background: var(--char);
+        color: #fff;
+        min-height: 600px;
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+      .b2c .wmk {
+        position: absolute;
+        inset: -20% -10%;
+        z-index: -1;
+        display: grid;
+        gap: 30px;
+        transform: rotate(-9deg);
+        opacity: 0.9;
+        pointer-events: none;
+      }
+      .b2c .wmk span {
+        display: block;
+        white-space: nowrap;
+        font-weight: 800;
+        font-size: 44px;
+        letter-spacing: 0.02em;
+        color: rgba(255, 255, 255, 0.045);
+        animation: b2c-drift 40s linear infinite;
+      }
+      .b2c .wmk span:nth-child(even) {
+        animation-direction: reverse;
+        margin-left: -160px;
+      }
+      @keyframes b2c-drift {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-280px);
+        }
+      }
+      .b2c .tag {
+        position: absolute;
+        top: 26px;
+        left: 30px;
+        font-weight: 800;
+        font-size: 15px;
+        line-height: 1.15;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #ff8296;
+      }
+      .b2c .hc {
+        padding: 80px 44px 70px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .b2c .hc .kick {
+        font-size: 14px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #ff8296;
+        margin-bottom: 16px;
+        font-weight: 600;
+      }
+      .b2c .hc h1 {
+        font-size: clamp(2rem, 4.6vw, 4rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 1.02;
+        margin-bottom: 22px;
+      }
+      .b2c .hc h1 .a {
+        color: #ff8296;
+        display: block;
+      }
+      .b2c .hc h1 .w {
+        display: block;
+        color: #fff;
+      }
+      .b2c .hc h1 .ln {
+        display: block;
+        overflow: hidden;
+      }
+      .b2c .hc h1 .ln i {
+        display: block;
+        font-style: normal;
+        transform: translateY(105%);
+        animation: b2c-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      .b2c .hc h1 .ln:nth-child(2) i {
+        animation-delay: 0.15s;
+      }
+      .b2c .hc h1 .ln:nth-child(3) i {
+        animation-delay: 0.3s;
+      }
+      @keyframes b2c-up {
+        to {
+          transform: none;
+        }
+      }
+      .b2c .hc p {
+        max-width: 560px;
+        color: #f5dbe2;
+        margin-bottom: 28px;
+        opacity: 0;
+        animation: b2c-fade 0.9s 0.6s forwards;
+      }
+      .b2c .hc .acts {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        opacity: 0;
+        animation: b2c-fade 0.9s 0.8s forwards;
+      }
+      @keyframes b2c-fade {
+        to {
+          opacity: 1;
+        }
+      }
+      .b2c .vis {
+        position: relative;
+        background: linear-gradient(160deg, #12304f, #061426);
+        clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+        overflow: hidden;
+        filter: grayscale(0.15);
+      }
+      .b2c .vis svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .b2c .orbit {
+        transform-origin: 260px 280px;
+        animation: b2c-spin 28s linear infinite;
+      }
+      .b2c .orbit.r {
+        animation-duration: 42s;
+        animation-direction: reverse;
+      }
+      @keyframes b2c-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .b2c .pulse {
+        transform-origin: 260px 280px;
+        animation: b2c-pls 3.4s ease-out infinite;
+      }
+      .b2c .pulse:nth-of-type(2) {
+        animation-delay: 1.1s;
+      }
+      .b2c .pulse:nth-of-type(3) {
+        animation-delay: 2.2s;
+      }
+      @keyframes b2c-pls {
+        0% {
+          transform: scale(0.4);
+          opacity: 0.7;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+      .b2c .chipf {
+        position: absolute;
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--ink);
+        font-size: 12.5px;
+        font-weight: 700;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+        animation: b2c-flt 5s ease-in-out infinite;
+      }
+      .b2c .chipf b {
+        color: var(--mar);
+      }
+      .b2c .c1 {
+        top: 16%;
+        left: 26%;
+      }
+      .b2c .c2 {
+        top: 36%;
+        right: 6%;
+        animation-delay: -1.2s;
+      }
+      .b2c .c3 {
+        bottom: 28%;
+        left: 20%;
+        animation-delay: -2.4s;
+      }
+      .b2c .c4 {
+        bottom: 12%;
+        right: 12%;
+        animation-delay: -3.4s;
+      }
+      @keyframes b2c-flt {
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .b2c .cta-tag {
+        position: absolute;
+        right: 26px;
+        bottom: 26px;
+        background: #7a1230;
+        color: #fff;
+        padding: 13px 26px;
+        font-weight: 800;
+        font-size: 14px;
+        transition: transform 0.2s;
+      }
+      .b2c .cta-tag:hover {
+        transform: translateY(-3px);
+      }
+      .b2c .center {
+        text-align: center;
+      }
+      .b2c .center .rule {
+        width: 130px;
+        height: 2px;
+        background: var(--mar);
+        margin: 14px auto 18px;
+        transform: scaleX(0);
+        transition: transform 0.9s 0.2s;
+      }
+      .b2c .in .rule,
+      .b2c .rule.in {
+        transform: scaleX(1);
+      }
+      .b2c .center p.lead {
+        max-width: 620px;
+        margin: 0 auto 50px;
+        color: var(--muted);
+      }
+      .b2c .deco {
+        position: absolute;
+        pointer-events: none;
+      }
+      .b2c .stripe {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+          135deg,
+          var(--mar) 0 5px,
+          transparent 5px 11px
+        );
+        opacity: 0.28;
+        animation: b2c-flt 7s ease-in-out infinite;
+      }
+      .b2c .ring {
+        border: 1.5px solid var(--mar);
+        border-radius: 50%;
+        opacity: 0.35;
+        animation: b2c-spin 30s linear infinite;
+      }
+      .b2c .lg {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .b2c .lens {
+        text-align: center;
+        padding: 0 6px;
+      }
+      .b2c .cf {
+        position: relative;
+        width: 170px;
+        height: 170px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: var(--rose);
+        display: grid;
+        place-items: center;
+        transition: transform 0.4s;
+      }
+      .b2c .cf::before {
+        content: "";
+        position: absolute;
+        inset: -9px;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(122, 18, 48, 0.4);
+        animation: b2c-spin 24s linear infinite;
+      }
+      .b2c .cf::after {
+        content: "";
+        position: absolute;
+        right: -6px;
+        top: 10px;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+          135deg,
+          var(--mar) 0 3px,
+          transparent 3px 7px
+        );
+        opacity: 0.55;
+      }
+      .b2c .lens:hover .cf {
+        transform: scale(1.06) rotate(-3deg);
+      }
+      .b2c .cf svg {
+        width: 62px;
+        height: 62px;
+        fill: none;
+        stroke: var(--mar);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .b2c .lens h3 {
+        font-size: 1.1rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .b2c .lens p {
+        font-size: 14.5px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+      .b2c .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+      }
+      .b2c .chips span {
+        border: 1px solid #e6c8d1;
+        background: #fff;
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .b2c .note {
+        margin-top: 34px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 13.5px;
+      }
+      .b2c .pastel {
+        background: #f7f4f1;
+      }
+      .b2c .ig {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 26px;
+      }
+      .b2c .blob {
+        position: relative;
+        min-height: 230px;
+        padding: 34px 30px;
+        background: #fff;
+        border: 1px solid #d8dee7;
+        border-radius: 34px 90px 34px 90px;
+        overflow: hidden;
+        box-shadow: 0 14px 30px rgba(91, 38, 53, 0.1);
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .b2c .blob:nth-child(even) {
+        border-radius: 90px 34px 90px 34px;
+      }
+      .b2c .blob:hover {
+        transform: translateY(-8px) rotate(-0.6deg);
+        box-shadow: 0 22px 40px rgba(91, 38, 53, 0.18);
+      }
+      .b2c .blob::before {
+        content: "";
+        position: absolute;
+        left: -30px;
+        bottom: -40px;
+        width: 200px;
+        height: 120px;
+        border-radius: 50%;
+        background: #f3e8ec;
+        opacity: 1;
+        transition: transform 0.5s;
+      }
+      .b2c .blob:nth-child(3n + 2)::before {
+        background: #eef2f7;
+      }
+      .b2c .blob:hover::before {
+        transform: scale(1.25) translateX(18px);
+      }
+      .b2c .blob::after {
+        content: "";
+        position: absolute;
+        right: 20px;
+        top: 18px;
+        width: 70px;
+        height: 46px;
+        background: radial-gradient(var(--mar) 1.6px, transparent 2px) 0 0/14px
+          14px;
+        opacity: 0.35;
+      }
+      .b2c .blob svg.w {
+        position: absolute;
+        right: -10px;
+        bottom: 10px;
+        width: 150px;
+        opacity: 0.5;
+      }
+      .b2c .blob svg.w path {
+        fill: none;
+        stroke: #7a1230;
+        stroke-width: 1.4;
+        stroke-dasharray: 300;
+        stroke-dashoffset: 300;
+        transition: stroke-dashoffset 1.6s;
+      }
+      .b2c .in .blob svg.w path,
+      .b2c .blob.in svg.w path {
+        stroke-dashoffset: 0;
+      }
+      .b2c .blob h3 {
+        position: relative;
+        font-size: 1.4rem;
+        color: #7a1230;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .b2c .blob p {
+        position: relative;
+        font-size: 14.5px;
+        color: #5b2635;
+        max-width: 230px;
+      }
+      .b2c .blob .go {
+        position: relative;
+        display: inline-block;
+        margin-top: 10px;
+        background: #7a1230;
+        color: #fff;
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        padding: 7px 14px;
+      }
+      .b2c .brief {
+        background: linear-gradient(180deg, #f3e8ec, #fff);
+      }
+      .b2c .bwrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 0;
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(122, 18, 48, 0.14);
+      }
+      .b2c .chev {
+        position: absolute;
+        left: 46%;
+        top: -10%;
+        height: 120%;
+        width: 120px;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .b2c .chev i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 70px;
+        clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%);
+        background: #7a1230;
+        animation: b2c-slide 4s ease-in-out infinite;
+      }
+      .b2c .chev i:nth-child(2) {
+        left: 40px;
+        background: #e9c3cf;
+        animation-delay: 0.4s;
+      }
+      @keyframes b2c-slide {
+        50% {
+          transform: translateX(12px);
+        }
+      }
+      .b2c .bl {
+        padding: 42px 40px 42px 42px;
+        z-index: 1;
+      }
+      .b2c .bl h2 {
+        font-weight: 500;
+      }
+      .b2c .bl h2 b {
+        font-weight: 800;
+        color: #7a1230;
+        display: block;
+      }
+      .b2c .bl p {
+        color: #555;
+        max-width: 380px;
+      }
+      .b2c .badge {
+        display: inline-block;
+        border: 1px solid #f0b8c0;
+        background: #fff2f4;
+        color: var(--mar);
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 5px 11px;
+      }
+      .b2c .hexf {
+        position: relative;
+        margin: 30px 30px 30px 70px;
+        padding: 6px;
+        background: linear-gradient(135deg, #fff, #fde5e8);
+        clip-path: polygon(7% 0, 100% 0, 100% 88%, 93% 100%, 0 100%, 0 12%);
+        z-index: 1;
+      }
+      .b2c .fr {
+        display: grid;
+        grid-template-columns: 96px 1fr;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 10px;
+        opacity: 0;
+        transform: translateX(18px);
+        transition: 0.6s;
+      }
+      .b2c .in .fr {
+        opacity: 1;
+        transform: none;
+      }
+      .b2c .in .fr:nth-child(2) {
+        transition-delay: 0.15s;
+      }
+      .b2c .in .fr:nth-child(3) {
+        transition-delay: 0.3s;
+      }
+      .b2c .in .fr:nth-child(4) {
+        transition-delay: 0.45s;
+      }
+      .b2c .in .fr:nth-child(5) {
+        transition-delay: 0.6s;
+      }
+      .b2c .in .fr:nth-child(6) {
+        transition-delay: 0.75s;
+      }
+      .b2c .fr label {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .b2c .fv {
+        display: flex;
+        justify-content: space-between;
+        border: 1px solid var(--line);
+        background: #f8f9fb;
+        border-radius: 10px;
+        padding: 9px 12px;
+        font-size: 14px;
+      }
+      .b2c .fv span {
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .b2c .fn {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 6px 0 0;
+      }
+      .b2c .sc {
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 34px rgba(6, 20, 38, 0.06);
+        background: #fff;
+      }
+      .b2c .sh {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 16px 20px;
+        background: #f8f9fb;
+        border-bottom: 1px solid var(--line);
+      }
+      .b2c .sh h3 {
+        margin: 0;
+      }
+      .b2c .tw {
+        overflow-x: auto;
+        max-height: 300px;
+      }
+      .b2c table {
+        width: 100%;
+        min-width: 820px;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      .b2c th,
+      .b2c td {
+        padding: 13px 16px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      .b2c th {
+        position: sticky;
+        top: 0;
+        background: #fff;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .b2c tbody tr {
+        transition: background 0.2s;
+      }
+      .b2c tbody tr:hover {
+        background: #fdf3f6;
+      }
+      .b2c .mk {
+        display: inline-block;
+        background: #eef2f7;
+        color: #5b6b7d;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .b2c .sn {
+        padding: 13px 20px;
+        font-size: 13px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+      }
+      .b2c .proc {
+        background: #eef2f7;
+      }
+      .b2c .pg {
+        display: grid;
+        grid-template-columns: 0.8fr 1.4fr;
+        gap: 20px;
+        align-items: center;
+      }
+      .b2c .hub {
+        position: relative;
+        width: min(100%, 360px);
+        aspect-ratio: 1;
+        margin: auto;
+      }
+      .b2c .hub svg {
+        width: 100%;
+        height: 100%;
+      }
+      .b2c .hub .arc {
+        transform-origin: 50% 50%;
+        animation: b2c-spin 14s linear infinite;
+      }
+      .b2c .hub .core {
+        position: absolute;
+        inset: 18%;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow:
+          inset 0 4px 14px rgba(0, 0, 0, 0.12),
+          0 6px 20px rgba(0, 0, 0, 0.08);
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        font-size: 15px;
+      }
+      .b2c .hub .core small {
+        display: block;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        color: #666;
+        font-size: 12px;
+      }
+      .b2c .steps {
+        display: grid;
+        gap: 18px;
+        position: relative;
+      }
+      .b2c .steps::before {
+        content: "";
+        position: absolute;
+        left: -8%;
+        top: 12%;
+        bottom: 12%;
+        width: 2px;
+        background: repeating-linear-gradient(#9aa 0 6px, transparent 6px 12px);
+      }
+      .b2c .st {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: stretch;
+        filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.12));
+        transition: transform 0.3s;
+      }
+      .b2c .st:hover {
+        transform: translateX(8px);
+      }
+      .b2c .sl {
+        background: #fff;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        font-weight: 800;
+        font-size: 1.15rem;
+        clip-path: polygon(
+          26px 0,
+          100% 0,
+          calc(100% - 20px) 50%,
+          100% 100%,
+          26px 100%,
+          0 50%
+        );
+      }
+      .b2c .sl svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: var(--mar);
+        stroke-width: 1.6;
+      }
+      .b2c .sr {
+        margin-left: -24px;
+        padding: 18px 36px 18px 42px;
+        color: #fff;
+        clip-path: polygon(
+          0 0,
+          calc(100% - 28px) 0,
+          100% 50%,
+          calc(100% - 28px) 100%,
+          0 100%,
+          24px 50%
+        );
+      }
+      .b2c .sr h3 {
+        margin: 0 0 4px;
+        font-size: 1rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .b2c .sr p {
+        margin: 0;
+        font-size: 14px;
+        opacity: 0.92;
+      }
+      .b2c .st:nth-child(1) .sr {
+        background: #7a1230;
+      }
+      .b2c .st:nth-child(2) .sr {
+        background: #061426;
+      }
+      .b2c .st:nth-child(3) .sr {
+        background: #c91839;
+      }
+      .b2c .st:nth-child(4) .sr {
+        background: #5b2635;
+      }
+      .b2c .faq {
+        display: grid;
+        gap: 12px;
+        max-width: 900px;
+        margin: auto;
+      }
+      .b2c details {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 6px 20px;
+        background: #fff;
+        transition: box-shadow 0.2s;
+      }
+      .b2c details[open] {
+        box-shadow: 0 10px 24px rgba(6, 20, 38, 0.07);
+      }
+      .b2c summary {
+        cursor: pointer;
+        font-weight: 700;
+        padding: 14px 0;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+      }
+      .b2c summary::after {
+        content: "+";
+        color: var(--mar);
+        font-size: 1.4rem;
+        line-height: 1;
+        transition: transform 0.3s;
+      }
+      .b2c details[open] summary::after {
+        transform: rotate(45deg);
+      }
+      .b2c details p {
+        color: var(--muted);
+        font-size: 15px;
+        margin: 0 0 16px;
+      }
+      .b2c .cta {
+        background: #061426;
+        color: #fff;
+        padding: 0;
+      }
+      .b2c .ci {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        min-height: 520px;
+      }
+      .b2c .rings {
+        position: relative;
+        height: 100%;
+        min-height: 420px;
+      }
+      .b2c .rings svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .b2c .rings .r1,
+      .b2c .rings .r2,
+      .b2c .rings .r3 {
+        transform-origin: 100% 50%;
+        animation: b2c-ringp 4s ease-in-out infinite;
+      }
+      .b2c .rings .r2 {
+        animation-delay: 0.3s;
+      }
+      .b2c .rings .r3 {
+        animation-delay: 0.6s;
+      }
+      @keyframes b2c-ringp {
+        50% {
+          transform: scale(1.04);
+        }
+      }
+      .b2c .rings .dot {
+        position: absolute;
+        left: 12%;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        font-size: 1.6rem;
+      }
+      .b2c .rings .dot i {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #7a1230;
+        box-shadow: 0 0 0 6px rgba(255, 130, 150, 0.25);
+      }
+      .b2c .cr {
+        padding: 60px 40px;
+        background: #7a1230;
+      }
+      .b2c .cr h2 {
+        color: #fff;
+        max-width: 520px;
+      }
+      .b2c .cr p {
+        color: #f5dbe2;
+        max-width: 520px;
+      }
+      .b2c .fm {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        max-width: 560px;
+        margin-top: 20px;
+      }
+      .b2c .fm input,
+      .b2c .fm textarea {
+        width: 100%;
+        min-height: 46px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: rgba(0, 0, 0, 0.18);
+        color: #fff;
+        padding: 11px 13px;
+        font: inherit;
+      }
+      .b2c .fm input::placeholder,
+      .b2c .fm textarea::placeholder {
+        color: #f1c4cf;
+      }
+      .b2c .fm .full {
+        grid-column: 1/-1;
+      }
+      .b2c .fm textarea {
+        min-height: 92px;
+      }
+      .b2c .fm .btn {
+        background: #061426;
+        border-color: #061426;
+      }
+      .b2c .fr2 {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      @media (max-width: 1020px) {
+        .b2c .stage {
+          grid-template-columns: 1fr;
+        }
+        .b2c .vis {
+          display: none;
+        }
+        .b2c .hc {
+          padding: 90px 22px 80px;
+        }
+        .b2c .lg {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 44px;
+        }
+        .b2c .ig {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .b2c .bwrap {
+          grid-template-columns: 1fr;
+        }
+        .b2c .chev {
+          display: none;
+        }
+        .b2c .hexf {
+          margin: 0 18px 26px;
+        }
+        .b2c .pg {
+          grid-template-columns: 1fr;
+        }
+        .b2c .steps::before {
+          display: none;
+        }
+        .b2c .ci {
+          grid-template-columns: 1fr;
+        }
+        .b2c .rings {
+          min-height: 200px;
+        }
+        .b2c .nl {
+          display: none;
+        }
+      }
+      @media (max-width: 620px) {
+        .b2c .lg,
+        .b2c .ig {
+          grid-template-columns: 1fr;
+        }
+        .b2c .st {
+          grid-template-columns: 1fr;
+        }
+        .b2c .sr {
+          margin: -6px 0 0;
+        }
+        .b2c .fm {
+          grid-template-columns: 1fr;
+        }
+        .b2c .cta-tag {
+          position: static;
+          display: inline-block;
+          margin: 0 0 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .b2c *,
+        .b2c *::before,
+        .b2c *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .b2c .rv {
+          opacity: 1;
+          transform: none;
+        }
+        .b2c .hc h1 .ln i {
+          transform: none;
+        }
+        .b2c .hc p,
+        .b2c .hc .acts {
+          opacity: 1;
+        }
+      }
+      .b2c .chipf em {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #7a1230;
+        margin-right: 8px;
+      }
+      .b2c .c5 {
+        top: 7%;
+        right: 12%;
+        animation-delay: -0.6s;
+      }
+      @media (min-width: 1021px) {
+        .b2c .hc h1 .ln {
+          white-space: nowrap;
+        }
+        .b2c .hc h1 {
+          font-size: clamp(2rem, 3.9vw, 3.6rem);
+        }
+      }
+      .b2c .svc-sec {
+        position: relative;
+        background: #eef2f7;
+        padding: 84px 0 88px;
+        overflow: hidden;
+      }
+      .b2c .svc-sec::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(#c9d2de 1.2px, transparent 1.4px) 0 0/22px
+          22px;
+        opacity: 0.55;
+        -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+        mask-image: linear-gradient(180deg, #000, transparent 70%);
+      }
+      .b2c .svc-sec .shell {
+        position: relative;
+      }
+      .b2c .svc-head {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+      .b2c .svc-head h2 {
+        margin: 0;
+        font-size: clamp(1.9rem, 3.6vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .b2c .svc-head p {
+        margin: 0;
+        color: #5b2635;
+        font-size: 16px;
+        max-width: 460px;
+        justify-self: end;
+      }
+      .b2c .svc {
+        display: grid;
+        grid-template-columns: 350px 1fr;
+        min-height: 640px;
+        background: #fff;
+        border: 1px solid #d8dee7;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 22px 50px rgba(6, 20, 38, 0.1);
+        clip-path: polygon(
+          0 0,
+          calc(100% - 34px) 0,
+          100% 34px,
+          100% 100%,
+          0 100%
+        );
+      }
+      .b2c .rail {
+        background: #061426;
+        padding: 26px 22px;
+        display: flex;
+      }
+      .b2c .idx {
+        display: grid;
+        grid-auto-rows: 1fr;
+        gap: 10px;
+        width: 100%;
+      }
+      .b2c .idx button {
+        display: grid;
+        grid-template-columns: 52px 1fr 44px;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        text-align: left;
+        padding: 8px 10px 8px 8px;
+        border: 1px solid rgba(245, 219, 226, 0.14);
+        border-radius: 4px;
+        background: rgba(255, 255, 255, 0.03);
+        color: #fff;
+        font: inherit;
+        cursor: pointer;
+        transition:
+          background 0.3s,
+          transform 0.3s,
+          border-color 0.3s,
+          box-shadow 0.3s;
+      }
+      .b2c .idx button:hover {
+        background: rgba(255, 255, 255, 0.09);
+        transform: translateX(4px);
+      }
+      .b2c .idx .th {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        background: rgba(245, 219, 226, 0.12);
+        color: #ff8296;
+        transition: 0.3s;
+      }
+      .b2c .idx .th svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .b2c .idx .tt {
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        line-height: 1.25;
+      }
+      .b2c .idx .nb {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        background: #fff;
+        color: #061426;
+        font-weight: 800;
+        font-size: 14px;
+        transition: 0.3s;
+      }
+      .b2c .idx button[aria-selected="true"] {
+        background: #7a1230;
+        border-color: #7a1230;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      }
+      .b2c .idx button[aria-selected="true"] .th {
+        background: #fff;
+        color: #7a1230;
+      }
+      .b2c .idx button[aria-selected="true"] .nb {
+        background: #061426;
+        color: #fff;
+      }
+      .b2c .pageb {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        padding: 34px 36px 24px;
+        background: linear-gradient(180deg, #fff, #f7f4f1);
+      }
+      .b2c .pageb::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 26px;
+        background: linear-gradient(90deg, rgba(6, 20, 38, 0.16), transparent);
+        pointer-events: none;
+      }
+      .b2c .pb-top {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 26px;
+        align-items: end;
+        padding-bottom: 20px;
+        margin-bottom: 20px;
+        background: linear-gradient(90deg, #061426 0 100%) bottom/100% 2px
+          no-repeat;
+      }
+      .b2c .pb-top h3 {
+        margin: 0;
+        font-size: clamp(1.7rem, 3vw, 2.5rem);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: -0.025em;
+        line-height: 1;
+      }
+      .b2c .pb-top p {
+        margin: 0;
+        color: #5b2635;
+        font-size: 15px;
+      }
+      .b2c .mos {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        gap: 12px;
+      }
+      .b2c .mos.m3 {
+        grid-template-columns: 1fr;
+      }
+      .b2c .tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px;
+        overflow: hidden;
+        color: #fff;
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+        animation: b2c-tin 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        animation-delay: calc(var(--i) * 0.07s);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .b2c .tile:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 30px rgba(6, 20, 38, 0.25);
+      }
+      @keyframes b2c-tin {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .b2c .ti {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        background: rgba(255, 255, 255, 0.16);
+      }
+      .b2c .ti svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .b2c .tx b {
+        display: block;
+        font-size: 1.12rem;
+        line-height: 1.15;
+        letter-spacing: -0.015em;
+        margin-bottom: 5px;
+      }
+      .b2c .tx p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.4;
+        opacity: 0.88;
+      }
+      .b2c .m3 .tile {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 22px;
+        padding: 22px 26px;
+      }
+      .b2c .m3 .ti {
+        width: 56px;
+        height: 56px;
+      }
+      .b2c .m3 .tx b {
+        font-size: 1.35rem;
+      }
+      .b2c .m3 .tx p {
+        font-size: 15px;
+      }
+      .b2c .tile:nth-child(1) {
+        background: #7a1230;
+      }
+      .b2c .tile:nth-child(2) {
+        background: #061426;
+      }
+      .b2c .tile:nth-child(3) {
+        background: #c91839;
+      }
+      .b2c .tile:nth-child(4) {
+        background: #5b2635;
+      }
+      .b2c .tile:nth-child(5) {
+        background: #12304f;
+      }
+      .b2c .tile:nth-child(6) {
+        background: #f3e8ec;
+        color: #061426;
+      }
+      .b2c .tile:nth-child(6) .ti {
+        background: rgba(122, 18, 48, 0.12);
+        color: #7a1230;
+      }
+      .b2c .tile.dash {
+        background: transparent;
+        color: #061426;
+        border: 1.5px dashed #7a1230;
+      }
+      .b2c .tile.dash .ti {
+        background: #f3e8ec;
+        color: #7a1230;
+      }
+      .b2c .tile:nth-child(1)::after,
+      .b2c .tile:nth-child(4)::after {
+        content: "";
+        position: absolute;
+        right: -20px;
+        top: -20px;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.32) 0 3px,
+          transparent 3px 8px
+        );
+      }
+      .b2c .pb-note {
+        margin: 16px 0 0;
+        color: #5b2635;
+        font-size: 12.5px;
+      }
+      .b2c .sw {
+        animation: b2c-swp 0.5s ease both;
+      }
+      @keyframes b2c-swp {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .b2c .how {
+        position: relative;
+        background: #061426;
+        color: #fff;
+        padding: 88px 0;
+        overflow: hidden;
+      }
+      .b2c .how::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            700px 380px at 90% 0%,
+            rgba(122, 18, 48, 0.5),
+            transparent 62%
+          ),
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px) 0
+            0/100% 56px;
+      }
+      .b2c .how .shell {
+        position: relative;
+      }
+      .b2c .how-head {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 40px;
+      }
+      .b2c .how-head h2 {
+        margin: 0;
+        color: #fff;
+        font-size: clamp(1.9rem, 3.6vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .b2c .how-head p {
+        margin: 0;
+        color: #f5dbe2;
+        max-width: 440px;
+        justify-self: end;
+      }
+      .b2c .infog {
+        position: relative;
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 90px;
+        align-items: center;
+      }
+      .b2c .infog .lines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: visible;
+        z-index: 0;
+      }
+      .b2c .infog .lines path {
+        fill: none;
+        stroke: rgba(245, 219, 226, 0.35);
+        stroke-width: 2;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 0;
+        transition: stroke 0.4s;
+      }
+      .b2c .infog .lines path.on {
+        stroke: #ff8296;
+        stroke-dasharray: 0.04 0.02;
+        animation: b2c-flow 1.4s linear infinite;
+      }
+      @keyframes b2c-flow {
+        to {
+          stroke-dashoffset: -0.12;
+        }
+      }
+      .b2c .infog .lines circle {
+        fill: #061426;
+        stroke: rgba(245, 219, 226, 0.5);
+        stroke-width: 3;
+        transition: 0.4s;
+      }
+      .b2c .infog .lines circle.on {
+        fill: #ff8296;
+        stroke: #fff;
+      }
+      .b2c .hubw {
+        position: relative;
+        z-index: 1;
+      }
+      .b2c .hub {
+        position: relative;
+        width: 100%;
+        max-width: 360px;
+        aspect-ratio: 1;
+        margin: auto;
+        border-radius: 50%;
+        background: radial-gradient(circle at 30% 25%, #fff, #e4e7ec);
+        box-shadow:
+          0 0 0 14px rgba(255, 255, 255, 0.07),
+          0 30px 60px rgba(0, 0, 0, 0.45),
+          inset 0 -8px 20px rgba(0, 0, 0, 0.12);
+      }
+      .b2c .hub svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .b2c .hub .seg {
+        opacity: 0.3;
+        transition:
+          opacity 0.5s,
+          stroke-width 0.5s;
+      }
+      .b2c .hub .seg.on {
+        opacity: 1;
+        stroke-width: 19;
+      }
+      .b2c .hub .core {
+        position: absolute;
+        inset: 19%;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: inset 0 4px 16px rgba(0, 0, 0, 0.14);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #061426;
+      }
+      .b2c .hub .core b {
+        font-size: 1.25rem;
+        letter-spacing: 0.14em;
+        font-weight: 800;
+      }
+      .b2c .hub .core span {
+        margin-top: 4px;
+        font-size: 10.5px;
+        letter-spacing: 0.22em;
+        color: #5b2635;
+        font-weight: 600;
+      }
+      .b2c .hub .core i {
+        display: flex;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      .b2c .hub .core u {
+        width: 13px;
+        height: 15px;
+        background: #7a1230;
+        clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+      }
+      .b2c .hub .core u:nth-child(2) {
+        background: #c91839;
+      }
+      .b2c .hub .core u:nth-child(3) {
+        background: #061426;
+      }
+      .b2c .hub::after {
+        content: "";
+        position: absolute;
+        inset: -14px;
+        border-radius: 50%;
+        border: 1px dashed rgba(255, 255, 255, 0.3);
+        animation: b2c-hspin 40s linear infinite;
+      }
+      @keyframes b2c-hspin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .b2c .hsteps {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-auto-rows: 1fr;
+        gap: 14px;
+        position: relative;
+        z-index: 1;
+      }
+      .b2c .hs {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        align-items: stretch;
+        filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.3));
+        transition: transform 0.35s;
+      }
+      .b2c .hs.on {
+        transform: translateX(12px);
+      }
+      .b2c .hl {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        background: #fff;
+        color: #7a1230;
+        clip-path: polygon(
+          24px 0,
+          100% 0,
+          calc(100% - 20px) 50%,
+          100% 100%,
+          24px 100%,
+          0 50%
+        );
+        padding: 12px 22px 12px 26px;
+      }
+      .b2c .hn {
+        font-weight: 800;
+        font-size: 1.6rem;
+        color: #061426;
+      }
+      .b2c .hl svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .b2c .hr {
+        margin-left: -24px;
+        padding: 20px 40px 20px 44px;
+        clip-path: polygon(
+          0 0,
+          calc(100% - 28px) 0,
+          100% 50%,
+          calc(100% - 28px) 100%,
+          0 100%,
+          24px 50%
+        );
+        opacity: 0.88;
+        transition:
+          opacity 0.35s,
+          filter 0.35s;
+      }
+      .b2c .hs:nth-child(1) .hr {
+        background: #7a1230;
+      }
+      .b2c .hs:nth-child(2) .hr {
+        background: #1a3f66;
+      }
+      .b2c .hs:nth-child(3) .hr {
+        background: #c91839;
+      }
+      .b2c .hs:nth-child(4) .hr {
+        background: #5b2635;
+      }
+      .b2c .hs.on .hr {
+        opacity: 1;
+        filter: brightness(1.12);
+      }
+      .b2c .hr h3 {
+        margin: 0 0 5px;
+        font-size: 1.12rem;
+        letter-spacing: 0.02em;
+        color: #fff;
+      }
+      .b2c .hr p {
+        margin: 0;
+        color: #f5dbe2;
+        font-size: 14.5px;
+        line-height: 1.45;
+      }
+      .b2c .smp {
+        background: #fff;
+        padding: 88px 0;
+      }
+      .b2c .smp-head {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 32px;
+      }
+      .b2c .smp-head h2 {
+        margin: 0;
+        font-size: clamp(1.9rem, 3.6vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      .b2c .smp-head p {
+        margin: 0;
+        color: #5b2635;
+        max-width: 440px;
+        justify-self: end;
+      }
+      .b2c .smp-card {
+        border: 1px solid #d8dee7;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 18px 44px rgba(6, 20, 38, 0.08);
+      }
+      .b2c .smp-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 14px 20px;
+        background: #061426;
+        color: #fff;
+      }
+      .b2c .smp-bar > b {
+        font-size: 15px;
+      }
+      .b2c .cfx {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 16px 6px 7px;
+        border: 1.5px dashed #ff8296;
+        border-radius: 999px;
+        background: rgba(255, 130, 150, 0.1);
+        color: #fff;
+      }
+      .b2c .cfx svg {
+        width: 26px;
+        height: 26px;
+        padding: 5px;
+        border-radius: 50%;
+        background: #c91839;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.4;
+        stroke-linecap: round;
+        animation: b2c-cfp 2.4s ease-in-out infinite;
+      }
+      .b2c .cfx b {
+        font-size: 13px;
+        letter-spacing: 0.02em;
+      }
+      @keyframes b2c-cfp {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 130, 150, 0.6);
+        }
+        50% {
+          box-shadow: 0 0 0 8px rgba(255, 130, 150, 0);
+        }
+      }
+      .b2c .smp-tw {
+        overflow: auto;
+        max-height: 340px;
+      }
+      .b2c .smp table {
+        width: 100%;
+        min-width: 700px;
+        border-collapse: collapse;
+        font-size: 14.5px;
+      }
+      .b2c .smp th,
+      .b2c .smp td {
+        padding: 13px 14px;
+        border-bottom: 1px solid #d8dee7;
+        text-align: left;
+      }
+      .b2c .smp th,
+      .b2c .smp td:first-child {
+        white-space: nowrap;
+      }
+      .b2c .smp th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        background: #f7f4f1;
+        font-size: 12px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #5b2635;
+      }
+      .b2c .smp tbody tr {
+        transition: background 0.2s;
+      }
+      .b2c .smp tbody tr:hover {
+        background: #fdf3f6;
+      }
+      .b2c .mk {
+        display: inline-block;
+        background: #eef2f7;
+        color: #5b6b7d;
+        border-radius: 6px;
+        padding: 2px 9px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .b2c .smp-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 20px;
+        border-top: 1px solid #d8dee7;
+        background: #f7f4f1;
+        font-size: 13px;
+        color: #5b2635;
+      }
+      .b2c .smp-foot span {
+        font-weight: 700;
+        color: #061426;
+      }
+      .b2c .smp-foot i {
+        font-style: normal;
+        font-weight: 800;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        background: #061426;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 4px;
+      }
+      .b2c .smp-foot p {
+        margin: 0 0 0 auto;
+      }
+      .b2c .smp-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 18px;
+        margin-top: 22px;
+        padding: 26px 30px;
+        background: #7a1230;
+        color: #fff;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+        text-align: left;
+      }
+      .b2c .smp-cta::after {
+        content: "";
+        position: absolute;
+        right: -30px;
+        top: -40px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.2) 0 4px,
+          transparent 4px 10px
+        );
+      }
+      .b2c .smp-cta h3 {
+        margin: 0 0 4px;
+        font-size: 1.4rem;
+        color: #fff;
+      }
+      .b2c .smp-cta p {
+        margin: 0;
+        color: #f5dbe2;
+      }
+      .b2c .smp-cta .btn {
+        position: relative;
+        z-index: 1;
+        background: #fff;
+        color: #7a1230;
+        border-color: #fff;
+      }
+      .b2c .smp-cta .btn:hover {
+        background: #f5dbe2;
+      }
+      .b2c .wy {
+        background: #f7f4f1;
+        padding: 84px 0;
+      }
+      .b2c .wy-box {
+        position: relative;
+        width: min(1208px, calc(100% - 48px));
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 56% 1fr;
+        min-height: 700px;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 26px 60px rgba(6, 20, 38, 0.14);
+      }
+      .b2c .wy-s {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        --tip: 84px;
+        clip-path: polygon(
+          0 0,
+          calc(100% - var(--tip)) 0,
+          100% 50%,
+          calc(100% - var(--tip)) 100%,
+          0 100%
+        );
+        transform: translateX(-40px);
+        opacity: 0;
+        animation: b2c-wyin 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+      .b2c .wy-s.s1 {
+        width: 56%;
+        background: #061426;
+        animation-delay: 0.1s;
+      }
+      .b2c .wy-s.s2 {
+        width: calc(56% + 22px);
+        background: #fff;
+      }
+      .b2c .wy-s.s3 {
+        width: calc(56% + 44px);
+        background: #7a1230;
+      }
+      @keyframes b2c-wyin {
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+      .b2c .wy-s .tri {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 82%;
+        height: 290px;
+        background: linear-gradient(135deg, #c91839, #7a1230 70%);
+        clip-path: polygon(0 0, 100% 0, 46% 100%, 0 70%);
+      }
+      .b2c .wy-s.s1::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 45%;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          rgba(122, 18, 48, 0.28)
+        );
+        pointer-events: none;
+      }
+      .b2c .wy-l {
+        position: relative;
+        z-index: 2;
+        padding: 44px 96px 44px 40px;
+        color: #fff;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .b2c .wy-h h2 {
+        margin: 0 0 12px;
+        font-size: clamp(1.8rem, 2.9vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        max-width: 430px;
+        color: #fff;
+      }
+      .b2c .wy-h p {
+        margin: 0;
+        color: #f5dbe2;
+        max-width: 360px;
+        font-size: 15px;
+      }
+      .b2c .wy-g {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      .b2c .wt {
+        padding: 22px 22px 24px;
+        min-height: 190px;
+        transition: filter 0.35s;
+      }
+      .b2c .wt:hover {
+        filter: brightness(1.05);
+      }
+      .b2c .wt h3 {
+        margin: 14px 0 6px;
+        font-size: 1.08rem;
+        letter-spacing: -0.01em;
+      }
+      .b2c .wt p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.45;
+      }
+      .b2c .wi {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid currentColor;
+        transition: transform 0.5s;
+      }
+      .b2c .wt:hover .wi {
+        transform: rotate(-8deg) scale(1.08);
+      }
+      .b2c .wi svg {
+        width: 22px;
+        height: 22px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .b2c .t1 {
+        background: #faf8f6;
+        color: #061426;
+      }
+      .b2c .t1 .wi {
+        background: #f3e8ec;
+        color: #7a1230;
+        border-color: #e6c8d1;
+      }
+      .b2c .t1 p {
+        color: #5b2635;
+      }
+      .b2c .t2 {
+        background: #2a1a20;
+        color: #fff;
+      }
+      .b2c .t2 .wi {
+        background: rgba(255, 255, 255, 0.1);
+        color: #f5dbe2;
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+      .b2c .t2 p {
+        color: #f5dbe2;
+      }
+      .b2c .t3 {
+        background: #f5dbe2;
+        color: #061426;
+      }
+      .b2c .t3 .wi {
+        background: #fff;
+        color: #7a1230;
+        border-color: #e6a9b8;
+      }
+      .b2c .t3 p {
+        color: #5b2635;
+      }
+      .b2c .t4 {
+        background: #7a1230;
+        color: #fff;
+      }
+      .b2c .t4 .wi {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+      .b2c .t4 p {
+        color: #f5dbe2;
+      }
+      .b2c .wy-r {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        padding: 36px 36px 36px 58px;
+      }
+      .b2c .wf {
+        width: 100%;
+        background: #8c1736;
+        color: #fff;
+        border-radius: 18px;
+        padding: 30px 28px 28px;
+        box-shadow: 0 22px 46px rgba(122, 18, 48, 0.35);
+      }
+      .b2c .wf h3 {
+        margin: 0 0 6px;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+      }
+      .b2c .wf .sub {
+        margin: 0 0 20px;
+        color: #f5dbe2;
+        font-size: 14.5px;
+      }
+      .b2c .wf-g {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .b2c .wf label {
+        display: block;
+        font-weight: 700;
+        font-size: 13.5px;
+        min-width: 0;
+      }
+      .b2c .wf .full {
+        grid-column: 1/-1;
+      }
+      .b2c .wf .lb {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .b2c .wf .lb em {
+        font-style: normal;
+        font-weight: 500;
+        font-size: 12px;
+        color: #f5dbe2;
+      }
+      .b2c .wf .fld {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 7px;
+        background: #fff;
+        border-radius: 12px;
+        padding: 0 14px;
+        height: 50px;
+        border: 2px solid transparent;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .b2c .wf .fld:focus-within {
+        border-color: #ff8296;
+        box-shadow: 0 0 0 4px rgba(255, 130, 150, 0.3);
+      }
+      .b2c .wf .fld svg {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: #8a8f98;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .b2c .wf .fld input,
+      .b2c .wf .fld textarea {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font: inherit;
+        font-weight: 500;
+        font-size: 14.5px;
+        color: #061426;
+        width: 100%;
+      }
+      .b2c .wf .fld ::placeholder {
+        color: #8a8f98;
+      }
+      .b2c .wf .ta {
+        height: 112px;
+        align-items: flex-start;
+        padding-top: 15px;
+      }
+      .b2c .wf .ta svg {
+        margin-top: 2px;
+      }
+      .b2c .wf .ta textarea {
+        height: 100%;
+        resize: none;
+        padding: 0;
+      }
+      .b2c .wf-b {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 18px;
+        height: 52px;
+        border: 0;
+        border-radius: 12px;
+        background: #fff;
+        color: #061426;
+        font: inherit;
+        font-weight: 800;
+        font-size: 15.5px;
+        cursor: pointer;
+        transition:
+          transform 0.25s,
+          background 0.25s;
+      }
+      .b2c .wf-b:hover {
+        background: #f5dbe2;
+        transform: translateY(-2px);
+      }
+      .b2c .wf-b svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.25s;
+      }
+      .b2c .wf-b:hover svg {
+        transform: translateX(4px);
+      }
+      .b2c .fq {
+        background: #eef2f7;
+        padding: 92px 0;
+      }
+      .b2c .fq-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .b2c .fq-l {
+        position: sticky;
+        top: 96px;
+      }
+      .b2c .fq-l h2 {
+        margin: 0 0 16px;
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1.12;
+        color: #061426;
+      }
+      .b2c .fq-l > p {
+        margin: 0 0 34px;
+        color: #5b2635;
+        font-size: 16px;
+      }
+      .b2c .fq-card {
+        position: relative;
+        overflow: hidden;
+        background: #061426;
+        color: #fff;
+        border-radius: 10px;
+        padding: 26px 26px 28px;
+        max-width: 420px;
+      }
+      .b2c .fq-card::after {
+        content: "";
+        position: absolute;
+        right: -26px;
+        top: -26px;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 130, 150, 0.35) 0 3px,
+          transparent 3px 9px
+        );
+      }
+      .b2c .fq-card h3 {
+        margin: 0 0 6px;
+        font-size: 1.25rem;
+        color: #fff;
+        position: relative;
+      }
+      .b2c .fq-card p {
+        margin: 0 0 18px;
+        color: #f5dbe2;
+        font-size: 14.5px;
+        position: relative;
+      }
+      .b2c .fq-card .btn {
+        position: relative;
+        background: #7a1230;
+        border-color: #7a1230;
+        color: #fff;
+      }
+      .b2c .fq-card .btn:hover {
+        background: #c91839;
+      }
+      .b2c .fq-list {
+        display: grid;
+      }
+      .b2c .fqi {
+        border-bottom: 1px solid #d8dee7;
+      }
+      .b2c .fqi:last-child {
+        border-bottom: 0;
+      }
+      .b2c .fq-q {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        width: 100%;
+        padding: 26px 4px;
+        background: none;
+        border: 0;
+        text-align: left;
+        font: inherit;
+        font-weight: 800;
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+        color: #061426;
+        cursor: pointer;
+        transition: color 0.25s;
+      }
+      .b2c .fq-q:hover {
+        color: #7a1230;
+      }
+      .b2c .fqi.open .fq-q {
+        color: #7a1230;
+      }
+      .b2c .fq-ic {
+        position: relative;
+        flex: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #f5dbe2;
+        transition:
+          background 0.3s,
+          transform 0.3s;
+      }
+      .b2c .fq-ic::before,
+      .b2c .fq-ic::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 14px;
+        height: 2px;
+        background: #7a1230;
+        transform: translate(-50%, -50%);
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+      .b2c .fq-ic::after {
+        transform: translate(-50%, -50%) rotate(90deg);
+      }
+      .b2c .fqi.open .fq-ic {
+        background: #7a1230;
+      }
+      .b2c .fqi.open .fq-ic::before {
+        background: #fff;
+      }
+      .b2c .fqi.open .fq-ic::after {
+        background: #fff;
+        transform: translate(-50%, -50%) rotate(0);
+      }
+      .b2c .fq-q:focus-visible {
+        outline: 3px solid #ff8296;
+        outline-offset: 2px;
+        border-radius: 6px;
+      }
+      .b2c .fq-a {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.4s ease;
+      }
+      .b2c .fq-a > div {
+        overflow: hidden;
+      }
+      .b2c .fqi.open .fq-a {
+        grid-template-rows: 1fr;
+      }
+      .b2c .fq-a p {
+        margin: 0;
+        padding: 0 56px 26px 4px;
+        color: #5b2635;
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+      @media (max-width: 1020px) {
+        .b2c .svc-head,
+        .b2c .how-head,
+        .b2c .smp-head {
+          grid-template-columns: 1fr;
+        }
+        .b2c .svc-head p,
+        .b2c .how-head p,
+        .b2c .smp-head p {
+          justify-self: start;
+        }
+        .b2c .svc {
+          grid-template-columns: 1fr;
+          min-height: 0;
+          clip-path: none;
+        }
+        .b2c .rail {
+          padding: 18px 14px;
+        }
+        .b2c .idx {
+          grid-auto-flow: column;
+          grid-auto-columns: minmax(250px, 1fr);
+          grid-auto-rows: auto;
+          overflow-x: auto;
+          padding-bottom: 6px;
+        }
+        .b2c .pageb {
+          padding: 26px 18px 20px;
+        }
+        .b2c .pageb::before {
+          display: none;
+        }
+        .b2c .pb-top {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .b2c .mos {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .b2c .tile {
+          min-height: 150px;
+        }
+        .b2c .infog {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .b2c .hub {
+          max-width: 280px;
+        }
+        .b2c .hs.on {
+          transform: none;
+        }
+        .b2c .smp-foot p {
+          margin: 6px 0 0;
+        }
+        .b2c .wy-box {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .b2c .wy-s {
+          display: none;
+        }
+        .b2c .wy-l {
+          background: #061426;
+          padding: 36px 22px;
+          gap: 24px;
+          overflow: hidden;
+        }
+        .b2c .wy-l::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 75%;
+          height: 230px;
+          background: linear-gradient(135deg, #c91839, #7a1230 70%);
+          clip-path: polygon(0 0, 100% 0, 46% 100%, 0 70%);
+          z-index: -1;
+        }
+        .b2c .wy-r {
+          padding: 28px 18px;
+        }
+        .b2c .fq-grid {
+          grid-template-columns: 1fr;
+          gap: 34px;
+        }
+        .b2c .fq-l {
+          position: static;
+        }
+      }
+      @media (max-width: 620px) {
+        .b2c .mos,
+        .b2c .mos.m3 {
+          grid-template-columns: 1fr;
+        }
+        .b2c .m3 .tile {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .b2c .hs {
+          grid-template-columns: 1fr;
+        }
+        .b2c .hr {
+          margin: -6px 0 0;
+          padding: 26px 28px 24px;
+          clip-path: none;
+        }
+        .b2c .hl {
+          clip-path: none;
+          justify-content: flex-start;
+        }
+        .b2c .wy-g {
+          grid-template-columns: 1fr;
+        }
+        .b2c .wf-g {
+          grid-template-columns: 1fr;
+        }
+        .b2c .wt {
+          min-height: 0;
+        }
+        .b2c .wf {
+          padding: 24px 18px;
+        }
+        .b2c .fq-q {
+          font-size: 1rem;
+          padding: 20px 2px;
+        }
+        .b2c .fq-a p {
+          padding-right: 8px;
+        }
+        .b2c .cfx {
+          font-size: 12px;
+        }
+      }
+      @media (min-width: 1021px) {
+        .b2c .svc {
+          min-height: 660px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .b2c .tile {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+        .b2c .wy-s {
+          animation: none;
+          transform: none;
+          opacity: 1;
+        }
+        .b2c .cfx svg,
+        .b2c .hub::after {
+          animation: none;
+        }
+        .b2c .fq-a {
+          transition: none;
+        }
+      }
+      .b2c .fq {
+        padding: 96px 0;
+      }
+      .b2c .fq-grid {
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .b2c .fq-l h2 {
+        font-size: clamp(2.2rem, 3.6vw, 3.1rem);
+        line-height: 1.45;
+        letter-spacing: -0.04em;
+        margin: 0 0 4px;
+      }
+      .b2c .fq-l > p {
+        margin: 0;
+        font-size: 16px;
+      }
+      .b2c .fqi {
+        border-bottom: 0;
+      }
+      .b2c .fq-q {
+        padding: 34px 4px;
+        font-size: 1.1rem;
+      }
+      .b2c .fq-ic {
+        width: 34px;
+        height: 34px;
+        background: #f8e1e7;
+      }
+      .b2c .fq-a p {
+        padding: 0 70px 34px 4px;
+        font-size: 1.1rem;
+        line-height: 1.65;
+      }
+      @media (max-width: 1020px) {
+        .b2c .fq-l h2 {
+          line-height: 1.2;
+        }
+        .b2c .fq-q {
+          padding: 24px 2px;
+        }
+        .b2c .fq-a p {
+          padding: 0 8px 24px 2px;
+        }
+      }
+      .b2c .fq-grid > * {
+        min-width: 0;
+      }
+      .b2c .fq-q span {
+        min-width: 0;
+      }
+      .b2c .fq-q {
+        box-sizing: border-box;
+      }
+      .b2c .fq-a p {
+        overflow-wrap: anywhere;
+      }
+      .nav-links > a[aria-current="page"] {
+        color: var(--green);
+      }
+      .b2c {
+        --edge: 28px;
+      }
+      @media (max-width: 1020px) {
+        .b2c {
+          --edge: 20px;
+        }
+      }
+      .b2c .stage {
+        border-radius: var(--edge);
+      }
+      .b2c .svc {
+        border-radius: var(--edge);
+        clip-path: none;
+      }
+      .b2c .smp-card {
+        border-radius: var(--edge);
+      }
+      .b2c .smp-cta {
+        border-radius: var(--edge);
+      }
+      .b2c .wy-box {
+        border-radius: var(--edge);
+      }
+      .b2c .wf {
+        border-radius: calc(var(--edge) - 8px);
+      }
+      .b2c .wy-g {
+        border-radius: calc(var(--edge) - 12px);
+      }
+      .b2c .fq-card {
+        border-radius: calc(var(--edge) - 8px);
+      }
+    </style>
+  </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
     <header class="site-header">
       <nav class="nav nav-shell" aria-label="Main navigation">
-        <a
-          class="wordmark"
-          href="index.html#top"
-          aria-label="eSalesData home"
+        <a class="wordmark" href="index.html#top" aria-label="eSalesData home"
           >eSalesData</a
         >
         <div class="nav-links">
@@ -6558,7 +8797,7 @@
                   </svg>
                   Technology
                 </button>
-                <button
+                <a
                   class="b2b-tab"
                   type="button"
                   role="tab"
@@ -6566,6 +8805,7 @@
                   aria-controls="b2b-panel-international"
                   aria-selected="false"
                   tabindex="-1"
+                  href="international.html"
                 >
                   <svg
                     class="b2b-tab-icon"
@@ -6578,7 +8818,7 @@
                     />
                   </svg>
                   International
-                </button>
+                </a>
               </div>
               <section
                 class="b2b-panel"
@@ -7149,9 +9389,7 @@
                 <a href="index.html#services">Data Verification</a>
               </li>
               <li>
-                <a href="index.html#services"
-                  >Data Standardization</a
-                >
+                <a href="index.html#services">Data Standardization</a>
               </li>
               <li>
                 <a href="index.html#services">Data Appending</a>
@@ -7160,9 +9398,7 @@
                 <a href="index.html#services">Email Appending</a>
               </li>
               <li>
-                <a href="index.html#services"
-                  >CRM Data Enrichment</a
-                >
+                <a href="index.html#services">CRM Data Enrichment</a>
               </li>
               <li>
                 <a href="index.html#services">Data Enrichment</a>
@@ -7213,151 +9449,970 @@
             </ul>
           </div>
         </div>
-        <a
-          class="button"
-          href="#consult"
-          style="border-radius: 8px"
+        <a class="button" href="#consult" style="border-radius: 8px"
           >Request a Consultation</a
         >
       </nav>
     </header>
     <main id="main" class="b2c">
-<section class="hero" id="top"><div class="shell"><div class="stage">
- <div class="wmk" aria-hidden="true"><span>eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span><span>B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span><span>eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span><span>B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span><span>eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span><span>B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span><span>eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span></div>
- <div class="hc">
-  <h1><span class="ln a"><i>Consumer audiences</i></span><span class="ln w"><i>built around</i></span><span class="ln w"><i>your campaign</i></span></h1>
-  <p>Choose who to reach by demographics, household, geography, lifestyle and life moments. We agree the criteria and fields with you, then deliver a consumer file prepared to that specification.</p>
-  <div class="acts"><a class="btn" href="#consult">Request a Consultation</a><a class="btn ghost" href="#how">See how it works</a></div></div>
- <div class="vis"><svg viewBox="0 0 520 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g fill="none" stroke="#fff" stroke-opacity=".55"><circle class="pulse" cx="260" cy="280" r="120"/><circle class="pulse" cx="260" cy="280" r="120"/><circle class="pulse" cx="260" cy="280" r="120"/></g>
-  <circle cx="260" cy="280" r="150" fill="none" stroke="#fff" stroke-opacity=".18" stroke-dasharray="3 9"/>
-  <circle cx="260" cy="280" r="215" fill="none" stroke="#fff" stroke-opacity=".12"/>
-  <g class="orbit"><circle cx="260" cy="130" r="9" fill="#ff8296"/><circle cx="410" cy="280" r="6" fill="#fff"/><circle cx="110" cy="280" r="7" fill="#fff" fill-opacity=".7"/></g>
-  <g class="orbit r"><circle cx="260" cy="65" r="7" fill="#fff"/><circle cx="260" cy="495" r="9" fill="#ff8296"/><circle cx="475" cy="280" r="5" fill="#fff"/></g>
-  <circle cx="260" cy="280" r="74" fill="#0b2038" stroke="#fff" stroke-opacity=".35"/>
-  <circle cx="260" cy="262" r="21" fill="#f5dbe2"/><path d="M216 322c4-26 22-38 44-38s40 12 44 38" fill="#f5dbe2"/>
-  <g fill="#f5dbe2" fill-opacity=".55"><circle cx="150" cy="190" r="13"/><path d="M128 226c2-14 11-20 22-20s20 6 22 20z"/><circle cx="372" cy="370" r="13"/><path d="M350 406c2-14 11-20 22-20s20 6 22 20z"/></g></svg>
-  <span class="chipf c1"><em></em>Demographics</span><span class="chipf c2"><em></em>Households</span><span class="chipf c3"><em></em>Life moments</span><span class="chipf c4"><em></em>Interests &amp; lifestyle</span><span class="chipf c5"><em></em>Geography</span></div>
-</div></div></section>
+      <section class="hero" id="top">
+        <div class="shell">
+          <div class="stage">
+            <div class="wmk" aria-hidden="true">
+              <span
+                >eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C</span
+              ><span
+                >B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C
+                &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span
+              ><span
+                >eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C</span
+              ><span
+                >B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C
+                &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span
+              ><span
+                >eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C</span
+              ><span
+                >B2C &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C
+                &nbsp; eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C</span
+              ><span
+                >eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C &nbsp; eSalesData &nbsp; B2C &nbsp;
+                eSalesData &nbsp; B2C</span
+              >
+            </div>
+            <div class="hc">
+              <h1>
+                <span class="ln a"><i>Consumer audiences</i></span
+                ><span class="ln w"><i>built around</i></span
+                ><span class="ln w"><i>your campaign</i></span>
+              </h1>
+              <p>
+                Choose who to reach by demographics, household, geography,
+                lifestyle and life moments. We agree the criteria and fields
+                with you, then deliver a consumer file prepared to that
+                specification.
+              </p>
+              <div class="acts">
+                <a class="btn" href="#consult">Request a Consultation</a
+                ><a class="btn ghost" href="#how">See how it works</a>
+              </div>
+            </div>
+            <div class="vis">
+              <svg
+                viewBox="0 0 520 600"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+              >
+                <g fill="none" stroke="#fff" stroke-opacity=".55">
+                  <circle class="pulse" cx="260" cy="280" r="120" />
+                  <circle class="pulse" cx="260" cy="280" r="120" />
+                  <circle class="pulse" cx="260" cy="280" r="120" />
+                </g>
+                <circle
+                  cx="260"
+                  cy="280"
+                  r="150"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-opacity=".18"
+                  stroke-dasharray="3 9"
+                />
+                <circle
+                  cx="260"
+                  cy="280"
+                  r="215"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-opacity=".12"
+                />
+                <g class="orbit">
+                  <circle cx="260" cy="130" r="9" fill="#ff8296" />
+                  <circle cx="410" cy="280" r="6" fill="#fff" />
+                  <circle
+                    cx="110"
+                    cy="280"
+                    r="7"
+                    fill="#fff"
+                    fill-opacity=".7"
+                  />
+                </g>
+                <g class="orbit r">
+                  <circle cx="260" cy="65" r="7" fill="#fff" />
+                  <circle cx="260" cy="495" r="9" fill="#ff8296" />
+                  <circle cx="475" cy="280" r="5" fill="#fff" />
+                </g>
+                <circle
+                  cx="260"
+                  cy="280"
+                  r="74"
+                  fill="#0b2038"
+                  stroke="#fff"
+                  stroke-opacity=".35"
+                />
+                <circle cx="260" cy="262" r="21" fill="#f5dbe2" />
+                <path
+                  d="M216 322c4-26 22-38 44-38s40 12 44 38"
+                  fill="#f5dbe2"
+                />
+                <g fill="#f5dbe2" fill-opacity=".55">
+                  <circle cx="150" cy="190" r="13" />
+                  <path d="M128 226c2-14 11-20 22-20s20 6 22 20z" />
+                  <circle cx="372" cy="370" r="13" />
+                  <path d="M350 406c2-14 11-20 22-20s20 6 22 20z" />
+                </g>
+              </svg>
+              <span class="chipf c1"><em></em>Demographics</span
+              ><span class="chipf c2"><em></em>Households</span
+              ><span class="chipf c3"><em></em>Life moments</span
+              ><span class="chipf c4"><em></em>Interests &amp; lifestyle</span
+              ><span class="chipf c5"><em></em>Geography</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<section class="svc-sec" id="services"><div class="shell">
- <div class="svc-head rv"><h2>Explore consumer data services</h2><p>Choose a criterion to see the services inside it, from audience attributes to interest areas and delivery.</p></div>
- <div class="svc rv" id="svc">
-  <aside class="rail"><div class="idx" role="tablist" aria-label="B2C services" id="idx"></div></aside>
-  <div class="pageb">
-   <div class="pb-top"><h3 id="pb-t"></h3><p id="pb-p"></p></div>
-   <div class="mos" id="mos" aria-live="polite"></div>
-   <p class="pb-note">Examples are illustrative. Final criteria, available fields and delivery format are agreed during project scoping.</p>
-  </div>
- </div></div></section>
-<script>
-(function(){
-const ic={u:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',h:'<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/>',l:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',s:'<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.9 6.9 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',g:'<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',d:'<path d="M4 7h16M4 12h16M4 17h10"/>'};
-const OTHER=['Other criteria','Further selects can be agreed during scoping.'];
-const D=[
-{t:'Demographics',sub:'The individual profile behind the campaign. Define who the audience is.',ic:ic.u,more:1,s:[['Age range','Target the life stage your offer suits.'],['Gender','Shape messaging by gender where relevant.'],['Income band','Match offers to household spending power.'],['Education','Reach audiences by education level.'],['Marital status','Single, married and other situations.']]},
-{t:'Household',sub:'Household context and property profile. Target by the home and the people in it.',ic:ic.h,more:1,s:[['Homeownership','Owners and renters as separate audiences.'],['Dwelling type','Houses, apartments and other property types.'],['Home value','Segment by property value band.'],['Household composition','Single, couple and family households.'],['Children','Households with or without children.']]},
-{t:'Life moments',sub:'Timely changes and decisions. Reach consumers when circumstances shift.',ic:ic.l,more:1,s:[['New movers','Households that have recently relocated.'],['New homeowners','Recent buyers setting up a home.'],['New parents','Households welcoming a child.'],['Recent graduates','Early-career consumers.'],['Retirees','Consumers entering retirement.']]},
-{t:'Interests & lifestyle',sub:'Relevant interests and activities. Align the offer with what consumers care about.',ic:ic.s,more:1,s:[['Travel','Consumers with an interest in travel.'],['Home improvement','Renovation and home-project interest.'],['Fitness','Health, sport and active lifestyles.'],['Pets','Pet-owning households.'],['Shopping preferences','Category and seasonal shopping interest.']]},
-{t:'Consumer interest areas',sub:'Campaign themes that give an audience a clear market focus.',ic:ic.g,s:[['Real estate & homeowners','Home improvement, insurance, solar and mortgage campaigns.'],['Automotive','Vehicle ownership, service and upgrade campaigns.'],['Financial services','Banking, insurance, investment and credit campaigns.'],['Healthcare & wellness','Fitness, wellness, senior care and health services.'],['Retail & shopping','Category affinity, seasonal and promotional campaigns.'],['Travel & leisure','Destinations, hospitality, experiences and travel products.']]},
-{t:'Delivery & custom builds',sub:'How an audience is scoped, shaped and handed over.',ic:ic.d,s:[['Custom audience scoping','Agree criteria, geography and volume with us.'],['Custom field selection','Fields and field order agreed up front.'],['File delivery','XLSX, CSV or TXT, ready for your team.']]}];
-const idx=document.getElementById('idx'),mos=document.getElementById('mos'),pt=document.getElementById('pb-t'),pp=document.getElementById('pb-p'),top_=document.querySelector('.pb-top');
-const E=x=>x.replace('&','&amp;');
-idx.innerHTML=D.map((f,i)=>`<button role="tab" aria-selected="${i===0}" data-k="${i}"><span class="th"><svg viewBox="0 0 24 24">${f.ic}</svg></span><span class="tt">${E(f.t)}</span><span class="nb">0${i+1}</span></button>`).join('');
-const bt=idx.querySelectorAll('button');let cur=0;
-function show(k){cur=k;const f=D[k];bt.forEach((b,i)=>b.setAttribute('aria-selected',i===k));
- const list=f.more?f.s.concat([OTHER]):f.s;
- mos.className='mos m'+list.length;
- mos.innerHTML=list.map((x,i)=>`<div class="tile${f.more&&i===list.length-1?' dash':''}" style="--i:${i}"><span class="ti"><svg viewBox="0 0 24 24">${f.ic}</svg></span><div class="tx"><b>${E(x[0])}</b><p>${x[1]}</p></div></div>`).join('');
- pt.textContent=f.t;pp.textContent=f.sub;top_.classList.remove('sw');void top_.offsetWidth;top_.classList.add('sw');}
-bt.forEach(b=>{b.addEventListener('click',()=>show(+b.dataset.k));b.addEventListener('keydown',e=>{const d=(e.key==='ArrowDown'||e.key==='ArrowRight')?1:(e.key==='ArrowUp'||e.key==='ArrowLeft')?-1:0;if(d){e.preventDefault();const n=bt[(cur+d+D.length)%D.length];n.focus();n.click()}})});
-show(0);
-})();
-</script>
-<section class="how" id="how"><div class="shell">
- <div class="how-head rv"><h2>From campaign goal to consumer audience</h2><p>Four steps take your campaign goal to a delivered consumer file.</p></div>
- <div class="infog" id="infog">
-  <svg class="lines" id="lines" aria-hidden="true"></svg>
-  <div class="hubw rv"><div class="hub" id="hub">
-   <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="86" fill="none" stroke="#d3d6db" stroke-width="15" opacity=".35"/>
-    <circle class="seg" data-i="0" cx="100" cy="100" r="86" fill="none" stroke="#ff8296" stroke-width="15" stroke-dasharray="130 541" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
-    <circle class="seg" data-i="1" cx="100" cy="100" r="86" fill="none" stroke="#7a1230" stroke-width="15" stroke-dasharray="130 541" stroke-dashoffset="-135" transform="rotate(-90 100 100)"/>
-    <circle class="seg" data-i="2" cx="100" cy="100" r="86" fill="none" stroke="#c91839" stroke-width="15" stroke-dasharray="130 541" stroke-dashoffset="-270" transform="rotate(-90 100 100)"/>
-    <circle class="seg" data-i="3" cx="100" cy="100" r="86" fill="none" stroke="#f5dbe2" stroke-width="15" stroke-dasharray="130 541" stroke-dashoffset="-405" transform="rotate(-90 100 100)"/></svg>
-   <div class="core"><b>CAMPAIGN</b><span>GOAL TO AUDIENCE</span><i><u></u><u></u><u></u></i></div>
-  </div></div>
-  <ol class="hsteps" id="hsteps">
-   <li class="hs rv" data-i="0"><div class="hl"><span class="hn">01</span><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"/></svg></div><div class="hr"><h3>Share your requirements</h3><p>Tell us who you want to reach, where, and how you plan to use the data.</p></div></li>
-   <li class="hs rv" data-i="1" style="--d:.1s"><div class="hl"><span class="hn">02</span><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></div><div class="hr"><h3>Define the scope</h3><p>We turn the brief into audience criteria, geography, fields and delivery format.</p></div></li>
-   <li class="hs rv" data-i="2" style="--d:.2s"><div class="hl"><span class="hn">03</span><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></div><div class="hr"><h3>Prepare and review</h3><p>Data is prepared to the agreed specification, then reviewed for structure, consistency and completeness.</p></div></li>
-   <li class="hs rv" data-i="3" style="--d:.3s"><div class="hl"><span class="hn">04</span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div><div class="hr"><h3>Receive your data</h3><p>Get the finished file in the agreed structure, ready for your team's next steps.</p></div></li>
-  </ol>
- </div></div></section>
-<script>
-(function(){
-const li=[...document.querySelectorAll('#hsteps .hs')],segs=[...document.querySelectorAll('#hub .seg')],box=document.getElementById('infog'),hub=document.getElementById('hub'),svg=document.getElementById('lines');
-if(!li.length)return;let i=0,t;const NS='http://www.w3.org/2000/svg';
-function set(k){i=k;li.forEach((e,j)=>e.classList.toggle('on',j===k));segs.forEach((e,j)=>e.classList.toggle('on',j===k));svg.querySelectorAll('path,circle').forEach(e=>e.classList.toggle('on',+e.dataset.i===k))}
-function draw(){svg.innerHTML='';if(innerWidth<=1020){svg.style.display='none';return}svg.style.display='block';
- const b=box.getBoundingClientRect(),h=hub.getBoundingClientRect(),cx=h.left-b.left+h.width/2,cy=h.top-b.top+h.height/2,r=h.width/2;
- svg.setAttribute('width',b.width);svg.setAttribute('height',b.height);
- li.forEach((e,j)=>{const l=e.querySelector('.hl').getBoundingClientRect(),sy=l.top-b.top+l.height/2,sx=l.left-b.left+6;
-  const dy=Math.max(-.8,Math.min(.8,(sy-cy)/(r*1.6)));const ex=cx+Math.cos(Math.asin(dy))*r,ey=cy+dy*r;
-  const mx=ex+(sx-ex)*.45;const d=`M${ex},${ey} H${mx} V${sy} H${sx}`;
-  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.dataset.i=j;p.setAttribute('pathLength','1');svg.appendChild(p);
-  const c=document.createElementNS(NS,'circle');c.setAttribute('cx',ex);c.setAttribute('cy',ey);c.setAttribute('r',7);c.dataset.i=j;svg.appendChild(c);});
- set(i)}
-function run(){clearInterval(t);if(matchMedia('(prefers-reduced-motion:reduce)').matches){set(0);return}t=setInterval(()=>set((i+1)%li.length),2800)}
-li.forEach((e,j)=>{e.addEventListener('mouseenter',()=>{clearInterval(t);set(j)});e.addEventListener('mouseleave',run)});
-draw();set(0);run();addEventListener('resize',draw);addEventListener('load',draw);new ResizeObserver(draw).observe(box);
-})();
-</script>
-<section class="smp" id="sample"><div class="shell">
- <div class="smp-head rv"><h2>See how a consumer audience file looks</h2><p>An illustrative audience of homeowners who recently moved and are interested in home improvement. Values are masked.</p></div>
- <div class="smp-card rv">
-  <div class="smp-bar"><b>Consumer audience sample</b><span class="cfx"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><b>Custom fields available</b></span></div>
-  <div class="smp-tw"><table><thead><tr><th>Consumer</th><th>Location</th><th>Household</th><th>Life moment</th><th>Interest</th></tr></thead><tbody><tr><td><span class="mk">A•••• M••••</span></td><td>Metro area A</td><td>Homeowner · 2 adults</td><td>Recent mover</td><td>Home improvement</td></tr><tr><td><span class="mk">J•••• R••••</span></td><td>Metro area B</td><td>Homeowner · family</td><td>Recent mover</td><td>Home improvement</td></tr><tr><td><span class="mk">S•••• K••••</span></td><td>Metro area A</td><td>Homeowner · single adult</td><td>Recent mover · first-time buyer</td><td>Home improvement</td></tr><tr><td><span class="mk">D•••• P••••</span></td><td>Metro area C</td><td>Homeowner · 2 adults</td><td>Recent mover</td><td>Home improvement</td></tr><tr><td><span class="mk">L•••• T••••</span></td><td>Metro area B</td><td>Homeowner · family</td><td>Recent mover · first-time buyer</td><td>Home improvement</td></tr><tr><td><span class="mk">M•••• C••••</span></td><td>Metro area D</td><td>Homeowner · single adult</td><td>Recent mover</td><td>Home improvement</td></tr><tr><td><span class="mk">R•••• N••••</span></td><td>Metro area C</td><td>Homeowner · 2 adults</td><td>Recent mover</td><td>Home improvement</td></tr></tbody></table></div>
-  <div class="smp-foot"><span>Delivered as</span><i>XLSX</i><i>CSV</i><i>TXT</i><p>Not real contacts. Values are masked, and the final field set and order are agreed during project scoping.</p></div>
- </div>
- <div class="smp-cta rv"><div><h3>Want a file like this for your campaign?</h3><p>Tell us who you want to reach and we will scope the audience with you.</p></div><a class="btn" href="#consult">Request a Consultation</a></div>
-</div></section>
-<section class="wy" id="consult"><div class="wy-box">
- <div class="wy-s s3"></div><div class="wy-s s2"></div>
- <div class="wy-s s1"><i class="tri"></i></div>
- <div class="wy-l">
-  <div class="wy-h rv"><h2>Why choose eSalesData for consumer data</h2><p>Audiences built around your campaign, scoped with you and reviewed before delivery.</p></div>
-  <div class="wy-g">
-   <div class="wt t1 rv"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><h3>Custom audiences</h3><p>Each audience is built from your own criteria, with fields and file format set to match your campaign.</p></div>
-   <div class="wt t2 rv" style="--d:.08s"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><h3>Consumer criteria</h3><p>Choose by demographics, household, geography, interests and life moments.</p></div>
-   <div class="wt t3 rv" style="--d:.16s"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"/></svg></span><h3>Scoped with you</h3><p>Criteria, fields and delivery format are agreed before preparation begins.</p></div>
-   <div class="wt t4 rv" style="--d:.24s"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Reviewed before delivery</h3><p>Data is prepared to the agreed specification, then reviewed for structure, consistency and completeness.</p></div>
-  </div>
- </div>
- <div class="wy-r rv">
-  <form class="wf" onsubmit="return false">
-   <h3>Discuss your audience goal</h3><p class="sub">Tell us who you want to reach. We reply with a scoped plan.</p>
-   <div class="wf-g">
-    <label>Full name<span class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg><input placeholder="Full name" autocomplete="name"></span></label>
-    <label>Company name<span class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h9v17M15 9h3v12M9 8h3M9 12h3M9 16h3"/></svg><input placeholder="Company name" autocomplete="organization"></span></label>
-    <label><span class="lb">Phone number<em>Optional</em></span><span class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input type="tel" placeholder="Phone number" autocomplete="tel"></span></label>
-    <label>Work email<span class="fld"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg><input type="email" placeholder="Work email" autocomplete="email"></span></label>
-    <label class="full">Requirements<span class="fld ta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><textarea placeholder="Describe the consumers, geography and fields you need."></textarea></span></label>
-   </div>
-   <button class="wf-b" type="submit">Send enquiry <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-  </form>
- </div>
-</div></section>
-<section class="fq" id="faq"><div class="shell"><div class="fq-grid">
- <div class="fq-l rv"><h2>Frequently Asked Questions</h2><p>How audiences, fields, formats and delivery work.</p>
-  </div>
- <div class="fq-list rv"><div class="fqi open"><button class="fq-q" aria-expanded="true" id="fq0" aria-controls="fa0"><span>Can I build an audience around a specific campaign?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa0" role="region" aria-labelledby="fq0"><div><p>Yes. Share the objective, target market and offer, and we can help define relevant criteria and fields.</p></div></div></div><div class="fqi"><button class="fq-q" aria-expanded="false" id="fq1" aria-controls="fa1"><span>What criteria can be used?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa1" role="region" aria-labelledby="fq1"><div><p>Demographic, household, geographic, lifestyle and life-moment criteria can be discussed. Exact fields depend on the project scope.</p></div></div></div><div class="fqi"><button class="fq-q" aria-expanded="false" id="fq2" aria-controls="fa2"><span>Can I request specific fields?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa2" role="region" aria-labelledby="fq2"><div><p>Yes. Required fields, order and output format are agreed during scoping.</p></div></div></div><div class="fqi"><button class="fq-q" aria-expanded="false" id="fq3" aria-controls="fa3"><span>What file formats are available?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa3" role="region" aria-labelledby="fq3"><div><p>XLSX, CSV or TXT, subject to agreed requirements.</p></div></div></div><div class="fqi"><button class="fq-q" aria-expanded="false" id="fq4" aria-controls="fa4"><span>Can the audience size be confirmed before I engage?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa4" role="region" aria-labelledby="fq4"><div><p>Availability depends on your criteria and geography. Share your requirements and we will discuss what can be scoped before you commit.</p></div></div></div><div class="fqi"><button class="fq-q" aria-expanded="false" id="fq5" aria-controls="fa5"><span>What happens after I send an enquiry?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa5" role="region" aria-labelledby="fq5"><div><p>We review your requirements and reply with a scoped plan covering criteria, fields and timeline.</p></div></div></div><div class="fqi"><button class="fq-q" aria-expanded="false" id="fq6" aria-controls="fa6"><span>How is B2C different from B2B data?</span><i class="fq-ic" aria-hidden="true"></i></button><div class="fq-a" id="fa6" role="region" aria-labelledby="fq6"><div><p>B2B data focuses on business contacts and organisations. B2C focuses on consumer audiences and household-level targeting criteria.</p></div></div></div></div>
-</div></div></section>
-<script>
-(function(){const it=[...document.querySelectorAll('.fqi')];it.forEach(f=>f.querySelector('.fq-q').addEventListener('click',()=>{const o=f.classList.contains('open');it.forEach(x=>{x.classList.remove('open');x.querySelector('.fq-q').setAttribute('aria-expanded','false')});if(!o){f.classList.add('open');f.querySelector('.fq-q').setAttribute('aria-expanded','true')}}))})();
-</script>
-
-</main>
-<footer class="footer">
+      <section class="svc-sec" id="services">
+        <div class="shell">
+          <div class="svc-head rv">
+            <h2>Explore consumer data services</h2>
+            <p>
+              Choose a criterion to see the services inside it, from audience
+              attributes to interest areas and delivery.
+            </p>
+          </div>
+          <div class="svc rv" id="svc">
+            <aside class="rail">
+              <div
+                class="idx"
+                role="tablist"
+                aria-label="B2C services"
+                id="idx"
+              ></div>
+            </aside>
+            <div class="pageb">
+              <div class="pb-top">
+                <h3 id="pb-t"></h3>
+                <p id="pb-p"></p>
+              </div>
+              <div class="mos" id="mos" aria-live="polite"></div>
+              <p class="pb-note">
+                Examples are illustrative. Final criteria, available fields and
+                delivery format are agreed during project scoping.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function () {
+          const ic = {
+            u: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
+            h: '<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/>',
+            l: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+            s: '<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.9 6.9 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
+            g: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
+            d: '<path d="M4 7h16M4 12h16M4 17h10"/>',
+          };
+          const OTHER = [
+            "Other criteria",
+            "Further selects can be agreed during scoping.",
+          ];
+          const D = [
+            {
+              t: "Demographics",
+              sub: "The individual profile behind the campaign. Define who the audience is.",
+              ic: ic.u,
+              more: 1,
+              s: [
+                ["Age range", "Target the life stage your offer suits."],
+                ["Gender", "Shape messaging by gender where relevant."],
+                ["Income band", "Match offers to household spending power."],
+                ["Education", "Reach audiences by education level."],
+                ["Marital status", "Single, married and other situations."],
+              ],
+            },
+            {
+              t: "Household",
+              sub: "Household context and property profile. Target by the home and the people in it.",
+              ic: ic.h,
+              more: 1,
+              s: [
+                ["Homeownership", "Owners and renters as separate audiences."],
+                [
+                  "Dwelling type",
+                  "Houses, apartments and other property types.",
+                ],
+                ["Home value", "Segment by property value band."],
+                [
+                  "Household composition",
+                  "Single, couple and family households.",
+                ],
+                ["Children", "Households with or without children."],
+              ],
+            },
+            {
+              t: "Life moments",
+              sub: "Timely changes and decisions. Reach consumers when circumstances shift.",
+              ic: ic.l,
+              more: 1,
+              s: [
+                ["New movers", "Households that have recently relocated."],
+                ["New homeowners", "Recent buyers setting up a home."],
+                ["New parents", "Households welcoming a child."],
+                ["Recent graduates", "Early-career consumers."],
+                ["Retirees", "Consumers entering retirement."],
+              ],
+            },
+            {
+              t: "Interests & lifestyle",
+              sub: "Relevant interests and activities. Align the offer with what consumers care about.",
+              ic: ic.s,
+              more: 1,
+              s: [
+                ["Travel", "Consumers with an interest in travel."],
+                ["Home improvement", "Renovation and home-project interest."],
+                ["Fitness", "Health, sport and active lifestyles."],
+                ["Pets", "Pet-owning households."],
+                [
+                  "Shopping preferences",
+                  "Category and seasonal shopping interest.",
+                ],
+              ],
+            },
+            {
+              t: "Consumer interest areas",
+              sub: "Campaign themes that give an audience a clear market focus.",
+              ic: ic.g,
+              s: [
+                [
+                  "Real estate & homeowners",
+                  "Home improvement, insurance, solar and mortgage campaigns.",
+                ],
+                [
+                  "Automotive",
+                  "Vehicle ownership, service and upgrade campaigns.",
+                ],
+                [
+                  "Financial services",
+                  "Banking, insurance, investment and credit campaigns.",
+                ],
+                [
+                  "Healthcare & wellness",
+                  "Fitness, wellness, senior care and health services.",
+                ],
+                [
+                  "Retail & shopping",
+                  "Category affinity, seasonal and promotional campaigns.",
+                ],
+                [
+                  "Travel & leisure",
+                  "Destinations, hospitality, experiences and travel products.",
+                ],
+              ],
+            },
+            {
+              t: "Delivery & custom builds",
+              sub: "How an audience is scoped, shaped and handed over.",
+              ic: ic.d,
+              s: [
+                [
+                  "Custom audience scoping",
+                  "Agree criteria, geography and volume with us.",
+                ],
+                [
+                  "Custom field selection",
+                  "Fields and field order agreed up front.",
+                ],
+                ["File delivery", "XLSX, CSV or TXT, ready for your team."],
+              ],
+            },
+          ];
+          const idx = document.getElementById("idx"),
+            mos = document.getElementById("mos"),
+            pt = document.getElementById("pb-t"),
+            pp = document.getElementById("pb-p"),
+            top_ = document.querySelector(".pb-top");
+          const E = (x) => x.replace("&", "&amp;");
+          idx.innerHTML = D.map(
+            (f, i) =>
+              `<button role="tab" aria-selected="${i === 0}" data-k="${i}"><span class="th"><svg viewBox="0 0 24 24">${f.ic}</svg></span><span class="tt">${E(f.t)}</span><span class="nb">0${i + 1}</span></button>`,
+          ).join("");
+          const bt = idx.querySelectorAll("button");
+          let cur = 0;
+          function show(k) {
+            cur = k;
+            const f = D[k];
+            bt.forEach((b, i) => b.setAttribute("aria-selected", i === k));
+            const list = f.more ? f.s.concat([OTHER]) : f.s;
+            mos.className = "mos m" + list.length;
+            mos.innerHTML = list
+              .map(
+                (x, i) =>
+                  `<div class="tile${f.more && i === list.length - 1 ? " dash" : ""}" style="--i:${i}"><span class="ti"><svg viewBox="0 0 24 24">${f.ic}</svg></span><div class="tx"><b>${E(x[0])}</b><p>${x[1]}</p></div></div>`,
+              )
+              .join("");
+            pt.textContent = f.t;
+            pp.textContent = f.sub;
+            top_.classList.remove("sw");
+            void top_.offsetWidth;
+            top_.classList.add("sw");
+          }
+          bt.forEach((b) => {
+            b.addEventListener("click", () => show(+b.dataset.k));
+            b.addEventListener("keydown", (e) => {
+              const d =
+                e.key === "ArrowDown" || e.key === "ArrowRight"
+                  ? 1
+                  : e.key === "ArrowUp" || e.key === "ArrowLeft"
+                    ? -1
+                    : 0;
+              if (d) {
+                e.preventDefault();
+                const n = bt[(cur + d + D.length) % D.length];
+                n.focus();
+                n.click();
+              }
+            });
+          });
+          show(0);
+        })();
+      </script>
+      <section class="how" id="how">
+        <div class="shell">
+          <div class="how-head rv">
+            <h2>From campaign goal to consumer audience</h2>
+            <p>
+              Four steps take your campaign goal to a delivered consumer file.
+            </p>
+          </div>
+          <div class="infog" id="infog">
+            <svg class="lines" id="lines" aria-hidden="true"></svg>
+            <div class="hubw rv">
+              <div class="hub" id="hub">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <circle
+                    cx="100"
+                    cy="100"
+                    r="86"
+                    fill="none"
+                    stroke="#d3d6db"
+                    stroke-width="15"
+                    opacity=".35"
+                  />
+                  <circle
+                    class="seg"
+                    data-i="0"
+                    cx="100"
+                    cy="100"
+                    r="86"
+                    fill="none"
+                    stroke="#ff8296"
+                    stroke-width="15"
+                    stroke-dasharray="130 541"
+                    stroke-dashoffset="0"
+                    transform="rotate(-90 100 100)"
+                  />
+                  <circle
+                    class="seg"
+                    data-i="1"
+                    cx="100"
+                    cy="100"
+                    r="86"
+                    fill="none"
+                    stroke="#7a1230"
+                    stroke-width="15"
+                    stroke-dasharray="130 541"
+                    stroke-dashoffset="-135"
+                    transform="rotate(-90 100 100)"
+                  />
+                  <circle
+                    class="seg"
+                    data-i="2"
+                    cx="100"
+                    cy="100"
+                    r="86"
+                    fill="none"
+                    stroke="#c91839"
+                    stroke-width="15"
+                    stroke-dasharray="130 541"
+                    stroke-dashoffset="-270"
+                    transform="rotate(-90 100 100)"
+                  />
+                  <circle
+                    class="seg"
+                    data-i="3"
+                    cx="100"
+                    cy="100"
+                    r="86"
+                    fill="none"
+                    stroke="#f5dbe2"
+                    stroke-width="15"
+                    stroke-dasharray="130 541"
+                    stroke-dashoffset="-405"
+                    transform="rotate(-90 100 100)"
+                  />
+                </svg>
+                <div class="core">
+                  <b>CAMPAIGN</b><span>GOAL TO AUDIENCE</span
+                  ><i><u></u><u></u><u></u></i>
+                </div>
+              </div>
+            </div>
+            <ol class="hsteps" id="hsteps">
+              <li class="hs rv" data-i="0">
+                <div class="hl">
+                  <span class="hn">01</span
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="8" r="3" />
+                    <circle cx="17" cy="9" r="2.4" />
+                    <path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4" />
+                  </svg>
+                </div>
+                <div class="hr">
+                  <h3>Share your requirements</h3>
+                  <p>
+                    Tell us who you want to reach, where, and how you plan to
+                    use the data.
+                  </p>
+                </div>
+              </li>
+              <li class="hs rv" data-i="1" style="--d: 0.1s">
+                <div class="hl">
+                  <span class="hn">02</span
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="6" />
+                    <path d="M16 16l5 5" />
+                  </svg>
+                </div>
+                <div class="hr">
+                  <h3>Define the scope</h3>
+                  <p>
+                    We turn the brief into audience criteria, geography, fields
+                    and delivery format.
+                  </p>
+                </div>
+              </li>
+              <li class="hs rv" data-i="2" style="--d: 0.2s">
+                <div class="hl">
+                  <span class="hn">03</span
+                  ><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6" /></svg>
+                </div>
+                <div class="hr">
+                  <h3>Prepare and review</h3>
+                  <p>
+                    Data is prepared to the agreed specification, then reviewed
+                    for structure, consistency and completeness.
+                  </p>
+                </div>
+              </li>
+              <li class="hs rv" data-i="3" style="--d: 0.3s">
+                <div class="hl">
+                  <span class="hn">04</span
+                  ><svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </div>
+                <div class="hr">
+                  <h3>Receive your data</h3>
+                  <p>
+                    Get the finished file in the agreed structure, ready for
+                    your team's next steps.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function () {
+          const li = [...document.querySelectorAll("#hsteps .hs")],
+            segs = [...document.querySelectorAll("#hub .seg")],
+            box = document.getElementById("infog"),
+            hub = document.getElementById("hub"),
+            svg = document.getElementById("lines");
+          if (!li.length) return;
+          let i = 0,
+            t;
+          const NS = "http://www.w3.org/2000/svg";
+          function set(k) {
+            i = k;
+            li.forEach((e, j) => e.classList.toggle("on", j === k));
+            segs.forEach((e, j) => e.classList.toggle("on", j === k));
+            svg
+              .querySelectorAll("path,circle")
+              .forEach((e) => e.classList.toggle("on", +e.dataset.i === k));
+          }
+          function draw() {
+            svg.innerHTML = "";
+            if (innerWidth <= 1020) {
+              svg.style.display = "none";
+              return;
+            }
+            svg.style.display = "block";
+            const b = box.getBoundingClientRect(),
+              h = hub.getBoundingClientRect(),
+              cx = h.left - b.left + h.width / 2,
+              cy = h.top - b.top + h.height / 2,
+              r = h.width / 2;
+            svg.setAttribute("width", b.width);
+            svg.setAttribute("height", b.height);
+            li.forEach((e, j) => {
+              const l = e.querySelector(".hl").getBoundingClientRect(),
+                sy = l.top - b.top + l.height / 2,
+                sx = l.left - b.left + 6;
+              const dy = Math.max(-0.8, Math.min(0.8, (sy - cy) / (r * 1.6)));
+              const ex = cx + Math.cos(Math.asin(dy)) * r,
+                ey = cy + dy * r;
+              const mx = ex + (sx - ex) * 0.45;
+              const d = `M${ex},${ey} H${mx} V${sy} H${sx}`;
+              const p = document.createElementNS(NS, "path");
+              p.setAttribute("d", d);
+              p.dataset.i = j;
+              p.setAttribute("pathLength", "1");
+              svg.appendChild(p);
+              const c = document.createElementNS(NS, "circle");
+              c.setAttribute("cx", ex);
+              c.setAttribute("cy", ey);
+              c.setAttribute("r", 7);
+              c.dataset.i = j;
+              svg.appendChild(c);
+            });
+            set(i);
+          }
+          function run() {
+            clearInterval(t);
+            if (matchMedia("(prefers-reduced-motion:reduce)").matches) {
+              set(0);
+              return;
+            }
+            t = setInterval(() => set((i + 1) % li.length), 2800);
+          }
+          li.forEach((e, j) => {
+            e.addEventListener("mouseenter", () => {
+              clearInterval(t);
+              set(j);
+            });
+            e.addEventListener("mouseleave", run);
+          });
+          draw();
+          set(0);
+          run();
+          addEventListener("resize", draw);
+          addEventListener("load", draw);
+          new ResizeObserver(draw).observe(box);
+        })();
+      </script>
+      <section class="smp" id="sample">
+        <div class="shell">
+          <div class="smp-head rv">
+            <h2>See how a consumer audience file looks</h2>
+            <p>
+              An illustrative audience of homeowners who recently moved and are
+              interested in home improvement. Values are masked.
+            </p>
+          </div>
+          <div class="smp-card rv">
+            <div class="smp-bar">
+              <b>Consumer audience sample</b
+              ><span class="cfx"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" /></svg
+                ><b>Custom fields available</b></span
+              >
+            </div>
+            <div class="smp-tw">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Consumer</th>
+                    <th>Location</th>
+                    <th>Household</th>
+                    <th>Life moment</th>
+                    <th>Interest</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="mk">A•••• M••••</span></td>
+                    <td>Metro area A</td>
+                    <td>Homeowner · 2 adults</td>
+                    <td>Recent mover</td>
+                    <td>Home improvement</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mk">J•••• R••••</span></td>
+                    <td>Metro area B</td>
+                    <td>Homeowner · family</td>
+                    <td>Recent mover</td>
+                    <td>Home improvement</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mk">S•••• K••••</span></td>
+                    <td>Metro area A</td>
+                    <td>Homeowner · single adult</td>
+                    <td>Recent mover · first-time buyer</td>
+                    <td>Home improvement</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mk">D•••• P••••</span></td>
+                    <td>Metro area C</td>
+                    <td>Homeowner · 2 adults</td>
+                    <td>Recent mover</td>
+                    <td>Home improvement</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mk">L•••• T••••</span></td>
+                    <td>Metro area B</td>
+                    <td>Homeowner · family</td>
+                    <td>Recent mover · first-time buyer</td>
+                    <td>Home improvement</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mk">M•••• C••••</span></td>
+                    <td>Metro area D</td>
+                    <td>Homeowner · single adult</td>
+                    <td>Recent mover</td>
+                    <td>Home improvement</td>
+                  </tr>
+                  <tr>
+                    <td><span class="mk">R•••• N••••</span></td>
+                    <td>Metro area C</td>
+                    <td>Homeowner · 2 adults</td>
+                    <td>Recent mover</td>
+                    <td>Home improvement</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="smp-foot">
+              <span>Delivered as</span><i>XLSX</i><i>CSV</i><i>TXT</i>
+              <p>
+                Not real contacts. Values are masked, and the final field set
+                and order are agreed during project scoping.
+              </p>
+            </div>
+          </div>
+          <div class="smp-cta rv">
+            <div>
+              <h3>Want a file like this for your campaign?</h3>
+              <p>
+                Tell us who you want to reach and we will scope the audience
+                with you.
+              </p>
+            </div>
+            <a class="btn" href="#consult">Request a Consultation</a>
+          </div>
+        </div>
+      </section>
+      <section class="wy" id="consult">
+        <div class="wy-box">
+          <div class="wy-s s3"></div>
+          <div class="wy-s s2"></div>
+          <div class="wy-s s1"><i class="tri"></i></div>
+          <div class="wy-l">
+            <div class="wy-h rv">
+              <h2>Why choose eSalesData for consumer data</h2>
+              <p>
+                Audiences built around your campaign, scoped with you and
+                reviewed before delivery.
+              </p>
+            </div>
+            <div class="wy-g">
+              <div class="wt t1 rv">
+                <span class="wi"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12" />
+                    <circle cx="16" cy="7" r="2" />
+                    <circle cx="10" cy="12" r="2" />
+                    <circle cx="18" cy="17" r="2" /></svg
+                ></span>
+                <h3>Custom audiences</h3>
+                <p>
+                  Each audience is built from your own criteria, with fields and
+                  file format set to match your campaign.
+                </p>
+              </div>
+              <div class="wt t2 rv" style="--d: 0.08s">
+                <span class="wi"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.4" />
+                    <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" /></svg
+                ></span>
+                <h3>Consumer criteria</h3>
+                <p>
+                  Choose by demographics, household, geography, interests and
+                  life moments.
+                </p>
+              </div>
+              <div class="wt t3 rv" style="--d: 0.16s">
+                <span class="wi"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="9" cy="8" r="3" />
+                    <circle cx="17" cy="9" r="2.4" />
+                    <path
+                      d="M3 19c0-3 3-5 6-5s6 2 6 5M15 15c3 0 6 1 6 4"
+                    /></svg
+                ></span>
+                <h3>Scoped with you</h3>
+                <p>
+                  Criteria, fields and delivery format are agreed before
+                  preparation begins.
+                </p>
+              </div>
+              <div class="wt t4 rv" style="--d: 0.24s">
+                <span class="wi"
+                  ><svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 3h10l4 4v14H5z" />
+                    <path d="M9 12l2 2 4-4" /></svg
+                ></span>
+                <h3>Reviewed before delivery</h3>
+                <p>
+                  Data is prepared to the agreed specification, then reviewed
+                  for structure, consistency and completeness.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="wy-r rv">
+            <form class="wf" onsubmit="return false;">
+              <h3>Discuss your audience goal</h3>
+              <p class="sub">
+                Tell us who you want to reach. We reply with a scoped plan.
+              </p>
+              <div class="wf-g">
+                <label
+                  >Full name<span class="fld"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="12" cy="8" r="3.4" />
+                      <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" /></svg
+                    ><input placeholder="Full name" autocomplete="name" /></span
+                ></label>
+                <label
+                  >Company name<span class="fld"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M6 21V4h9v17M15 9h3v12M9 8h3M9 12h3M9 16h3"
+                      /></svg
+                    ><input
+                      placeholder="Company name"
+                      autocomplete="organization" /></span
+                ></label>
+                <label
+                  ><span class="lb">Phone number<em>Optional</em></span
+                  ><span class="fld"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"
+                      /></svg
+                    ><input
+                      type="tel"
+                      placeholder="Phone number"
+                      autocomplete="tel" /></span
+                ></label>
+                <label
+                  >Work email<span class="fld"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="M3 7l9 7 9-7" /></svg
+                    ><input
+                      type="email"
+                      placeholder="Work email"
+                      autocomplete="email" /></span
+                ></label>
+                <label class="full"
+                  >Requirements<span class="fld ta"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M4 5h16v11H9l-5 4z" /></svg
+                    ><textarea
+                      placeholder="Describe the consumers, geography and fields you need."
+                    ></textarea></span
+                ></label>
+              </div>
+              <button class="wf-b" type="submit">
+                Send enquiry
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section class="fq" id="faq">
+        <div class="shell">
+          <div class="fq-grid">
+            <div class="fq-l rv">
+              <h2>Frequently Asked Questions</h2>
+              <p>How audiences, fields, formats and delivery work.</p>
+            </div>
+            <div class="fq-list rv">
+              <div class="fqi open">
+                <button
+                  class="fq-q"
+                  aria-expanded="true"
+                  id="fq0"
+                  aria-controls="fa0"
+                >
+                  <span
+                    >Can I build an audience around a specific campaign?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa0" role="region" aria-labelledby="fq0">
+                  <div>
+                    <p>
+                      Yes. Share the objective, target market and offer, and we
+                      can help define relevant criteria and fields.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="fqi">
+                <button
+                  class="fq-q"
+                  aria-expanded="false"
+                  id="fq1"
+                  aria-controls="fa1"
+                >
+                  <span>What criteria can be used?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa1" role="region" aria-labelledby="fq1">
+                  <div>
+                    <p>
+                      Demographic, household, geographic, lifestyle and
+                      life-moment criteria can be discussed. Exact fields depend
+                      on the project scope.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="fqi">
+                <button
+                  class="fq-q"
+                  aria-expanded="false"
+                  id="fq2"
+                  aria-controls="fa2"
+                >
+                  <span>Can I request specific fields?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa2" role="region" aria-labelledby="fq2">
+                  <div>
+                    <p>
+                      Yes. Required fields, order and output format are agreed
+                      during scoping.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="fqi">
+                <button
+                  class="fq-q"
+                  aria-expanded="false"
+                  id="fq3"
+                  aria-controls="fa3"
+                >
+                  <span>What file formats are available?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa3" role="region" aria-labelledby="fq3">
+                  <div>
+                    <p>XLSX, CSV or TXT, subject to agreed requirements.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="fqi">
+                <button
+                  class="fq-q"
+                  aria-expanded="false"
+                  id="fq4"
+                  aria-controls="fa4"
+                >
+                  <span
+                    >Can the audience size be confirmed before I engage?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa4" role="region" aria-labelledby="fq4">
+                  <div>
+                    <p>
+                      Availability depends on your criteria and geography. Share
+                      your requirements and we will discuss what can be scoped
+                      before you commit.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="fqi">
+                <button
+                  class="fq-q"
+                  aria-expanded="false"
+                  id="fq5"
+                  aria-controls="fa5"
+                >
+                  <span>What happens after I send an enquiry?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa5" role="region" aria-labelledby="fq5">
+                  <div>
+                    <p>
+                      We review your requirements and reply with a scoped plan
+                      covering criteria, fields and timeline.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="fqi">
+                <button
+                  class="fq-q"
+                  aria-expanded="false"
+                  id="fq6"
+                  aria-controls="fa6"
+                >
+                  <span>How is B2C different from B2B data?</span
+                  ><i class="fq-ic" aria-hidden="true"></i>
+                </button>
+                <div class="fq-a" id="fa6" role="region" aria-labelledby="fq6">
+                  <div>
+                    <p>
+                      B2B data focuses on business contacts and organisations.
+                      B2C focuses on consumer audiences and household-level
+                      targeting criteria.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <script>
+        (function () {
+          const it = [...document.querySelectorAll(".fqi")];
+          it.forEach((f) =>
+            f.querySelector(".fq-q").addEventListener("click", () => {
+              const o = f.classList.contains("open");
+              it.forEach((x) => {
+                x.classList.remove("open");
+                x.querySelector(".fq-q").setAttribute("aria-expanded", "false");
+              });
+              if (!o) {
+                f.classList.add("open");
+                f.querySelector(".fq-q").setAttribute("aria-expanded", "true");
+              }
+            }),
+          );
+        })();
+      </script>
+    </main>
+    <footer class="footer">
       <div class="footer-grid shell">
         <div class="footer-brand">
           <a class="wordmark" href="index.html#top">eSalesData</a>
@@ -7375,12 +10430,12 @@ draw();set(0);run();addEventListener('resize',draw);addEventListener('load',draw
           ><a href="https://www.esalesdata.com/professionals/">Professionals</a
           ><a href="https://www.esalesdata.com/healthcare/">Healthcare</a
           ><a href="https://www.esalesdata.com/technology/">Technology</a
-          ><a href="index.html#services">International</a>
+          ><a href="international.html">International</a>
         </div>
         <div class="footer-column">
-          <strong>Services</strong
-          ><a href="index.html#services">B2B Data</a
-          ><a href="b2c.html">B2C Data</a><a href="index.html#services">Data management</a
+          <strong>Services</strong><a href="index.html#services">B2B Data</a
+          ><a href="b2c.html">B2C Data</a
+          ><a href="index.html#services">Data management</a
           ><a href="index.html#services">Data reseller services</a>
         </div>
         <div class="footer-column">
@@ -7402,71 +10457,71 @@ draw();set(0);run();addEventListener('resize',draw);addEventListener('load',draw
         </div>
       </div>
     </footer>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "Can I build an audience around a specific campaign?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Share the objective, target market and offer, and we can help define relevant criteria and fields."
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I build an audience around a specific campaign?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Share the objective, target market and offer, and we can help define relevant criteria and fields."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What criteria can be used?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Demographic, household, geographic, lifestyle and life-moment criteria can be discussed. Exact fields depend on the project scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I request specific fields?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Required fields, order and output format are agreed during scoping."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What file formats are available?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "XLSX, CSV or TXT, subject to agreed requirements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can the audience size be confirmed before I engage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Availability depends on your criteria and geography. Share your requirements and we will discuss what can be scoped before you commit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after I send an enquiry?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We review your requirements and reply with a scoped plan covering criteria, fields and timeline."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is B2C different from B2B data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "B2B data focuses on business contacts and organisations. B2C focuses on consumer audiences and household-level targeting criteria."
+            }
+          }
+        ]
       }
-    },
-    {
-      "@type": "Question",
-      "name": "What criteria can be used?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Demographic, household, geographic, lifestyle and life-moment criteria can be discussed. Exact fields depend on the project scope."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I request specific fields?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Required fields, order and output format are agreed during scoping."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What file formats are available?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "XLSX, CSV or TXT, subject to agreed requirements."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can the audience size be confirmed before I engage?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Availability depends on your criteria and geography. Share your requirements and we will discuss what can be scoped before you commit."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What happens after I send an enquiry?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We review your requirements and reply with a scoped plan covering criteria, fields and timeline."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How is B2C different from B2B data?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "B2B data focuses on business contacts and organisations. B2C focuses on consumer audiences and household-level targeting criteria."
-      }
-    }
-  ]
-}
-</script>
-<script type="module">
+    </script>
+    <script type="module">
       import Lenis from "./vendor/lenis.mjs";
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");
       if (!reduce.matches) {
@@ -7492,7 +10547,7 @@ draw();set(0);run();addEventListener('resize',draw);addEventListener('load',draw
         );
       }
     </script>
-<script data-child-header-menu>
+    <script data-child-header-menu>
       (() => {
         const header = document.querySelector(".site-header");
         const hoverMenus = matchMedia("(hover: hover) and (pointer: fine)");
@@ -7602,6 +10657,22 @@ draw();set(0);run();addEventListener('resize',draw);addEventListener('load',draw
         addEventListener("resize", () => closeAll(false));
       })();
     </script>
-<script>(function(){const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll('.b2c .rv,.b2c .rule').forEach(el=>io.observe(el));})();</script>
-</body>
+    <script>
+      (function () {
+        const io = new IntersectionObserver(
+          (e) =>
+            e.forEach((x) => {
+              if (x.isIntersecting) {
+                x.target.classList.add("in");
+                io.unobserve(x.target);
+              }
+            }),
+          { threshold: 0.15 },
+        );
+        document
+          .querySelectorAll(".b2c .rv,.b2c .rule")
+          .forEach((el) => io.observe(el));
+      })();
+    </script>
+  </body>
 </html>
