@@ -264,11 +264,22 @@
         background-position: center;
       }
       .hero-copy {
+        position: relative;
+        z-index: 2;
         display: flex;
         flex: 1;
         flex-direction: column;
         justify-content: center;
         padding: 56px 22px 44px;
+      }
+      .hero-rings {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        height: min(88vw, 440px);
+        margin-top: -36px;
+        border: 0;
+        background: transparent;
       }
       .hero-eyebrow {
         margin-bottom: 20px;
@@ -1492,6 +1503,10 @@
         .hero-copy {
           padding: 72px 48px 56px;
         }
+        .hero-rings {
+          height: 500px;
+          margin-top: -72px;
+        }
         .hero-stage {
           border-radius: 28px;
           --notch: 28px;
@@ -1568,8 +1583,19 @@
         .hero-copy h1 {
           font-size: clamp(3.4rem, 7.2vh, 5.4rem);
         }
+        .hero-rings {
+          position: absolute;
+          z-index: 1;
+          top: 8px;
+          right: 0;
+          width: min(46%, 540px);
+          height: auto;
+          aspect-ratio: 600 / 520;
+          margin: 0;
+        }
         .hero-panel {
           position: absolute;
+          z-index: 2;
           right: -1px;
           bottom: -1px;
           width: min(601px, 54%);
@@ -2118,8 +2144,6 @@
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
-
     <header class="site-header">
       <nav class="nav nav-shell" aria-label="Main navigation">
         <a class="wordmark" href="#top" aria-label="eSalesData home"
@@ -2269,7 +2293,7 @@
                   </svg>
                   Technology
                 </button>
-                <button
+                <a
                   class="b2b-tab"
                   type="button"
                   role="tab"
@@ -2277,6 +2301,7 @@
                   aria-controls="b2b-panel-international"
                   aria-selected="false"
                   tabindex="-1"
+                  href="international.html"
                 >
                   <svg
                     class="b2b-tab-icon"
@@ -2289,7 +2314,7 @@
                     />
                   </svg>
                   International
-                </button>
+                </a>
               </div>
               <section
                 class="b2b-panel"
@@ -3011,6 +3036,13 @@
             </div>
           </div>
 
+          <iframe
+            class="hero-rings"
+            src="assets/hero-rings-visual.html"
+            title="Explore eSalesData B2B, B2C and data management services"
+            loading="eager"
+          ></iframe>
+
           <div class="hero-panel">
             <dl class="hero-stats">
               <div>
@@ -3692,12 +3724,11 @@
           ><a href="https://www.esalesdata.com/professionals/">Professionals</a
           ><a href="https://www.esalesdata.com/healthcare/">Healthcare</a
           ><a href="https://www.esalesdata.com/technology/">Technology</a
-          ><a href="#services">International</a>
+          ><a href="international.html">International</a>
         </div>
         <div class="footer-column">
           <strong>Services</strong><a href="#services">B2B Data</a
-          ><a href="b2c.html">B2C Data</a
-          ><a href="#services">Data management</a
+          ><a href="b2c.html">B2C Data</a><a href="#services">Data management</a
           ><a href="#services">Data reseller services</a>
         </div>
         <div class="footer-column">
@@ -3713,9 +3744,7 @@
           <a href="https://www.esalesdata.com/privacy-policy/"
             >Privacy policy</a
           >
-          <a href="https://www.esalesdata.com/opt-out-request/"
-            >Opt-out</a
-          >
+          <a href="https://www.esalesdata.com/opt-out-request/">Opt-out</a>
           <a href="https://www.esalesdata.com/disclaimer/">Disclaimer</a>
         </div>
       </div>
@@ -3808,86 +3837,99 @@
         serviceCategories.append(tabList, panelHost);
       }
 
-      document.querySelectorAll("[data-custom-select]").forEach((customSelect) => {
-        const nativeSelect = customSelect.querySelector("select");
-        const trigger = customSelect.querySelector(".custom-select-trigger");
-        const value = customSelect.querySelector("#service-value");
-        const panel = customSelect.querySelector(".custom-select-panel");
-        const optionButtons = [...nativeSelect.options].map((option, index) => {
-          const button = document.createElement("button");
-          button.className = "custom-select-option";
-          button.type = "button";
-          button.id = `service-option-${index + 1}`;
-          button.setAttribute("role", "option");
-          button.textContent = option.textContent;
-          panel.append(button);
-          return button;
-        });
+      document
+        .querySelectorAll("[data-custom-select]")
+        .forEach((customSelect) => {
+          const nativeSelect = customSelect.querySelector("select");
+          const trigger = customSelect.querySelector(".custom-select-trigger");
+          const value = customSelect.querySelector("#service-value");
+          const panel = customSelect.querySelector(".custom-select-panel");
+          const optionButtons = [...nativeSelect.options].map(
+            (option, index) => {
+              const button = document.createElement("button");
+              button.className = "custom-select-option";
+              button.type = "button";
+              button.id = `service-option-${index + 1}`;
+              button.setAttribute("role", "option");
+              button.textContent = option.textContent;
+              panel.append(button);
+              return button;
+            },
+          );
 
-        const syncSelection = (index, notify = false) => {
-          nativeSelect.selectedIndex = index;
-          value.textContent = nativeSelect.options[index].textContent;
-          optionButtons.forEach((button, buttonIndex) => {
-            const selected = buttonIndex === index;
-            button.setAttribute("aria-selected", String(selected));
-            button.tabIndex = selected ? 0 : -1;
-          });
-          trigger.setAttribute("aria-activedescendant", optionButtons[index].id);
-          if (notify) nativeSelect.dispatchEvent(new Event("change", { bubbles: true }));
-        };
-        const closeSelect = (returnFocus = false) => {
-          panel.hidden = true;
-          trigger.setAttribute("aria-expanded", "false");
-          if (returnFocus) trigger.focus();
-        };
-        const openSelect = (moveFocus = false) => {
-          panel.hidden = false;
-          trigger.setAttribute("aria-expanded", "true");
-          if (moveFocus) optionButtons[nativeSelect.selectedIndex].focus();
-        };
+          const syncSelection = (index, notify = false) => {
+            nativeSelect.selectedIndex = index;
+            value.textContent = nativeSelect.options[index].textContent;
+            optionButtons.forEach((button, buttonIndex) => {
+              const selected = buttonIndex === index;
+              button.setAttribute("aria-selected", String(selected));
+              button.tabIndex = selected ? 0 : -1;
+            });
+            trigger.setAttribute(
+              "aria-activedescendant",
+              optionButtons[index].id,
+            );
+            if (notify)
+              nativeSelect.dispatchEvent(
+                new Event("change", { bubbles: true }),
+              );
+          };
+          const closeSelect = (returnFocus = false) => {
+            panel.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+            if (returnFocus) trigger.focus();
+          };
+          const openSelect = (moveFocus = false) => {
+            panel.hidden = false;
+            trigger.setAttribute("aria-expanded", "true");
+            if (moveFocus) optionButtons[nativeSelect.selectedIndex].focus();
+          };
 
-        syncSelection(nativeSelect.selectedIndex);
-        trigger.addEventListener("click", () => {
-          trigger.getAttribute("aria-expanded") === "true"
-            ? closeSelect()
-            : openSelect();
-        });
-        trigger.addEventListener("keydown", (event) => {
-          if (!["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key)) return;
-          event.preventDefault();
-          openSelect(true);
-        });
-        optionButtons.forEach((button, index) => {
-          button.addEventListener("click", () => {
-            syncSelection(index, true);
-            closeSelect(true);
+          syncSelection(nativeSelect.selectedIndex);
+          trigger.addEventListener("click", () => {
+            trigger.getAttribute("aria-expanded") === "true"
+              ? closeSelect()
+              : openSelect();
           });
-        });
-        panel.addEventListener("keydown", (event) => {
-          const currentIndex = optionButtons.indexOf(document.activeElement);
-          let nextIndex = currentIndex;
-          if (event.key === "ArrowDown")
-            nextIndex = (currentIndex + 1) % optionButtons.length;
-          else if (event.key === "ArrowUp")
-            nextIndex = (currentIndex - 1 + optionButtons.length) % optionButtons.length;
-          else if (event.key === "Home") nextIndex = 0;
-          else if (event.key === "End") nextIndex = optionButtons.length - 1;
-          else if (event.key === "Escape") {
+          trigger.addEventListener("keydown", (event) => {
+            if (!["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key))
+              return;
             event.preventDefault();
-            closeSelect(true);
-            return;
-          } else return;
-          event.preventDefault();
-          syncSelection(nextIndex, true);
-          optionButtons[nextIndex].focus();
+            openSelect(true);
+          });
+          optionButtons.forEach((button, index) => {
+            button.addEventListener("click", () => {
+              syncSelection(index, true);
+              closeSelect(true);
+            });
+          });
+          panel.addEventListener("keydown", (event) => {
+            const currentIndex = optionButtons.indexOf(document.activeElement);
+            let nextIndex = currentIndex;
+            if (event.key === "ArrowDown")
+              nextIndex = (currentIndex + 1) % optionButtons.length;
+            else if (event.key === "ArrowUp")
+              nextIndex =
+                (currentIndex - 1 + optionButtons.length) %
+                optionButtons.length;
+            else if (event.key === "Home") nextIndex = 0;
+            else if (event.key === "End") nextIndex = optionButtons.length - 1;
+            else if (event.key === "Escape") {
+              event.preventDefault();
+              closeSelect(true);
+              return;
+            } else return;
+            event.preventDefault();
+            syncSelection(nextIndex, true);
+            optionButtons[nextIndex].focus();
+          });
+          customSelect.addEventListener("focusout", (event) => {
+            if (!customSelect.contains(event.relatedTarget)) closeSelect();
+          });
+          document.addEventListener("click", (event) => {
+            if (!customSelect.contains(event.target)) closeSelect();
+          });
         });
-        customSelect.addEventListener("focusout", (event) => {
-          if (!customSelect.contains(event.relatedTarget)) closeSelect();
-        });
-        document.addEventListener("click", (event) => {
-          if (!customSelect.contains(event.target)) closeSelect();
-        });
-      });
 
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
