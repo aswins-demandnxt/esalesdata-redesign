@@ -1,0 +1,3730 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="International B2B contact data and market coverage from eSalesData."
+    />
+    <title>International | eSalesData B2B contact data</title>
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #ffffff;
+        --ink: #061426;
+        --green: #7a1230;
+        --line: #d8dee7;
+        --muted: #5b2635;
+        --white: #ffffff;
+        --page: 1240px;
+        --radius: 4px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 118px;
+      }
+      html.lenis-active,
+      html.lenis {
+        scroll-behavior: auto;
+      }
+      html.lenis,
+      html.lenis body {
+        height: auto;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Switzer", Arial, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      dl,
+      dd,
+      blockquote {
+        margin-top: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif;
+      }
+      h1 {
+        max-width: 780px;
+        margin-bottom: 24px;
+        font-size: clamp(2.5rem, 5.4vw, 4.5rem);
+        font-weight: 600;
+      }
+      h2 {
+        margin-bottom: 20px;
+        font-size: clamp(1.8rem, 4.5vw, 3.6rem);
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 1.15rem;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 3px;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+      .skip-link {
+        position: fixed;
+        z-index: 100;
+        top: 8px;
+        left: 8px;
+        padding: 10px 14px;
+        background: var(--ink);
+        color: var(--white);
+        transform: translateY(-150%);
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+      }
+      .shell {
+        width: min(calc(100% - 32px), var(--page));
+        margin-inline: auto;
+      }
+      .section {
+        padding-block: 64px;
+      }
+      .eyebrow {
+        margin-bottom: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--green);
+        border-radius: var(--radius);
+        padding: 11px 18px;
+        background: var(--green);
+        color: var(--white);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .button:hover {
+        background: #5e0d25;
+        text-decoration: none;
+      }
+      .text-link {
+        color: var(--green);
+        font-weight: 600;
+      }
+      .mono {
+        font-family: inherit;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .site-header {
+        position: sticky;
+        z-index: 50;
+        top: 0;
+        background: var(--paper);
+        /* border-bottom: 1px solid var(--line); */
+      }
+      .nav-shell {
+        width: min(calc(100% - 32px), 1480px);
+        margin-inline: auto;
+      }
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px 16px;
+        align-items: center;
+        min-height: 72px;
+        background: var(--paper);
+      }
+      .wordmark {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+      .nav-links {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 32px;
+        overflow-x: auto;
+        padding: 0 0 12px;
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        transition: color 160ms ease-out;
+      }
+      .nav-links a:hover {
+        color: var(--green);
+        text-decoration: none;
+      }
+      .nav .button {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 40px;
+        padding: 8px 13px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .hero {
+        padding-block: 16px 24px;
+      }
+      .hero-stage {
+        --notch: 20px;
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        min-height: 680px;
+        border-radius: 20px;
+        background: var(--ink);
+        color: var(--white);
+      }
+      /* To use a photo instead of the drawn skyline, set --hero-image: url("...") on .hero-stage. */
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+      }
+      .hero-bg svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .hero-bg g[hidden] {
+        display: none;
+      }
+      .hero-bg::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--hero-image, none);
+        background-size: cover;
+        background-position: center;
+      }
+      .hero-copy {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        justify-content: center;
+        padding: 56px 22px 44px;
+      }
+      .hero-eyebrow {
+        margin-bottom: 20px;
+        color: #f5dbe2;
+        font-size: 16px;
+      }
+      .hero-copy h1 {
+        max-width: 12.5em;
+        margin-bottom: 22px;
+        font-size: clamp(2.7rem, 9vw, 5.4rem);
+        font-weight: 400;
+        letter-spacing: -0.05em;
+        line-height: 1.02;
+      }
+      .hero-sub {
+        max-width: 540px;
+        margin-bottom: 36px;
+        color: #f5dbe2;
+        font-size: clamp(1.05rem, 2vw, 1.25rem);
+      }
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px 32px;
+      }
+      .hero-actions .button {
+        min-height: 52px;
+        padding-inline: 22px;
+        border-radius: 8px;
+      }
+      .hero-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 10px;
+        color: var(--white);
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .hero-link:hover {
+        opacity: 0.82;
+      }
+      .hero-link svg {
+        width: 13px;
+        height: 13px;
+        flex: none;
+      }
+      .hero a:focus-visible {
+        outline-color: var(--white);
+      }
+
+      .hero-card {
+        display: none;
+      }
+      .hero-panel {
+        position: relative;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 22px 22px 26px;
+        border-radius: var(--notch) var(--notch) 0 0;
+      }
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin: 0;
+      }
+      .hero-stats dt {
+        font-size: clamp(1.8rem, 7vw, 2.9rem);
+        font-weight: 700;
+        letter-spacing: -0.045em;
+        line-height: 1;
+        font-variant-numeric: tabular-nums;
+      }
+      .hero-stats dd {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.35;
+      }
+      .verify {
+        display: block;
+      }
+
+      .section-head {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 48px;
+      }
+      .section-head p {
+        max-width: 560px;
+        margin-bottom: 0;
+      }
+      .services-section {
+        background: #eef2f7;
+      }
+      .services-grid {
+        display: grid;
+        gap: 14px;
+      }
+      .service-card {
+        display: flex;
+        min-height: 250px;
+        flex-direction: column;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--white);
+      }
+      .service-card:first-child {
+        background: var(--ink);
+        color: var(--white);
+        border-color: var(--ink);
+      }
+      .service-card.service-card-management h3 {
+        margin-top: 0;
+        margin-bottom: 20px;
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+      }
+      .service-card.service-card-reseller h3 {
+        margin-top: 0;
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+      }
+      .service-card h3 {
+        margin: 8px 0 16px;
+        font-size: clamp(1.65rem, 3vw, 2.45rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+      }
+      .service-card:not(:first-child) h3 {
+        color: var(--green);
+      }
+      .service-card p {
+        max-width: 520px;
+        margin: 0 0 26px;
+        color: var(--muted);
+      }
+      .service-categories {
+        display: grid;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 18px 22px;
+        margin: 0 0 18px;
+      }
+      .service-category h4 {
+        margin: 0;
+        color: var(--green);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .service-category-heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .service-category-visual {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 34px;
+        place-items: center;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #f3e8ec;
+        color: var(--green);
+      }
+      .service-category-visual svg {
+        width: 23px;
+        height: 23px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .service-category-visual .quality-check {
+        stroke-dasharray: 12;
+        animation: quality-check 2.8s ease-in-out infinite;
+      }
+      .service-category-visual .enrichment-node {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: enrichment-pulse 2.4s ease-in-out infinite;
+      }
+      .service-category-visual .enrichment-node:nth-of-type(3) {
+        animation-delay: 250ms;
+      }
+      .service-category-visual .enrichment-node:nth-of-type(4) {
+        animation-delay: 500ms;
+      }
+      .service-category-visual .access-flow {
+        stroke-dasharray: 4 3;
+        animation: access-flow 2.8s linear infinite;
+      }
+      .service-category-visual .marketing-plane {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: marketing-flight 2.2s ease-in-out infinite;
+      }
+      @keyframes quality-check {
+        0%,
+        20% {
+          stroke-dashoffset: 12;
+        }
+        55%,
+        100% {
+          stroke-dashoffset: 0;
+        }
+      }
+      @keyframes enrichment-pulse {
+        0%,
+        100% {
+          transform: scale(0.82);
+          opacity: 0.65;
+        }
+        50% {
+          transform: scale(1.12);
+          opacity: 1;
+        }
+      }
+      @keyframes access-flow {
+        to {
+          stroke-dashoffset: -14;
+        }
+      }
+      @keyframes marketing-flight {
+        0%,
+        100% {
+          transform: translate(0, 1px) rotate(0);
+        }
+        50% {
+          transform: translate(2px, -2px) rotate(-4deg);
+        }
+      }
+      .service-category {
+        align-self: start;
+        padding: 14px;
+        border: 1px solid #e6e9ef;
+        border-radius: 14px;
+        background: #f8f9fb;
+      }
+      .service-types {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 9px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .service-types li {
+        display: grid;
+        grid-template-columns: 24px minmax(0, 1fr);
+        align-items: start;
+        gap: 8px;
+        color: var(--ink);
+        font-size: 15px;
+        line-height: 1.35;
+      }
+      .service-type-icon {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border-radius: 8px;
+        background: #f3e8ec;
+        color: var(--green);
+      }
+      .service-type-icon svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .service-types strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--ink);
+        font-size: 15px;
+      }
+      .service-types small {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .service-card:first-child .service-types li {
+        color: #f5dbe2;
+      }
+      .service-card:first-child .service-types strong {
+        color: var(--white);
+      }
+      .service-card:first-child .service-types small {
+        color: #f5dbe2;
+      }
+      .service-card:first-child .service-types {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 16px;
+      }
+      .service-card-management .service-category-panel .service-types li {
+        border: 1px solid transparent;
+        border-radius: 12px;
+        padding: 8px;
+        transition:
+          transform 160ms ease,
+          border-color 160ms ease,
+          background-color 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .service-card-management .service-category-panel .service-types li:hover {
+        transform: translateY(-2px);
+        border-color: #e6e9ef;
+        background: var(--white);
+        box-shadow: 0 6px 16px rgba(6, 20, 38, 0.08);
+      }
+      .service-card:first-child p {
+        color: #f5dbe2;
+      }
+      .service-card-management > p {
+        color: var(--ink);
+      }
+      .service-card .text-link {
+        margin-top: auto;
+        align-self: flex-start;
+        font-size: 15px;
+      }
+      .service-card:first-child .text-link {
+        color: var(--white);
+        margin-top: 28px;
+      }
+      .section-end-link {
+        margin: 32px 0 0;
+      }
+
+      .process {
+        background: #f7f4f1;
+      }
+      .process-console {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 20px;
+        margin-bottom: 32px;
+        border-radius: 12px;
+        padding: 14px 18px;
+        background: var(--ink);
+        color: var(--white);
+      }
+      .process-console-title {
+        margin: 0;
+        font-size: 13px;
+      }
+      .process-console-title strong {
+        color: #ff8296;
+      }
+      .process-console-status {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .process-console-status span {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 999px;
+        padding: 4px 10px;
+        color: #f5dbe2;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+      .process-console-status .is-live {
+        border-color: #e52548;
+        background: #c91839;
+        color: var(--white);
+        font-weight: 700;
+      }
+      .process-intro {
+        display: block;
+        margin-bottom: 28px;
+      }
+      .process-intro h2 {
+        margin-bottom: 10px;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        letter-spacing: -0.045em;
+      }
+      .process-intro p {
+        max-width: 680px;
+        margin: 0;
+        color: var(--muted);
+      }
+      .process-stage {
+        position: relative;
+        overflow: hidden;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--white);
+        box-shadow: 0 12px 34px rgba(6, 20, 38, 0.04);
+      }
+      .process-line {
+        position: absolute;
+        inset: 0;
+        display: none;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .process-track {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        gap: 16px;
+      }
+      .process-card {
+        display: flex;
+        min-height: 0;
+        flex-direction: column;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--white);
+        box-shadow: 0 8px 18px rgba(6, 20, 38, 0.05);
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease;
+      }
+      .process-card:hover,
+      .process-card:focus-within {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px rgba(6, 20, 38, 0.12);
+      }
+      .process-card:nth-child(1) {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--white);
+      }
+      .process-card:nth-child(3) {
+        border-color: var(--green);
+        background: var(--green);
+        color: var(--white);
+      }
+      .process-card h3 {
+        margin: 0 0 12px;
+        font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+        letter-spacing: -0.03em;
+      }
+      .process-card p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .process-card:nth-child(1) p,
+      .process-card:nth-child(3) p {
+        color: #f5dbe2;
+      }
+      .process-card-detail {
+        margin-top: auto;
+        border-top: 1px solid rgba(86, 101, 122, 0.18);
+        padding-top: 14px;
+      }
+      .process-card:nth-child(1) .process-card-detail,
+      .process-card:nth-child(3) .process-card-detail {
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+      .process-detail-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--green);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+      .process-card:nth-child(1) .process-detail-label {
+        color: #48c8f2;
+      }
+      .process-card:nth-child(3) .process-detail-label {
+        color: #ffbdcd;
+      }
+      .process-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .process-chips span {
+        border: 1px solid #dfe4eb;
+        border-radius: 6px;
+        padding: 4px 8px;
+        background: #f6f8fa;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .process-card:nth-child(1) .process-chips span {
+        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+      }
+      .process-card:nth-child(3) .process-chips span {
+        border-color: rgba(255, 255, 255, 0.22);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+      }
+      .process-audit {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .process-live-dot {
+        width: 9px;
+        height: 9px;
+        flex: 0 0 9px;
+        margin-top: 2px;
+        border-radius: 50%;
+        background: #64e0b0;
+        box-shadow: 0 0 0 0 rgba(100, 224, 176, 0.6);
+        animation: live-pulse 1.8s ease-out infinite;
+      }
+      @keyframes live-pulse {
+        70%,
+        100% {
+          box-shadow: 0 0 0 8px rgba(100, 224, 176, 0);
+        }
+      }
+      .process-progress {
+        height: 5px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .process-progress span {
+        display: block;
+        width: 78%;
+        height: 100%;
+        border-radius: inherit;
+        background: var(--white);
+        transform-origin: left;
+        animation: audit-progress 3.2s ease-in-out infinite alternate;
+      }
+      @keyframes audit-progress {
+        from {
+          transform: scaleX(0.82);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+      .process-audit-note {
+        display: block;
+        margin-top: 10px;
+        color: #f3dce4;
+        font-size: 10px;
+      }
+      .process-checklist {
+        display: grid;
+        gap: 6px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .process-checklist li::before {
+        content: "✓";
+        margin-right: 8px;
+        color: #159b7b;
+        font-weight: 800;
+      }
+      .process-formats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+      .process-formats span {
+        border: 1px solid #b8dfd3;
+        border-radius: 6px;
+        padding: 5px 10px;
+        background: #e4f3ee;
+        color: #087a5a;
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .why-section {
+        background: var(--green);
+        color: var(--white);
+      }
+      .why-section .section-head {
+        margin-bottom: 58px;
+      }
+      .why-grid {
+        display: grid;
+        gap: 44px 36px;
+      }
+      .why-item {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: start;
+      }
+      .why-icon {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        margin: 0;
+        justify-self: start;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.38);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .why-icon svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .why-item h3 {
+        display: block;
+        grid-column: 2;
+        margin: 0 0 12px;
+        color: var(--white);
+        font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+        font-weight: 600;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      #results {
+        background: #f7f4f1;
+      }
+      .why-item p {
+        grid-column: 2;
+        margin: 0;
+        color: #f3dce4;
+      }
+
+      .carousel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 48px;
+      }
+      .carousel-head h2 {
+        margin-bottom: 0;
+      }
+      .carousel-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .carousel-status {
+        min-width: 64px;
+        margin-right: 8px;
+        color: var(--muted);
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      .carousel-button {
+        display: inline-grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .carousel-button:hover:not(:disabled) {
+        border-color: var(--green);
+        background: var(--green);
+        color: var(--white);
+      }
+      .carousel-button:disabled {
+        cursor: default;
+        opacity: 0.35;
+      }
+      .carousel-button svg {
+        width: 18px;
+        height: 18px;
+      }
+      .results-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 18px;
+      }
+      .testimonial-carousel {
+        min-width: 0;
+      }
+      .testimonial-track {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        align-items: start;
+        gap: 18px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: none;
+      }
+      .testimonial-track::-webkit-scrollbar {
+        display: none;
+      }
+      @media (min-width: 900px) {
+        .testimonial-carousel,
+        .testimonial-track,
+        .quote-slide {
+          height: 100%;
+        }
+        .testimonial-carousel {
+          overflow: hidden;
+          border-radius: 24px;
+        }
+        .testimonial-track {
+          align-items: stretch;
+          padding-bottom: 0;
+          grid-auto-columns: calc((100% - 36px) / 3);
+        }
+      }
+      @media (min-width: 600px) and (max-width: 899px) {
+        .testimonial-track {
+          grid-auto-columns: calc((100% - 18px) / 2);
+        }
+      }
+      .testimonial-slide {
+        min-width: 0;
+        scroll-snap-align: start;
+      }
+      .quote-slide footer {
+        font-size: 14px;
+      }
+      .quote-slide {
+        position: relative;
+        display: flex;
+        overflow: hidden;
+        min-height: 250px;
+        padding: clamp(22px, 2.5vw, 28px);
+        border: 1px solid var(--green);
+        border-radius: 24px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 58%),
+          var(--green);
+        color: var(--ink);
+        isolation: isolate;
+      }
+      .quote-slide::after {
+        content: none;
+      }
+      .quote-slide blockquote {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        overflow: hidden;
+        width: 100%;
+        max-width: 820px;
+        flex-direction: column;
+        justify-content: space-between;
+        margin: 0;
+        padding: clamp(28px, 3vw, 36px);
+        border: 1px solid rgba(18, 29, 45, 0.08);
+        border-radius: 18px;
+        background: var(--white);
+        box-shadow: 0 18px 36px rgba(18, 29, 45, 0.18);
+      }
+      .quote-slide blockquote::before {
+        position: relative;
+        z-index: 2;
+        align-self: flex-start;
+        height: 50px;
+        margin-bottom: 14px;
+        color: var(--green);
+        content: "“";
+        font-size: 5rem;
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.08em;
+      }
+      .quote-slide blockquote::after {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        z-index: 1;
+        width: clamp(68px, 8vw, 92px);
+        height: clamp(68px, 8vw, 92px);
+        background: linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0) 0 47%,
+          #e8ebef 48%,
+          #f8f9fa 70%,
+          #ffffff 100%
+        );
+        box-shadow: -12px -12px 22px rgba(18, 29, 45, 0.12);
+        clip-path: polygon(100% 0, 0 100%, 100% 100%);
+        content: "";
+      }
+      .quote-slide blockquote > p {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 20px;
+        font-size: clamp(0.9rem, 1.2vw, 1rem);
+        line-height: 1.45;
+        letter-spacing: -0.015em;
+      }
+      .quote-slide blockquote > p::after {
+        display: block;
+        height: 34px;
+        margin-top: 8px;
+        color: var(--green);
+        content: "”";
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 0.8;
+        text-align: right;
+      }
+      .quote-slide footer {
+        display: flex;
+        position: relative;
+        z-index: 2;
+        align-items: center;
+        margin-top: auto;
+        margin-right: 0;
+        padding-top: 18px;
+      }
+      .quote-client-logo {
+        display: block;
+        width: auto;
+        max-width: 184px;
+        height: 42px;
+        object-fit: contain;
+        object-position: left center;
+        opacity: 0.9;
+      }
+
+      .contact {
+        background: var(--ink);
+        color: var(--white);
+        border-color: var(--green);
+      }
+      .contact-grid {
+        display: grid;
+        gap: 52px;
+        align-items: center;
+      }
+      .contact-copy h2 {
+        max-width: 560px;
+        font-size: clamp(2.2rem, 4vw, 3.6rem);
+      }
+      .contact-copy p {
+        max-width: 480px;
+        font-size: 1.15rem;
+      }
+      .contact-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin-top: 34px;
+      }
+      .contact-details a {
+        color: var(--white);
+        font-weight: 600;
+      }
+      .form-grid {
+        display: grid;
+        gap: 16px;
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 22px;
+        background: #8f1739;
+      }
+      .field label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .field input,
+      .field textarea,
+      .field select {
+        width: 100%;
+        min-height: 50px;
+        border: 1px solid var(--white);
+        border-radius: 12px;
+        padding: 13px 14px;
+        background: var(--white);
+        color: var(--ink);
+      }
+      .field select {
+        appearance: none;
+        padding-right: 48px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 7 5 5 5-5' stroke='%237a1230' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 18px;
+        cursor: pointer;
+        transition:
+          border-color 160ms ease,
+          box-shadow 160ms ease,
+          background-color 160ms ease;
+      }
+      .field select:hover {
+        border-color: #f2c7d3;
+        background-color: #fff9fa;
+      }
+      .field select:focus {
+        border-color: #f2c7d3;
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+      }
+      .custom-select {
+        position: relative;
+      }
+      .custom-select-trigger,
+      .custom-select-panel {
+        display: none;
+      }
+      .js .custom-select-native {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .js .custom-select-trigger {
+        display: flex;
+        width: 100%;
+        min-height: 50px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border: 1px solid var(--white);
+        border-radius: 12px;
+        padding: 13px 14px;
+        background: var(--white);
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 160ms ease,
+          background-color 160ms ease,
+          box-shadow 160ms ease;
+      }
+      .custom-select-trigger:hover,
+      .custom-select-trigger[aria-expanded="true"] {
+        border-color: #f2c7d3;
+        background: #fff9fa;
+      }
+      .custom-select-trigger[aria-expanded="true"] {
+        box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.14);
+      }
+      .custom-select-trigger svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: #7a1230;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 180ms ease;
+      }
+      .custom-select-trigger[aria-expanded="true"] svg {
+        transform: rotate(180deg);
+      }
+      .js .custom-select-panel:not([hidden]) {
+        position: absolute;
+        z-index: 20;
+        top: calc(100% + 8px);
+        right: 0;
+        left: 0;
+        display: grid;
+        gap: 4px;
+        max-height: 260px;
+        margin: 0;
+        padding: 8px;
+        overflow-y: auto;
+        border: 1px solid #d8dee7;
+        border-radius: 14px;
+        background: var(--white);
+        box-shadow: 0 18px 44px rgba(18, 29, 45, 0.2);
+        animation: form-select-in 180ms ease-out both;
+      }
+      .custom-select-option {
+        display: flex;
+        width: 100%;
+        min-height: 42px;
+        align-items: center;
+        justify-content: space-between;
+        border: 0;
+        border-radius: 9px;
+        padding: 10px 12px;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        text-align: left;
+        cursor: pointer;
+      }
+      .custom-select-option:hover,
+      .custom-select-option:focus-visible {
+        outline: none;
+        background: #f3f5f8;
+        color: var(--green);
+      }
+      .custom-select-option[aria-selected="true"] {
+        background: #f7e9ee;
+        color: var(--green);
+      }
+      .custom-select-option[aria-selected="true"]::after {
+        width: 7px;
+        height: 7px;
+        flex: 0 0 7px;
+        border-radius: 50%;
+        background: var(--green);
+        content: "";
+      }
+      @keyframes form-select-in {
+        from {
+          opacity: 0;
+          transform: translateY(-6px) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .field textarea {
+        min-height: 112px;
+        resize: vertical;
+      }
+      .field small {
+        display: block;
+        margin-top: 6px;
+        color: #f5dbe2;
+        font-size: 14px;
+      }
+      .field-error {
+        min-height: 1.3em;
+        margin: 5px 0 0;
+        color: #ffd1cb;
+        font-size: 14px;
+      }
+      .contact input:focus-visible,
+      .contact textarea:focus-visible,
+      .contact select:focus-visible,
+      .contact button:focus-visible {
+        outline-color: var(--white);
+      }
+      .contact .button {
+        width: 100%;
+        min-height: 50px;
+        border-color: var(--white);
+        border-radius: 12px;
+        background: var(--white);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .contact .button:hover {
+        border-color: #f3f5f8;
+        background: #f3f5f8;
+        color: var(--green);
+      }
+      .success {
+        max-width: 620px;
+        padding: 34px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 22px;
+        background: #8f1739;
+        font-size: 1.3rem;
+      }
+
+      .footer {
+        padding-block: 62px 30px;
+        background: #f3f5f8;
+      }
+      .footer-grid {
+        display: grid;
+        gap: 38px;
+      }
+      .footer-brand p {
+        max-width: 330px;
+        margin: 14px 0 0;
+      }
+      .footer-contact {
+        margin-top: 24px;
+        font-style: normal;
+      }
+      .footer-contact strong {
+        display: block;
+        margin-bottom: 10px;
+      }
+      .footer-contact a,
+      .footer-contact span {
+        display: block;
+        width: fit-content;
+        margin-block: 7px;
+      }
+      .footer-column strong {
+        display: block;
+        margin-bottom: 13px;
+      }
+      .footer-column a,
+      .footer-column span {
+        display: block;
+        margin-block: 8px;
+      }
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 48px;
+        padding-top: 22px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .footer-legal {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+      }
+      .footer-bottom {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+      }
+      .footer-bottom > span {
+        grid-column: 1;
+      }
+      .footer-legal {
+        grid-column: 2;
+        justify-content: center;
+        gap: 10px;
+      }
+      .footer-legal a + a::before {
+        margin-right: 10px;
+        color: #9ca9bb;
+        content: "|";
+        pointer-events: none;
+      }
+      @media (max-width: 820px) {
+        .footer-bottom {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          text-align: center;
+        }
+        .footer-bottom > span,
+        .footer-legal {
+          grid-column: 1;
+        }
+        .footer-legal {
+          justify-content: center;
+        }
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+      .js .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      .js .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition:
+          opacity 200ms ease-out,
+          transform 200ms ease-out;
+      }
+
+      @media (min-width: 720px) {
+        .shell {
+          width: min(calc(100% - 64px), var(--page));
+        }
+        .section {
+          padding-block: 76px;
+        }
+        .nav-shell {
+          width: min(calc(100% - 64px), 1480px);
+        }
+        .nav {
+          grid-template-columns: auto 1fr auto;
+          min-height: 78px;
+        }
+        .nav-links {
+          grid-column: auto;
+          justify-content: center;
+          padding-bottom: 0;
+        }
+        .nav .button {
+          grid-column: auto;
+          grid-row: auto;
+        }
+        .hero {
+          padding-block: 18px 28px;
+        }
+        .hero-copy {
+          padding: 72px 48px 56px;
+        }
+        .hero-stage {
+          border-radius: 28px;
+          --notch: 28px;
+        }
+        .why-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .section-head {
+          grid-template-columns: 7fr 5fr;
+          align-items: end;
+        }
+        .section-head h2 {
+          margin-bottom: 0;
+        }
+        .services-grid {
+          grid-template-columns: repeat(12, 1fr);
+        }
+        .service-card:nth-child(1) {
+          grid-column: span 7;
+        }
+        .service-card:nth-child(2) {
+          grid-column: span 5;
+        }
+        .service-card:nth-child(3) {
+          grid-column: span 8;
+        }
+        .service-card:nth-child(4) {
+          grid-column: span 4;
+        }
+        .service-card {
+          min-height: 320px;
+          padding: 32px;
+        }
+        .service-categories {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .process-stage {
+          padding: 20px;
+        }
+        .process-track {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .contact-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 8%;
+        }
+        .form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .field-wide,
+        .form-grid .button {
+          grid-column: 1 / -1;
+        }
+        .form-grid .button {
+          justify-self: stretch;
+        }
+        .footer-grid {
+          grid-template-columns: 2fr repeat(3, 1fr);
+        }
+      }
+
+      @media (min-width: 1020px) {
+        html {
+          scroll-padding-top: 78px;
+        }
+        .hero-stage {
+          height: clamp(620px, calc(100svh - 124px), 740px);
+          min-height: 0;
+        }
+        .hero-copy {
+          max-width: 62%;
+          padding: clamp(48px, 7vh, 72px) 56px clamp(112px, 16vh, 150px);
+        }
+        .hero-copy h1 {
+          font-size: clamp(3.4rem, 7.2vh, 5.4rem);
+        }
+        .hero-panel {
+          position: absolute;
+          right: -1px;
+          bottom: -1px;
+          width: min(601px, 54%);
+          padding: 34px 40px 38px;
+          border-radius: var(--notch) 0 0 0;
+        }
+        .hero-panel::before,
+        .hero-panel::after {
+          content: "";
+          position: absolute;
+          width: var(--notch);
+          height: var(--notch);
+          background: var(--paper);
+          -webkit-mask: radial-gradient(
+            circle at 0 0,
+            transparent calc(var(--notch) - 0.5px),
+            #000 var(--notch)
+          );
+          mask: radial-gradient(
+            circle at 0 0,
+            transparent calc(var(--notch) - 0.5px),
+            #000 var(--notch)
+          );
+        }
+        .hero-panel::before {
+          left: calc(var(--notch) * -1);
+          bottom: 1px;
+        }
+        .hero-panel::after {
+          right: 1px;
+          top: calc(var(--notch) * -1);
+        }
+        .hero-stats {
+          gap: 24px;
+        }
+        .hero-card {
+          position: absolute;
+          top: 28px;
+          right: 28px;
+          display: grid;
+          width: 264px;
+          gap: 14px;
+          padding: 14px;
+          border: 1px solid rgba(255, 255, 255, 0.3);
+          border-radius: 18px;
+          background: rgba(246, 244, 239, 0.14);
+          color: var(--white);
+          text-decoration: none;
+        }
+        .hero-card:hover {
+          background: rgba(246, 244, 239, 0.22);
+        }
+        .hero-card svg.thumb {
+          width: 100%;
+          height: auto;
+          display: block;
+          border-radius: 10px;
+        }
+        .hero-card-label {
+          display: block;
+          color: #f5dbe2;
+          font-size: 14px;
+        }
+        .hero-card-title {
+          display: flex;
+          align-items: end;
+          justify-content: space-between;
+          gap: 14px;
+          font-size: 1.05rem;
+          font-weight: 500;
+          line-height: 1.25;
+        }
+        .hero-card-title svg {
+          width: 14px;
+          height: 14px;
+          flex: none;
+          margin-bottom: 4px;
+        }
+        .why-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 58px 64px;
+        }
+      }
+
+      @media (min-width: 1280px) {
+        .process-stage {
+          min-height: 500px;
+          padding: 34px 32px;
+        }
+        .process-line {
+          position: absolute;
+          inset: 0;
+          display: block;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+        .process-line path {
+          fill: none;
+          stroke: #d7193f;
+          stroke-width: 2.5;
+          stroke-dasharray: 9 10;
+          vector-effect: non-scaling-stroke;
+        }
+        .process-line circle {
+          fill: var(--white);
+          stroke: #d7193f;
+          stroke-width: 3;
+          vector-effect: non-scaling-stroke;
+        }
+        .process-track {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 18px;
+        }
+        .process-card {
+          align-self: start;
+          height: 370px;
+          min-height: 370px;
+          padding: 24px;
+        }
+        .process-card:nth-child(2),
+        .process-card:nth-child(4) {
+          margin-top: 40px;
+        }
+        .process-card:nth-child(3) {
+          margin-top: 74px;
+        }
+        .process-stage {
+          min-height: 500px;
+          padding-inline: 42px;
+        }
+        .process-track {
+          gap: 22px;
+        }
+        .process-card {
+          padding: 24px;
+        }
+        .nav-links {
+          gap: 32px;
+          overflow: visible;
+          font-size: 15px;
+        }
+      }
+
+      @media (min-width: 1020px) and (max-width: 1279px) {
+        .process-stage {
+          min-height: 0;
+          padding: 24px;
+        }
+        .process-line {
+          display: none;
+        }
+        .process-track {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+        }
+        .process-card,
+        .process-card:nth-child(2),
+        .process-card:nth-child(3),
+        .process-card:nth-child(4) {
+          min-height: 290px;
+          margin-top: 0;
+          padding: 24px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .process-card,
+        .service-card-management .service-category-panel .service-types li {
+          transition: none;
+        }
+        .process-card:hover,
+        .process-card:focus-within,
+        .service-card-management
+          .service-category-panel
+          .service-types
+          li:hover {
+          transform: none;
+        }
+        .service-category-visual *,
+        .service-category-visual svg {
+          animation: none !important;
+        }
+        .process-progress span,
+        .process-live-dot {
+          animation: none !important;
+        }
+        .js .reveal,
+        .js .reveal.is-visible {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      .service-card-management .service-categories {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
+        gap: 14px;
+      }
+      .service-category-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-content: start;
+        gap: 8px;
+      }
+      .service-category-tab {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 10px;
+        align-items: center;
+        min-height: 54px;
+        border: 1px solid #e6e9ef;
+        border-radius: 12px;
+        padding: 9px 11px;
+        background: var(--white);
+        color: var(--ink);
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 160ms ease,
+          background-color 160ms ease,
+          color 160ms ease;
+      }
+      .service-category-tab[aria-selected="true"] {
+        border-color: var(--green);
+        background: #f3e8ec;
+        color: var(--green);
+      }
+      .service-category-tab:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 3px;
+      }
+      .service-category-tab .service-category-visual {
+        width: 34px;
+        height: 34px;
+      }
+      .service-category-tab-label {
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .service-category-panels {
+        min-width: 0;
+        min-height: 148px;
+        padding: 16px;
+        border: 1px solid #e6e9ef;
+        border-radius: 14px;
+        background: #f8f9fb;
+      }
+      .service-category-panel[hidden] {
+        display: none;
+      }
+      .service-category-panel .service-types {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 20px;
+      }
+      .service-category-panel .service-types li {
+        min-width: 0;
+      }
+      .service-card-reseller .service-types {
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+      .service-card-reseller .service-types li {
+        padding: 14px;
+        border: 1px solid #e6e9ef;
+        border-radius: 14px;
+        background: #f8f9fb;
+      }
+      @media (max-width: 760px) {
+        .service-card:first-child .service-types {
+          gap: 16px 12px;
+        }
+        .service-card-management .service-categories {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+        .service-category-tabs {
+          display: flex;
+          overflow-x: auto;
+          gap: 8px;
+          padding: 2px 2px 8px;
+          scrollbar-width: thin;
+        }
+        .service-category-tab {
+          flex: 0 0 auto;
+          min-height: 48px;
+          grid-template-columns: 28px max-content;
+          padding: 7px 10px;
+        }
+        .service-category-tab .service-category-visual {
+          width: 28px;
+          height: 28px;
+          flex-basis: 28px;
+        }
+        .service-category-tab .service-category-visual svg {
+          width: 20px;
+          height: 20px;
+        }
+        .service-category-panel .service-types {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
+        }
+      }
+
+      /* Nav dropdowns */
+      .dd {
+        display: inline-flex;
+      }
+      .dd[hidden] {
+        display: none;
+      }
+      .navbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 0;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        transition: color 160ms ease-out;
+      }
+      .navbtn:hover,
+      .navbtn[aria-expanded="true"] {
+        color: var(--green);
+        text-decoration: none;
+      }
+      .navchev {
+        width: 10px;
+        height: 10px;
+        flex: none;
+      }
+      .navbtn[aria-expanded="true"] .navchev {
+        transform: rotate(180deg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .navchev {
+          transition: transform 150ms ease-out;
+        }
+        .dd-menu:not([hidden]):not(.is-closing) {
+          animation: dropdown-in 200ms ease-out both;
+        }
+        .dd-menu.is-closing {
+          pointer-events: none;
+          animation: dropdown-out 180ms ease-in both;
+        }
+        .b2b-tab {
+          transition:
+            background-color 160ms ease,
+            color 160ms ease,
+            transform 160ms ease;
+        }
+        .b2b-tab[aria-selected="true"] {
+          transform: translateX(3px);
+        }
+        .b2b-panel:not([hidden]) {
+          animation: b2b-panel-in 200ms ease-out both;
+        }
+      }
+      @keyframes dropdown-in {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      @keyframes dropdown-out {
+        from {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-8px);
+        }
+      }
+      @keyframes b2b-panel-in {
+        from {
+          opacity: 0;
+          transform: translateX(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .dd-menu {
+        position: fixed;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(780px, calc(100vw - 32px));
+        min-width: 0;
+        margin: 0;
+        padding: 10px;
+        gap: 4px 12px;
+        overflow-y: auto;
+        list-style: none;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .dd-menu[hidden] {
+        display: none;
+      }
+      .dd-menu.resources-menu {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(280px, calc(100vw - 32px));
+      }
+      .dd-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        white-space: normal;
+        text-decoration: none;
+      }
+      .menu-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.68;
+      }
+      .dd-menu a:hover,
+      .dd-menu a:focus-visible {
+        background: #f3f5f8;
+        color: var(--green);
+        text-decoration: none;
+      }
+      .dd-menu.b2b-menu {
+        grid-template-columns: 210px minmax(0, 1fr);
+        width: min(940px, calc(100vw - 32px));
+        gap: 12px;
+        padding: 12px;
+      }
+      .b2b-tabs {
+        display: grid;
+        align-content: start;
+        gap: 4px;
+        border-right: 1px solid var(--line);
+        padding-right: 12px;
+      }
+      .b2b-tab {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: left;
+        cursor: pointer;
+      }
+      .b2b-tab-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.72;
+      }
+      .b2b-tab:hover,
+      .b2b-tab:focus-visible {
+        background: #f3f5f8;
+        color: var(--green);
+      }
+      .b2b-tab[aria-selected="true"] {
+        background: #f7e9ee;
+        color: var(--green);
+      }
+      .b2b-panel[hidden] {
+        display: none;
+      }
+      .b2b-panel ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      @media (max-width: 719px) {
+        .dd-menu.b2b-menu {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .b2b-tabs {
+          grid-template-columns: repeat(5, minmax(116px, 1fr));
+          overflow-x: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding-right: 0;
+          padding-bottom: 8px;
+          scrollbar-width: none;
+        }
+        .b2b-tabs::-webkit-scrollbar {
+          display: none;
+        }
+        .b2b-panel ul {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nav-links a,
+        .navbtn,
+        .navchev,
+        .custom-select-trigger,
+        .custom-select-trigger svg {
+          transition: none;
+        }
+        .custom-select-panel {
+          animation: none !important;
+        }
+      }
+    </style>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav nav-shell" aria-label="Main navigation">
+        <a class="wordmark" href="index.html#top" aria-label="eSalesData home"
+          >eSalesData</a
+        >
+        <div class="nav-links">
+          <!-- <a href="#top">Home</a> -->
+          <div class="dd">
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-company"
+            >
+              Company<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul class="dd-menu" id="menu-company" aria-label="Company" hidden>
+              <li>
+                <a href="https://www.esalesdata.com/about-us/">About US</a>
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/privacy-policy/"
+                  >GDPR &amp; CCPA</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/press-release/"
+                  >Press release</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/contact-us/">Contact Us</a>
+              </li>
+            </ul>
+          </div>
+          <div class="dd">
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-b2b"
+            >
+              B2B Data<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <div
+              class="dd-menu b2b-menu"
+              id="menu-b2b"
+              aria-label="B2B Data categories"
+              hidden
+            >
+              <div class="b2b-tabs" role="tablist" aria-label="B2B Data">
+                <a
+                  class="b2b-tab"
+                  href="industries.html"
+                  role="tab"
+                  id="b2b-tab-industries"
+                  aria-controls="b2b-panel-industries"
+                  aria-selected="true"
+                  tabindex="0"
+                >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"
+                    />
+                  </svg>
+                  Industries
+                </a>
+                <button
+                  class="b2b-tab"
+                  type="button"
+                  role="tab"
+                  id="b2b-tab-professionals"
+                  aria-controls="b2b-panel-professionals"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path
+                      d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                    />
+                  </svg>
+                  Professionals
+                </button>
+                <button
+                  class="b2b-tab"
+                  type="button"
+                  role="tab"
+                  id="b2b-tab-healthcare"
+                  aria-controls="b2b-panel-healthcare"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                    <path d="M12 8v8m-4-4h8" />
+                  </svg>
+                  Healthcare
+                </button>
+                <button
+                  class="b2b-tab"
+                  type="button"
+                  role="tab"
+                  id="b2b-tab-technology"
+                  aria-controls="b2b-panel-technology"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="4" width="16" height="16" rx="2" />
+                    <path d="M9 9l-2 3 2 3m6-6 2 3-2 3m-2-7-2 8" />
+                  </svg>
+                  Technology
+                </button>
+                <button
+                  class="b2b-tab"
+                  type="button"
+                  role="tab"
+                  id="b2b-tab-international"
+                  aria-controls="b2b-panel-international"
+                  aria-selected="false"
+                  tabindex="-1"
+                >
+                  <svg
+                    class="b2b-tab-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="10" />
+                    <path
+                      d="M2 12h20m-10-10a15 15 0 0 1 0 20m0-20a15 15 0 0 0 0 20"
+                    />
+                  </svg>
+                  International
+                </button>
+              </div>
+              <section
+                class="b2b-panel"
+                id="b2b-panel-industries"
+                role="tabpanel"
+                aria-labelledby="b2b-tab-industries"
+              >
+                <ul>
+                  <li>
+                    <a href="it-industry.html">Information Technology</a>
+                  </li>
+                  <li>
+                    <a href="industries.html#banking-finance"
+                      >Financial Services</a
+                    >
+                  </li>
+                  <li>
+                    <a href="industries.html#manufacturing">Manufacturing</a>
+                  </li>
+                  <li><a href="industries.html#education">Education</a></li>
+                  <li>
+                    <a href="industries.html#retail">Retail &amp; E-commerce</a>
+                  </li>
+                  <li>
+                    <a href="industries.html#telecom">Telecommunications</a>
+                  </li>
+                  <li>
+                    <a href="industries.html#construction"
+                      >Construction &amp; Engineering</a
+                    >
+                  </li>
+                  <li>
+                    <a href="industries.html#professionals"
+                      >Professional Services</a
+                    >
+                  </li>
+                  <li>
+                    <a href="industries.html#logistics"
+                      >Transportation &amp; Logistics</a
+                    >
+                  </li>
+                  <li>
+                    <a href="industries.html#energy">Energy &amp; Utilities</a>
+                  </li>
+                  <li><a href="industries.html#real-estate">Real Estate</a></li>
+                </ul>
+              </section>
+              <section
+                class="b2b-panel"
+                id="b2b-panel-professionals"
+                role="tabpanel"
+                aria-labelledby="b2b-tab-professionals"
+                hidden
+              >
+                <ul>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >C-Level Executives</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >Business Leadership</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >Finance &amp; Accounting</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >HR &amp; Recruitment</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >Marketing &amp; Commercial</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >Legal Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >IT &amp; Engineering</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >Construction &amp; Real Estate Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/"
+                      >Education Professionals</a
+                    >
+                  </li>
+                </ul>
+              </section>
+              <section
+                class="b2b-panel"
+                id="b2b-panel-healthcare"
+                role="tabpanel"
+                aria-labelledby="b2b-tab-healthcare"
+                hidden
+              >
+                <ul>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Physicians &amp; Medical Specialists</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Nursing Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Dental Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Allied Healthcare Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Healthcare Executives &amp; Administration</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Surgeons &amp; Surgical Specialists</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Mental Health Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Hospitals &amp; Healthcare Facilities</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Pharmacy Professionals</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Pharmaceuticals &amp; Medical Devices</a
+                    >
+                  </li>
+                </ul>
+              </section>
+              <section
+                class="b2b-panel"
+                id="b2b-panel-technology"
+                role="tabpanel"
+                aria-labelledby="b2b-tab-technology"
+                hidden
+              >
+                <ul>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >ERP Software</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >Accounting Software</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >CRM Software</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >Customer Service &amp; IT Management</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >Communication &amp; Collaboration</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >HRMS, HCM &amp; Payroll</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >E-commerce Platforms</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >Cloud &amp; IT Infrastructure</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >Database &amp; Business Intelligence</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/"
+                      >Enterprise Technology &amp; Development</a
+                    >
+                  </li>
+                </ul>
+              </section>
+              <section
+                class="b2b-panel"
+                id="b2b-panel-international"
+                role="tabpanel"
+                aria-labelledby="b2b-tab-international"
+                hidden
+              >
+                <ul>
+                  <li><a href="#services">Asia</a></li>
+                  <li><a href="#services">Africa</a></li>
+                  <li><a href="#services">North America</a></li>
+                  <li><a href="#services">Latin America</a></li>
+                  <li><a href="#services">Oceania</a></li>
+                  <li><a href="#services">Europe</a></li>
+                </ul>
+              </section>
+            </div>
+          </div>
+          <div class="dd legacy-b2b-dd" hidden>
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-industries"
+            >
+              Industries<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul
+              class="dd-menu"
+              id="menu-industries"
+              aria-label="Industries categories"
+              hidden
+            >
+              <li>
+                <a href="it-industry.html">Information Technology</a>
+              </li>
+              <li>
+                <a href="industries.html#banking-finance">Financial Services</a>
+              </li>
+              <li>
+                <a href="industries.html#manufacturing">Manufacturing</a>
+              </li>
+              <li>
+                <a href="industries.html#education">Education</a>
+              </li>
+              <li>
+                <a href="industries.html#retail">Retail &amp; E-commerce</a>
+              </li>
+              <li>
+                <a href="industries.html#telecom">Telecommunications</a>
+              </li>
+              <li>
+                <a href="industries.html#construction"
+                  >Construction &amp; Engineering</a
+                >
+              </li>
+              <li>
+                <a href="industries.html#professionals"
+                  >Professional Services</a
+                >
+              </li>
+              <li>
+                <a href="industries.html#logistics"
+                  >Transportation &amp; Logistics</a
+                >
+              </li>
+              <li>
+                <a href="industries.html#energy">Energy &amp; Utilities</a>
+              </li>
+              <li>
+                <a href="industries.html#real-estate">Real Estate</a>
+              </li>
+            </ul>
+          </div>
+          <div class="dd legacy-b2b-dd" hidden>
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-professionals"
+            >
+              Professionals<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul
+              class="dd-menu"
+              id="menu-professionals"
+              aria-label="Professionals categories"
+              hidden
+            >
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >C-Level Executives</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >Business Leadership</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >Finance &amp; Accounting</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >HR &amp; Recruitment</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >Marketing &amp; Commercial</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >Legal Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >IT &amp; Engineering</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >Construction &amp; Real Estate Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/professionals/"
+                  >Education Professionals</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="dd legacy-b2b-dd" hidden>
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-healthcare"
+            >
+              Healthcare<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul
+              class="dd-menu"
+              id="menu-healthcare"
+              aria-label="Healthcare categories"
+              hidden
+            >
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Physicians &amp; Medical Specialists</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Nursing Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Dental Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Allied Healthcare Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Healthcare Executives &amp; Administration</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Surgeons &amp; Surgical Specialists</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Mental Health Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Hospitals &amp; Healthcare Facilities</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Pharmacy Professionals</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/healthcare/"
+                  >Pharmaceuticals &amp; Medical Devices</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="dd legacy-b2b-dd" hidden>
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-technology"
+            >
+              Technology<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul
+              class="dd-menu"
+              id="menu-technology"
+              aria-label="Technology categories"
+              hidden
+            >
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >ERP Software</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >Accounting Software</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >CRM Software</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >Customer Service &amp; IT Management</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >Communication &amp; Collaboration</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >HRMS, HCM &amp; Payroll</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >E-commerce Platforms</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >Cloud &amp; IT Infrastructure</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >Database &amp; Business Intelligence</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/technology/"
+                  >Enterprise Technology &amp; Development</a
+                >
+              </li>
+            </ul>
+          </div>
+          <a href="b2c.html">B2C Data</a>
+          <div class="dd">
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-data-management"
+            >
+              Data management services<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul
+              class="dd-menu"
+              id="menu-data-management"
+              aria-label="Data management services"
+              hidden
+            >
+              <li><a href="#services">Data Cleansing</a></li>
+              <li><a href="#services">Data Verification</a></li>
+              <li><a href="#services">Data Standardization</a></li>
+              <li><a href="#services">Data Appending</a></li>
+              <li><a href="#services">Email Appending</a></li>
+              <li><a href="#services">CRM Data Enrichment</a></li>
+              <li><a href="#services">Data Enrichment</a></li>
+              <li><a href="#services">Data Licensing</a></li>
+              <li><a href="#services">Account Profiling</a></li>
+              <li><a href="#services">Email Marketing</a></li>
+              <li><a href="#services">Data Resellers</a></li>
+            </ul>
+          </div>
+          <div class="dd">
+            <button
+              type="button"
+              class="navbtn"
+              aria-expanded="false"
+              aria-controls="menu-resources"
+            >
+              Resources<svg
+                class="navchev"
+                viewBox="0 0 10 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M1.5 3.5 5 7l3.5-3.5" />
+              </svg>
+            </button>
+            <ul
+              class="dd-menu resources-menu"
+              id="menu-resources"
+              aria-label="Resources"
+              hidden
+            >
+              <li>
+                <a href="https://www.esalesdata.com/infographics/"
+                  >Infographics</a
+                >
+              </li>
+              <li>
+                <a href="https://www.esalesdata.com/blog/">Blog</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <a class="button" href="#contact" style="border-radius: 8px"
+          >Request a Consultation</a
+        >
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="section" id="top" aria-label="International">
+        <div class="shell"><h1>International</h1></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-grid shell">
+        <div class="footer-brand">
+          <a class="wordmark" href="#top">eSalesData</a>
+          <p>B2B contact data and data appending since 2008.</p>
+          <address class="footer-contact">
+            <strong>Contact</strong>
+            <span>5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</span>
+            <a href="tel:+18777289624">1-877-728-9624</a>
+            <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
+          </address>
+        </div>
+        <div class="footer-column">
+          <strong>B2B Data</strong
+          ><a href="industries.html#industry-index">Industries</a
+          ><a href="https://www.esalesdata.com/professionals/">Professionals</a
+          ><a href="https://www.esalesdata.com/healthcare/">Healthcare</a
+          ><a href="https://www.esalesdata.com/technology/">Technology</a
+          ><a href="international.html">International</a>
+        </div>
+        <div class="footer-column">
+          <strong>Services</strong><a href="#services">B2B Data</a
+          ><a href="b2c.html">B2C Data</a><a href="#services">Data management</a
+          ><a href="#services">Data reseller services</a>
+        </div>
+        <div class="footer-column">
+          <strong>Company</strong
+          ><a href="https://www.esalesdata.com/about-us/">About us</a
+          ><a href="#process">Process</a><a href="#why">Why eSalesData</a
+          ><a href="https://www.esalesdata.com/contact-us/">Contact us</a>
+        </div>
+      </div>
+      <div class="footer-bottom shell">
+        <span>© 2026 eSalesData LLC</span>
+        <div class="footer-legal" aria-label="Legal">
+          <a href="https://www.esalesdata.com/privacy-policy/"
+            >Privacy policy</a
+          >
+          <a href="https://www.esalesdata.com/opt-out-request/">Opt-out</a>
+          <a href="https://www.esalesdata.com/disclaimer/">Disclaimer</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const serviceCategories = document.querySelector(".service-categories");
+      const serviceCategorySections = [
+        ...(serviceCategories?.querySelectorAll(".service-category") ?? []),
+      ];
+
+      if (serviceCategories && serviceCategorySections.length) {
+        const tabList = document.createElement("div");
+        tabList.className = "service-category-tabs";
+        tabList.setAttribute("role", "tablist");
+        tabList.setAttribute(
+          "aria-label",
+          "Data management service categories",
+        );
+        tabList.setAttribute("aria-orientation", "horizontal");
+
+        const panelHost = document.createElement("div");
+        panelHost.className = "service-category-panels";
+        const tabs = [];
+        const panels = [];
+
+        serviceCategorySections.forEach((category, index) => {
+          const heading = category.querySelector(".service-category-heading");
+          const visual = heading.querySelector(".service-category-visual");
+          const title = heading.querySelector("h4").textContent.trim();
+          const tabId = `service-category-tab-${index + 1}`;
+          const panelId = `service-category-panel-${index + 1}`;
+          const tab = document.createElement("button");
+          const label = document.createElement("span");
+          const panel = document.createElement("section");
+          const list = category.querySelector(".service-types");
+
+          tab.className = "service-category-tab";
+          tab.type = "button";
+          tab.id = tabId;
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-controls", panelId);
+          tab.setAttribute("aria-selected", String(index === 0));
+          tab.tabIndex = index === 0 ? 0 : -1;
+          label.className = "service-category-tab-label";
+          label.textContent = title;
+          tab.append(visual, label);
+
+          panel.className = "service-category-panel";
+          panel.id = panelId;
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tabId);
+          panel.tabIndex = 0;
+          panel.hidden = index !== 0;
+          panel.append(list);
+
+          tabs.push(tab);
+          panels.push(panel);
+          tabList.append(tab);
+          panelHost.append(panel);
+          category.remove();
+        });
+
+        const activateServiceCategory = (index, focusTab = false) => {
+          tabs.forEach((tab, tabIndex) => {
+            const isActive = tabIndex === index;
+            tab.setAttribute("aria-selected", String(isActive));
+            tab.tabIndex = isActive ? 0 : -1;
+            panels[tabIndex].hidden = !isActive;
+          });
+          if (focusTab) tabs[index].focus();
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => activateServiceCategory(index));
+          tab.addEventListener("keydown", (event) => {
+            let nextIndex = index;
+            if (event.key === "ArrowDown" || event.key === "ArrowRight")
+              nextIndex = (index + 1) % tabs.length;
+            else if (event.key === "ArrowUp" || event.key === "ArrowLeft")
+              nextIndex = (index - 1 + tabs.length) % tabs.length;
+            else if (event.key === "Home") nextIndex = 0;
+            else if (event.key === "End") nextIndex = tabs.length - 1;
+            else return;
+            event.preventDefault();
+            activateServiceCategory(nextIndex, true);
+          });
+        });
+
+        serviceCategories.append(tabList, panelHost);
+      }
+
+      document
+        .querySelectorAll("[data-custom-select]")
+        .forEach((customSelect) => {
+          const nativeSelect = customSelect.querySelector("select");
+          const trigger = customSelect.querySelector(".custom-select-trigger");
+          const value = customSelect.querySelector("#service-value");
+          const panel = customSelect.querySelector(".custom-select-panel");
+          const optionButtons = [...nativeSelect.options].map(
+            (option, index) => {
+              const button = document.createElement("button");
+              button.className = "custom-select-option";
+              button.type = "button";
+              button.id = `service-option-${index + 1}`;
+              button.setAttribute("role", "option");
+              button.textContent = option.textContent;
+              panel.append(button);
+              return button;
+            },
+          );
+
+          const syncSelection = (index, notify = false) => {
+            nativeSelect.selectedIndex = index;
+            value.textContent = nativeSelect.options[index].textContent;
+            optionButtons.forEach((button, buttonIndex) => {
+              const selected = buttonIndex === index;
+              button.setAttribute("aria-selected", String(selected));
+              button.tabIndex = selected ? 0 : -1;
+            });
+            trigger.setAttribute(
+              "aria-activedescendant",
+              optionButtons[index].id,
+            );
+            if (notify)
+              nativeSelect.dispatchEvent(
+                new Event("change", { bubbles: true }),
+              );
+          };
+          const closeSelect = (returnFocus = false) => {
+            panel.hidden = true;
+            trigger.setAttribute("aria-expanded", "false");
+            if (returnFocus) trigger.focus();
+          };
+          const openSelect = (moveFocus = false) => {
+            panel.hidden = false;
+            trigger.setAttribute("aria-expanded", "true");
+            if (moveFocus) optionButtons[nativeSelect.selectedIndex].focus();
+          };
+
+          syncSelection(nativeSelect.selectedIndex);
+          trigger.addEventListener("click", () => {
+            trigger.getAttribute("aria-expanded") === "true"
+              ? closeSelect()
+              : openSelect();
+          });
+          trigger.addEventListener("keydown", (event) => {
+            if (!["ArrowDown", "ArrowUp", "Enter", " "].includes(event.key))
+              return;
+            event.preventDefault();
+            openSelect(true);
+          });
+          optionButtons.forEach((button, index) => {
+            button.addEventListener("click", () => {
+              syncSelection(index, true);
+              closeSelect(true);
+            });
+          });
+          panel.addEventListener("keydown", (event) => {
+            const currentIndex = optionButtons.indexOf(document.activeElement);
+            let nextIndex = currentIndex;
+            if (event.key === "ArrowDown")
+              nextIndex = (currentIndex + 1) % optionButtons.length;
+            else if (event.key === "ArrowUp")
+              nextIndex =
+                (currentIndex - 1 + optionButtons.length) %
+                optionButtons.length;
+            else if (event.key === "Home") nextIndex = 0;
+            else if (event.key === "End") nextIndex = optionButtons.length - 1;
+            else if (event.key === "Escape") {
+              event.preventDefault();
+              closeSelect(true);
+              return;
+            } else return;
+            event.preventDefault();
+            syncSelection(nextIndex, true);
+            optionButtons[nextIndex].focus();
+          });
+          customSelect.addEventListener("focusout", (event) => {
+            if (!customSelect.contains(event.relatedTarget)) closeSelect();
+          });
+          document.addEventListener("click", (event) => {
+            if (!customSelect.contains(event.target)) closeSelect();
+          });
+        });
+
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      const revealItems = document.querySelectorAll(".reveal");
+
+      if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+        revealItems.forEach((item) => item.classList.add("is-visible"));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.08 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      }
+
+      if (!reducedMotion.matches) {
+        document.querySelectorAll("[data-count-target]").forEach((counter) => {
+          const target = Number(counter.dataset.countTarget);
+          const suffix = counter.dataset.countSuffix ?? "";
+          const duration = 1000;
+          const startTime = performance.now();
+          counter.textContent = `0${suffix}`;
+
+          const animateCounter = (currentTime) => {
+            const progress = Math.min((currentTime - startTime) / duration, 1);
+            const easedProgress = 1 - (1 - progress) ** 3;
+            counter.textContent = `${Math.round(target * easedProgress)}${suffix}`;
+            if (progress < 1) requestAnimationFrame(animateCounter);
+          };
+
+          requestAnimationFrame(animateCounter);
+        });
+      }
+
+      const form = document.querySelector("#sample-form");
+      const requiredFields = [...form.querySelectorAll("[required]")];
+
+      const showFieldState = (field) => {
+        const error = document.querySelector(`#${field.id}-error`);
+        if (!error) return field.checkValidity();
+        if (field.validity.valueMissing)
+          error.textContent = `${field.previousElementSibling.textContent} is required.`;
+        else if (field.validity.typeMismatch)
+          error.textContent = "Enter a valid work email.";
+        else error.textContent = "";
+        field.setAttribute("aria-invalid", String(!field.checkValidity()));
+        if (error.id) field.setAttribute("aria-describedby", error.id);
+        return field.checkValidity();
+      };
+
+      requiredFields.forEach((field) =>
+        field.addEventListener("blur", () => showFieldState(field)),
+      );
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const validity = requiredFields.map(showFieldState);
+        if (validity.includes(false)) {
+          requiredFields.find((field) => !field.checkValidity()).focus();
+          return;
+        }
+        const message = document.createElement("p");
+        message.className = "success";
+        message.setAttribute("role", "status");
+        message.tabIndex = -1;
+        message.textContent =
+          "Thanks. We have your request and will reply by email.";
+        form.replaceWith(message);
+        message.focus();
+      });
+
+      const quoteComment = [
+        ...document.body.childNodes,
+        ...document.querySelectorAll("*"),
+      ]
+        .flatMap((node) => [...node.childNodes])
+        .find(
+          (node) =>
+            node.nodeType === Node.COMMENT_NODE &&
+            node.data.trim().startsWith("QUOTES:"),
+        );
+      if (quoteComment) {
+        try {
+          const quotes = JSON.parse(
+            quoteComment.data.replace(/^\s*QUOTES:\s*/, ""),
+          );
+          const quoteHost = document.querySelector("#testimonial-track");
+          const clientLogos = [
+            { src: "assets/logos/emedia.png", alt: "eMedia" },
+            { src: "assets/logos/zensar.png", alt: "Zensar" },
+            { src: "assets/logos/radius.png", alt: "Radius" },
+            { src: "assets/logos/gehealthcare.png", alt: "GE HealthCare" },
+            { src: "assets/logos/deloitte.png", alt: "Deloitte" },
+            { src: "assets/logos/capitalone.png", alt: "Capital One" },
+          ];
+          quotes.forEach(({ quote }, index) => {
+            const clientLogo = clientLogos[index % clientLogos.length];
+            const slide = document.createElement("article");
+            slide.className = "testimonial-slide quote-slide";
+            slide.setAttribute(
+              "aria-label",
+              `Client testimonial featuring ${clientLogo.alt}`,
+            );
+            const block = document.createElement("blockquote");
+            const text = document.createElement("p");
+            text.textContent = quote;
+            block.append(text);
+            const footer = document.createElement("footer");
+            const logo = document.createElement("img");
+            logo.className = "quote-client-logo";
+            logo.src = clientLogo.src;
+            logo.alt = clientLogo.alt;
+            logo.loading = "lazy";
+            footer.append(logo);
+            block.append(footer);
+            slide.append(block);
+            quoteHost.append(slide);
+          });
+        } catch (error) {
+          console.warn(
+            "Client quotes were not rendered because the QUOTES array is invalid.",
+          );
+        }
+      }
+
+      const carouselTrack = document.querySelector("#testimonial-track");
+      const carouselSlides = [
+        ...carouselTrack.querySelectorAll(".testimonial-slide"),
+      ];
+      const previousButton = document.querySelector("[data-carousel-previous]");
+      const nextButton = document.querySelector("[data-carousel-next]");
+      const carouselStatus = document.querySelector("[data-carousel-status]");
+      let activeSlide = 0;
+
+      const visibleSlideCount = () => {
+        if (!carouselSlides.length) return 0;
+        const slideWidth = carouselSlides[0].getBoundingClientRect().width;
+        const gap = Number.parseFloat(
+          window.getComputedStyle(carouselTrack).columnGap,
+        );
+        return Math.min(
+          carouselSlides.length,
+          Math.max(
+            1,
+            Math.round((carouselTrack.clientWidth + gap) / (slideWidth + gap)),
+          ),
+        );
+      };
+
+      const updateCarousel = () => {
+        if (!carouselSlides.length) {
+          carouselStatus.textContent = "No testimonials";
+          previousButton.disabled = true;
+          nextButton.disabled = true;
+          return;
+        }
+        const visible = visibleSlideCount();
+        const firstVisible = Math.min(activeSlide + 1, carouselSlides.length);
+        const lastVisible = Math.min(
+          activeSlide + visible,
+          carouselSlides.length,
+        );
+        carouselStatus.textContent =
+          firstVisible === lastVisible
+            ? `${firstVisible} of ${carouselSlides.length}`
+            : `${firstVisible}–${lastVisible} of ${carouselSlides.length}`;
+        previousButton.disabled = carouselSlides.length <= visible;
+        nextButton.disabled = carouselSlides.length <= visible;
+      };
+
+      const moveCarousel = (nextIndex) => {
+        if (!carouselSlides.length) return;
+        activeSlide =
+          (nextIndex + carouselSlides.length) % carouselSlides.length;
+        const slide = carouselSlides[activeSlide];
+        const left =
+          carouselTrack.scrollLeft +
+          slide.getBoundingClientRect().left -
+          carouselTrack.getBoundingClientRect().left;
+        carouselTrack.scrollTo({
+          left,
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+        });
+        updateCarousel();
+      };
+
+      const moveCarouselPage = (direction) => {
+        if (carouselSlides.length <= visibleSlideCount()) return;
+        const visible = visibleSlideCount();
+        const lastStart = carouselSlides.length - visible;
+        const pageStarts = [];
+        for (let start = 0; start <= lastStart; start += visible) {
+          pageStarts.push(start);
+        }
+        if (pageStarts[pageStarts.length - 1] !== lastStart) {
+          pageStarts.push(lastStart);
+        }
+        const currentPage = pageStarts.reduce(
+          (closest, start, index) =>
+            Math.abs(start - activeSlide) <
+            Math.abs(pageStarts[closest] - activeSlide)
+              ? index
+              : closest,
+          0,
+        );
+        const nextPage =
+          (currentPage + direction + pageStarts.length) % pageStarts.length;
+        moveCarousel(pageStarts[nextPage]);
+      };
+
+      previousButton.addEventListener("click", () => moveCarouselPage(-1));
+      nextButton.addEventListener("click", () => moveCarouselPage(1));
+      carouselTrack.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          moveCarouselPage(-1);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          moveCarouselPage(1);
+        }
+      });
+      let carouselTimer;
+      carouselTrack.addEventListener(
+        "scroll",
+        () => {
+          clearTimeout(carouselTimer);
+          carouselTimer = setTimeout(() => {
+            const trackLeft = carouselTrack.getBoundingClientRect().left;
+            activeSlide = carouselSlides.reduce(
+              (closest, slide, index) =>
+                Math.abs(slide.getBoundingClientRect().left - trackLeft) <
+                Math.abs(
+                  carouselSlides[closest].getBoundingClientRect().left -
+                    trackLeft,
+                )
+                  ? index
+                  : closest,
+              0,
+            );
+            updateCarousel();
+          }, 80);
+        },
+        { passive: true },
+      );
+      let carouselAutoTimer;
+      if (!reducedMotion.matches && carouselSlides.length > 1) {
+        carouselAutoTimer = window.setInterval(() => moveCarouselPage(1), 5000);
+        [carouselTrack, previousButton, nextButton].forEach((element) => {
+          element.addEventListener("mouseenter", () =>
+            window.clearInterval(carouselAutoTimer),
+          );
+          element.addEventListener("mouseleave", () => {
+            window.clearInterval(carouselAutoTimer);
+            carouselAutoTimer = window.setInterval(
+              () => moveCarouselPage(1),
+              5000,
+            );
+          });
+          element.addEventListener("focusin", () =>
+            window.clearInterval(carouselAutoTimer),
+          );
+          element.addEventListener("focusout", () => {
+            window.clearInterval(carouselAutoTimer);
+            carouselAutoTimer = window.setInterval(
+              () => moveCarouselPage(1),
+              5000,
+            );
+          });
+        });
+      }
+      window.addEventListener("resize", updateCarousel);
+      updateCarousel();
+    </script>
+    <script>
+      (() => {
+        const ns = "http://www.w3.org/2000/svg";
+        const paths = {
+          factory:
+            '<path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16"/><path d="M8 17h1m3 0h1m3 0h1"/>',
+          landmark:
+            '<path d="m3 10 9-6 9 6"/><path d="M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 21h16"/>',
+          building:
+            '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/>',
+          leaf: '<path d="M20 4c-8 0-14 4-14 10 0 3 2 5 5 5 6 0 9-7 9-15Z"/><path d="M4 21c2-6 6-10 12-13"/>',
+          truck:
+            '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+          network:
+            '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/>',
+          shopping:
+            '<path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+          wheat:
+            '<path d="M12 21V7M8 5c2 0 4 2 4 4-2 0-4-2-4-4Zm8 2c-2 0-4 2-4 4 2 0 4-2 4-4ZM8 10c2 0 4 2 4 4-2 0-4-2-4-4Zm8 2c-2 0-4 2-4 4 2 0 4-2 4-4Z"/>',
+          graduation:
+            '<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5m4-2v6"/>',
+          bed: '<path d="M3 20v-9m18 9v-7H3v7m3-7V7h7a4 4 0 0 1 4 4v2"/>',
+          briefcase:
+            '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/>',
+          flask:
+            '<path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/>',
+          crown:
+            '<path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Z"/><path d="M5 19h14"/>',
+          users:
+            '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+          calculator:
+            '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01m4 0h.01m4 0h.01M8 18h.01m4 0h.01m4 0h.01"/>',
+          megaphone:
+            '<path d="m3 11 15-6v14L3 13v-2Z"/><path d="M11 16v4H7l-2-6"/>',
+          scale:
+            '<path d="M12 3v18M5 6h14M5 6l-3 7h6L5 6Zm14 0-3 7h6l-3-7ZM7 21h10"/>',
+          code: '<path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/>',
+          hardhat: '<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M9 15V8m6 7V8"/>',
+          stethoscope:
+            '<path d="M6 3v5a4 4 0 0 0 8 0V3M4 3h4m4 0h4m-2 12a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="11" r="2"/>',
+          nurse:
+            '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M10 3h4m-2-2v4"/>',
+          tooth:
+            '<path d="M7 3c-3 1-4 5-2 9 1 2 1 8 4 9 2 0 1-5 3-5s1 5 3 5c3-1 3-7 4-9 2-4 1-8-2-9-2-1-3 1-5 1S9 2 7 3Z"/>',
+          activity: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+          hospital:
+            '<path d="M4 21V5h10v16M14 9h6v12M8 9h2m-2 4h2m-2 4h2m8-4h-2m2 4h-2M9 5V2m-2 2h4"/>',
+          scissors:
+            '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="m8.5 8.5 12 8.5M8.5 15.5 21 7"/>',
+          brain:
+            '<path d="M9.5 4A3 3 0 0 0 6 7a3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2V5a3 3 0 0 0-2.5-1Zm5 0A3 3 0 0 1 18 7a3 3 0 0 1 1 5 3 3 0 0 1-2 5 3 3 0 0 1-5 2V5a3 3 0 0 1 2.5-1Z"/>',
+          pill: '<path d="m10.5 20.5-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m7 17 7-7"/>',
+          server:
+            '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6m-6 10h6"/>',
+          headset:
+            '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"/>',
+          messages:
+            '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.5-5A7 7 0 0 1 3 13V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v7Z"/><path d="M8 10h8M8 14h5"/>',
+          cloud:
+            '<path d="M17.5 19H6a4 4 0 0 1-.5-8A7 7 0 0 1 19 9a5 5 0 0 1-1.5 10Z"/>',
+          chart: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/>',
+          database:
+            '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 2 4 3 8 3s8-1 8-3V5M4 11v6c0 2 4 3 8 3s8-1 8-3v-6"/>',
+        };
+        const sets = {
+          "menu-company": ["users", "scale", "megaphone", "messages"],
+          "b2b-panel-industries": [
+            "landmark",
+            "building",
+            "leaf",
+            "truck",
+            "network",
+            "shopping",
+            "wheat",
+            "graduation",
+            "bed",
+            "briefcase",
+            "flask",
+          ],
+          "b2b-panel-professionals": [
+            "crown",
+            "briefcase",
+            "calculator",
+            "users",
+            "megaphone",
+            "scale",
+            "code",
+            "hardhat",
+            "graduation",
+          ],
+          "b2b-panel-healthcare": [
+            "stethoscope",
+            "nurse",
+            "tooth",
+            "activity",
+            "building",
+            "scissors",
+            "brain",
+            "hospital",
+            "pill",
+            "flask",
+          ],
+          "b2b-panel-technology": [
+            "server",
+            "calculator",
+            "database",
+            "headset",
+            "messages",
+            "users",
+            "shopping",
+            "cloud",
+            "chart",
+            "code",
+          ],
+          "b2b-panel-international": [
+            "leaf",
+            "network",
+            "truck",
+            "shopping",
+            "cloud",
+            "graduation",
+          ],
+          "menu-data-management": [
+            "database",
+            "activity",
+            "code",
+            "briefcase",
+            "messages",
+            "database",
+            "network",
+            "users",
+            "server",
+            "megaphone",
+            "briefcase",
+          ],
+          "menu-resources": ["chart", "messages"],
+        };
+
+        Object.entries(sets).forEach(([menuId, names]) => {
+          document
+            .getElementById(menuId)
+            ?.querySelectorAll("a")
+            .forEach((link, index) => {
+              const icon = document.createElementNS(ns, "svg");
+              icon.setAttribute("class", "menu-icon");
+              icon.setAttribute("viewBox", "0 0 24 24");
+              icon.setAttribute("aria-hidden", "true");
+              icon.setAttribute("focusable", "false");
+              icon.innerHTML = paths[names[index]] || paths.briefcase;
+              link.prepend(icon);
+            });
+        });
+      })();
+    </script>
+    <script>
+      (() => {
+        const header = document.querySelector(".site-header");
+        const hoverMenus = matchMedia("(hover: hover) and (pointer: fine)");
+        const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+        document.querySelectorAll(".b2b-menu").forEach((menu) => {
+          const tabs = [...menu.querySelectorAll('[role="tab"]')];
+          const panels = [...menu.querySelectorAll('[role="tabpanel"]')];
+          const selectTab = (tab, moveFocus = false) => {
+            tabs.forEach((candidate) => {
+              const selected = candidate === tab;
+              candidate.setAttribute("aria-selected", String(selected));
+              candidate.tabIndex = selected ? 0 : -1;
+            });
+            panels.forEach((panel) => {
+              panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+            });
+            if (moveFocus) tab.focus();
+          };
+          tabs.forEach((tab, index) => {
+            tab.addEventListener("click", () => selectTab(tab));
+            tab.addEventListener("mouseenter", () => {
+              if (hoverMenus.matches) selectTab(tab);
+            });
+            tab.addEventListener("keydown", (event) => {
+              if (
+                !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
+                  event.key,
+                )
+              ) {
+                return;
+              }
+              event.preventDefault();
+              const backwards =
+                event.key === "ArrowUp" || event.key === "ArrowLeft";
+              const nextIndex = backwards
+                ? (index - 1 + tabs.length) % tabs.length
+                : (index + 1) % tabs.length;
+              selectTab(tabs[nextIndex], true);
+            });
+          });
+        });
+        const dds = [...document.querySelectorAll(".dd")].map((el) => ({
+          el,
+          btn: el.querySelector(".navbtn"),
+          menu: el.querySelector(".dd-menu"),
+        }));
+        let closeTimer;
+        const finishClose = (menu) => {
+          clearTimeout(menu.closeTimer);
+          menu.classList.remove("is-closing");
+          menu.hidden = true;
+        };
+        const closeMenu = ({ btn, menu }, returnFocus = false) => {
+          if (menu.hidden || menu.classList.contains("is-closing")) return;
+          if (returnFocus) btn.focus();
+          btn.setAttribute("aria-expanded", "false");
+          if (reducedMotion.matches) {
+            finishClose(menu);
+            return;
+          }
+          menu.classList.add("is-closing");
+          menu.closeTimer = setTimeout(() => finishClose(menu), 190);
+        };
+        const closeAll = (returnFocus) => {
+          clearTimeout(closeTimer);
+          dds.forEach((dropdown) => closeMenu(dropdown, returnFocus));
+        };
+        const openMenu = ({ btn, menu }) => {
+          clearTimeout(closeTimer);
+          closeAll(false);
+          clearTimeout(menu.closeTimer);
+          menu.classList.remove("is-closing");
+          menu.hidden = false;
+          btn.setAttribute("aria-expanded", "true");
+          const top = header.getBoundingClientRect().bottom;
+          menu.style.top = top + "px";
+          menu.style.left = "50%";
+          menu.style.transform = "translateX(-50%)";
+          menu.style.maxHeight = innerHeight - top - 16 + "px";
+        };
+        const scheduleClose = () => {
+          clearTimeout(closeTimer);
+          closeTimer = setTimeout(() => closeAll(false), 140);
+        };
+        dds.forEach((d) => {
+          d.btn.addEventListener("click", () => {
+            if (hoverMenus.matches) {
+              openMenu(d);
+              return;
+            }
+            d.menu.hidden ? openMenu(d) : closeAll(false);
+          });
+          d.btn.addEventListener("mouseenter", () => {
+            if (hoverMenus.matches) openMenu(d);
+          });
+          d.el.addEventListener("mouseleave", () => {
+            if (hoverMenus.matches) scheduleClose();
+          });
+          d.menu.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+          d.btn.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              if (d.menu.hidden) openMenu(d);
+              (
+                d.menu.querySelector('[role="tab"]') ||
+                d.menu.querySelector("a")
+              ).focus();
+            }
+          });
+          d.menu.addEventListener("keydown", (e) => {
+            if (e.target.matches('[role="tab"]')) return;
+            const links = [...d.menu.querySelectorAll("a")],
+              i = links.indexOf(document.activeElement);
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              links[(i + 1) % links.length].focus();
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              links[(i - 1 + links.length) % links.length].focus();
+            }
+          });
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeAll(true);
+        });
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".dd")) closeAll(false);
+        });
+        window.addEventListener("resize", () => closeAll(false));
+      })();
+    </script>
+    <script type="module">
+      import Lenis from "./vendor/lenis.mjs";
+
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+      if (!reduceMotion.matches) {
+        document.documentElement.classList.add("lenis-active");
+        const lenis = new Lenis({
+          duration: 1.05,
+          smoothWheel: true,
+          syncTouch: false,
+        });
+
+        const frame = (time) => {
+          lenis.raf(time);
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener("click", (event) => {
+            const id = link.getAttribute("href").slice(1);
+            if (!id) return;
+            const target = document.getElementById(id);
+            if (!target) return;
+            event.preventDefault();
+            lenis.scrollTo(target, { offset: -92 });
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
