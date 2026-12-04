@@ -2021,6 +2021,13 @@
         height: 10px;
         flex: none;
       }
+      .navbtn-toggle {
+        width: 26px;
+        height: 26px;
+        justify-content: center;
+        margin-left: -2px;
+        border-radius: 4px;
+      }
       .navbtn[aria-expanded="true"] .navchev {
         transform: rotate(180deg);
       }
@@ -2229,6 +2236,394 @@
     <script>
       document.documentElement.classList.add("js");
     </script>
+    <style>
+      .gr {
+        position: relative;
+        overflow: hidden;
+        padding: 84px 0 92px;
+        background: #eef2f7;
+      }
+      .gr::before {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(#c9d2de 1.2px, transparent 1.4px) 0 0 /
+          22px 22px;
+        content: "";
+        opacity: 0.55;
+        -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+        mask-image: linear-gradient(180deg, #000, transparent 70%);
+      }
+      .gr .shell {
+        position: relative;
+        width: min(calc(100% - 64px), 1240px);
+      }
+      .gr-head {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+      .gr-head h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3.6vw, 3.15rem);
+        font-weight: 600;
+      }
+      .gr-head p {
+        max-width: 460px;
+        justify-self: end;
+        margin: 0;
+        color: #5b2635;
+      }
+      .gr-grid {
+        display: grid;
+        grid-template-columns: 390px minmax(0, 1fr);
+        gap: 20px;
+        align-items: stretch;
+      }
+      .gr-list {
+        display: grid;
+        grid-auto-rows: 1fr;
+        gap: 8px;
+        border: 1px solid #d8dee7;
+        border-radius: 28px;
+        padding: 14px;
+        background: #fff;
+        box-shadow: 0 18px 44px rgba(6, 20, 38, 0.07);
+      }
+      .gr-row {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        align-items: center;
+        gap: 16px;
+        border: 0;
+        border-radius: 18px;
+        padding: 12px 18px 12px 14px;
+        background: transparent;
+        color: #061426;
+        text-align: left;
+        cursor: pointer;
+        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+      }
+      .gr-row:hover {
+        background: #f6f2ef;
+      }
+      .gr-ic {
+        display: grid;
+        width: 56px;
+        height: 56px;
+        place-items: center;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 1px #d8dee7, 0 8px 18px rgba(6, 20, 38, 0.14);
+        transition: transform 0.3s;
+      }
+      .gr-ic svg {
+        width: 27px;
+        height: 27px;
+        fill: none;
+        stroke: #7a1230;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .gr-row:hover .gr-ic {
+        transform: scale(1.05);
+      }
+      .gr-body {
+        display: grid;
+        min-width: 0;
+        gap: 9px;
+        align-content: center;
+      }
+      .gr-nm {
+        font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif;
+        font-size: 1.32rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+      }
+      .gr-pl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .gr-pl i {
+        border: 1px solid #e3e8ef;
+        border-radius: 999px;
+        padding: 6px 9px;
+        background: #f1f3f7;
+        color: #4d5d70;
+        font-size: 11.5px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 1;
+      }
+      .gr-row[aria-selected="true"] {
+        background: #7a1230;
+        color: #fff;
+        box-shadow: 0 14px 28px rgba(122, 18, 48, 0.3);
+      }
+      .gr-row[aria-selected="true"] .gr-ic {
+        box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(0, 0, 0, 0.3);
+      }
+      .gr-row[aria-selected="true"] .gr-pl i {
+        border-color: rgba(255, 255, 255, 0.3);
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+      }
+      .gr-row:focus-visible {
+        outline: 3px solid #ff8296;
+        outline-offset: 2px;
+      }
+      .gr-stage {
+        position: relative;
+        display: flex;
+        overflow: hidden;
+        flex-direction: column;
+        border-radius: 28px;
+        background: #061426;
+        color: #fff;
+        box-shadow: 0 22px 50px rgba(6, 20, 38, 0.2);
+      }
+      .gr-stage::before {
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            620px 360px at 88% 0%,
+            rgba(122, 18, 48, 0.62),
+            transparent 62%
+          ),
+          radial-gradient(
+            520px 320px at 0% 100%,
+            rgba(26, 63, 102, 0.6),
+            transparent 65%
+          );
+        content: "";
+        pointer-events: none;
+      }
+      .gr-globe {
+        position: relative;
+        display: grid;
+        min-height: 420px;
+        place-items: center;
+        padding: 28px 20px 10px;
+      }
+      .gr-sphere {
+        position: relative;
+        width: min(100%, 360px);
+        aspect-ratio: 1;
+        overflow: hidden;
+        border: 1px solid rgba(245, 219, 226, 0.24);
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.16), transparent 34%),
+          radial-gradient(circle at 60% 65%, #0b1f39, #061426 68%);
+        box-shadow:
+          inset -24px -8px 48px rgba(0, 0, 0, 0.48),
+          0 0 0 12px rgba(255, 130, 150, 0.05),
+          0 0 44px rgba(255, 130, 150, 0.14);
+      }
+      .gr-sphere::before,
+      .gr-sphere::after {
+        position: absolute;
+        z-index: 1;
+        inset: 9% -14%;
+        border: 1px solid rgba(245, 219, 226, 0.2);
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+      .gr-sphere::after {
+        inset: -12% 25%;
+        border-color: rgba(245, 219, 226, 0.15);
+      }
+      .gr-map {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 172%;
+        max-width: none;
+        height: auto;
+        opacity: 0.8;
+        transform: translate(-50%, -50%);
+        animation: gr-drift 28s ease-in-out infinite alternate;
+      }
+      @keyframes gr-drift {
+        to {
+          transform: translate(-46%, -50%);
+        }
+      }
+      .gr-pin {
+        position: absolute;
+        z-index: 2;
+        width: 12px;
+        height: 12px;
+        border: 2px solid #061426;
+        border-radius: 50%;
+        background: #f5dbe2;
+        box-shadow: 0 0 0 4px rgba(245, 219, 226, 0.16);
+        transition: background 0.25s, box-shadow 0.25s, transform 0.25s;
+      }
+      .gr-pin[data-k="as"] {
+        top: 42%;
+        left: 72%;
+      }
+      .gr-pin[data-k="af"] {
+        top: 61%;
+        left: 53%;
+      }
+      .gr-pin[data-k="na"] {
+        top: 38%;
+        left: 28%;
+      }
+      .gr-pin[data-k="la"] {
+        top: 63%;
+        left: 39%;
+      }
+      .gr-pin[data-k="oc"] {
+        top: 74%;
+        left: 82%;
+      }
+      .gr-pin[data-k="eu"] {
+        top: 39%;
+        left: 56%;
+      }
+      .gr-pin.on {
+        transform: scale(1.3);
+        background: #ff8296;
+        box-shadow: 0 0 0 5px rgba(255, 130, 150, 0.2), 0 0 18px #ff8296;
+      }
+      .gr-info {
+        position: relative;
+        margin: 0 22px 22px;
+        border: 1px solid rgba(245, 219, 226, 0.18);
+        border-radius: 20px;
+        padding: 24px 26px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .gr-info h3 {
+        margin: 0 0 6px;
+        color: #fff;
+        font-size: 1.75rem;
+        font-weight: 600;
+      }
+      .gr-info p {
+        max-width: 520px;
+        margin: 0;
+        color: #f5dbe2;
+        font-size: 15.5px;
+      }
+      .gr-btn {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #ff8296;
+        border-radius: 8px;
+        padding: 10px 22px;
+        background: #7a1230;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: background 0.25s, transform 0.25s;
+      }
+      .gr-btn:hover {
+        transform: translateY(-2px);
+        background: #c91839;
+      }
+      .gr-top {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 14px 28px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .gr-ms {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .gr-m {
+        min-height: 92px;
+        border: 1px solid rgba(245, 219, 226, 0.14);
+        border-radius: 14px;
+        padding: 16px 18px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .gr-m b {
+        display: block;
+        color: #fff;
+        font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+      .gr-m span {
+        display: block;
+        margin-top: 5px;
+        color: #f5dbe2;
+        font-size: 13px;
+      }
+      .gr-note {
+        margin: 18px 0 0;
+        color: #5b2635;
+        font-size: 13px;
+      }
+      @media (max-width: 1020px) {
+        .gr {
+          --edge: 20px;
+        }
+        .gr .shell {
+          width: min(calc(100% - 32px), 1240px);
+        }
+        .gr-head {
+          grid-template-columns: 1fr;
+        }
+        .gr-head p {
+          justify-self: start;
+        }
+        .gr-grid {
+          grid-template-columns: 1fr;
+        }
+        .gr-list {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-auto-rows: auto;
+        }
+        .gr-top {
+          grid-template-columns: 1fr;
+        }
+        .gr-info {
+          margin: 0 12px 14px;
+        }
+      }
+      @media (max-width: 620px) {
+        .gr-list {
+          grid-template-columns: 1fr;
+        }
+        .gr-info {
+          padding: 18px;
+        }
+        .gr-ms {
+          grid-template-columns: 1fr;
+        }
+        .gr-globe {
+          min-height: 350px;
+          padding: 20px 12px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gr-map {
+          animation: none;
+        }
+        .gr-row,
+        .gr-pin {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">
@@ -2931,13 +3326,17 @@
           </div>
           <a href="b2c.html">B2C Data</a>
           <div class="dd">
+            <a class="navbtn" href="data-management.html"
+              >Data management services</a
+            >
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Data management services menu"
               aria-expanded="false"
               aria-controls="menu-data-management"
             >
-              Data management services<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -3050,6 +3449,216 @@
           </div>
         </div>
       </section>
+      <section class="gr" id="regions" aria-labelledby="regions-title">
+        <div class="shell">
+          <div class="gr-head">
+            <h2 id="regions-title">Choose the region you want to reach</h2>
+            <p>
+              Hover a region to bring it into focus and see how it can be
+              scoped. Countries and fields are agreed with you before
+              preparation begins.
+            </p>
+          </div>
+          <div class="gr-grid">
+            <div
+              class="gr-list"
+              role="tablist"
+              aria-label="International regions"
+              aria-orientation="vertical"
+            >
+              <button
+                class="gr-row"
+                id="region-tab-as"
+                type="button"
+                role="tab"
+                aria-selected="true"
+                aria-controls="region-panel"
+                tabindex="0"
+                data-k="as"
+              >
+                <span class="gr-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path
+                      d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"
+                    />
+                  </svg>
+                </span>
+                <span class="gr-body">
+                  <span class="gr-nm">Asia</span>
+                  <span class="gr-pl">
+                    <i>South Asia</i><i>East Asia</i><i>South-East Asia</i>
+                  </span>
+                </span>
+              </button>
+              <button
+                class="gr-row"
+                id="region-tab-af"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="region-panel"
+                tabindex="-1"
+                data-k="af"
+              >
+                <span class="gr-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 2.5 18 7l-1 6-4 2-1 6-4-4-1-6-3-3 3-4z" />
+                  </svg>
+                </span>
+                <span class="gr-body">
+                  <span class="gr-nm">Africa</span>
+                  <span class="gr-pl">
+                    <i>North Africa</i><i>West Africa</i><i>Southern Africa</i>
+                  </span>
+                </span>
+              </button>
+              <button
+                class="gr-row"
+                id="region-tab-na"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="region-panel"
+                tabindex="-1"
+                data-k="na"
+              >
+                <span class="gr-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 5h18M3 10h18M3 15h18M3 20h18M7 3v18M12 3v18M17 3v18" />
+                  </svg>
+                </span>
+                <span class="gr-body">
+                  <span class="gr-nm">North America</span>
+                  <span class="gr-pl"><i>United States</i><i>Canada</i></span>
+                </span>
+              </button>
+              <button
+                class="gr-row"
+                id="region-tab-la"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="region-panel"
+                tabindex="-1"
+                data-k="la"
+              >
+                <span class="gr-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M8 3h8l2 5-3 2 2 4-4 7-3-5-1-5-3-3z" />
+                  </svg>
+                </span>
+                <span class="gr-body">
+                  <span class="gr-nm">Latin America</span>
+                  <span class="gr-pl">
+                    <i>Central America</i><i>South America</i><i>Caribbean</i>
+                  </span>
+                </span>
+              </button>
+              <button
+                class="gr-row"
+                id="region-tab-oc"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="region-panel"
+                tabindex="-1"
+                data-k="oc"
+              >
+                <span class="gr-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M12 3c4 0 7 3 7 7 0 5-7 11-7 11S5 15 5 10c0-4 3-7 7-7z" />
+                    <circle cx="12" cy="10" r="2" />
+                  </svg>
+                </span>
+                <span class="gr-body">
+                  <span class="gr-nm">Oceania</span>
+                  <span class="gr-pl">
+                    <i>Australia</i><i>New Zealand</i><i>Pacific</i>
+                  </span>
+                </span>
+              </button>
+              <button
+                class="gr-row"
+                id="region-tab-eu"
+                type="button"
+                role="tab"
+                aria-selected="false"
+                aria-controls="region-panel"
+                tabindex="-1"
+                data-k="eu"
+              >
+                <span class="gr-ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="m12 3 2 6 6 3-6 3-2 6-2-6-6-3 6-3z" />
+                  </svg>
+                </span>
+                <span class="gr-body">
+                  <span class="gr-nm">Europe</span>
+                  <span class="gr-pl">
+                    <i>Western Europe</i><i>Central Europe</i><i>Nordics</i>
+                  </span>
+                </span>
+              </button>
+            </div>
+            <div
+              class="gr-stage"
+              id="region-panel"
+              role="tabpanel"
+              aria-labelledby="region-tab-as"
+              tabindex="0"
+            >
+              <div class="gr-globe" aria-hidden="true">
+                <div class="gr-sphere">
+                  <img class="gr-map" src="assets/world-map.png" alt="" />
+                  <i class="gr-pin on" data-k="as"></i>
+                  <i class="gr-pin" data-k="af"></i>
+                  <i class="gr-pin" data-k="na"></i>
+                  <i class="gr-pin" data-k="la"></i>
+                  <i class="gr-pin" data-k="oc"></i>
+                  <i class="gr-pin" data-k="eu"></i>
+                </div>
+              </div>
+              <div class="gr-info">
+                <div class="gr-top">
+                  <div>
+                    <h3 id="region-title">Asia</h3>
+                    <p id="region-summary">
+                      From South Asia to South-East and East Asia, scoped to
+                      the countries you choose.
+                    </p>
+                  </div>
+                  <a
+                    class="gr-btn"
+                    href="https://www.esalesdata.com/contact-us/"
+                  >
+                    Request a consultation
+                  </a>
+                </div>
+                <div class="gr-ms" id="region-details" aria-live="polite">
+                  <div class="gr-m">
+                    <b>Country selection</b>
+                    <span>Choose markets for your brief</span>
+                  </div>
+                  <div class="gr-m">
+                    <b>Company profiles</b>
+                    <span>Fields scoped to your needs</span>
+                  </div>
+                  <div class="gr-m">
+                    <b>Business contacts</b>
+                    <span>Roles and fields agreed with you</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="gr-note">
+            Regions and places shown are examples. Country availability and
+            fields are confirmed during project scoping.
+          </p>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
@@ -3074,8 +3683,8 @@
         </div>
         <div class="footer-column">
           <strong>Services</strong><a href="#services">B2B Data</a
-          ><a href="b2c.html">B2C Data</a><a href="#services">Data management</a
-          ><a href="#services">Data reseller services</a>
+          ><a href="b2c.html">B2C Data</a><a href="data-management.html#top">Data management</a
+          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
         </div>
         <div class="footer-column">
           <strong>Company</strong
@@ -3319,41 +3928,43 @@
       }
 
       const form = document.querySelector("#sample-form");
-      const requiredFields = [...form.querySelectorAll("[required]")];
+      if (form) {
+        const requiredFields = [...form.querySelectorAll("[required]")];
 
-      const showFieldState = (field) => {
-        const error = document.querySelector(`#${field.id}-error`);
-        if (!error) return field.checkValidity();
-        if (field.validity.valueMissing)
-          error.textContent = `${field.previousElementSibling.textContent} is required.`;
-        else if (field.validity.typeMismatch)
-          error.textContent = "Enter a valid work email.";
-        else error.textContent = "";
-        field.setAttribute("aria-invalid", String(!field.checkValidity()));
-        if (error.id) field.setAttribute("aria-describedby", error.id);
-        return field.checkValidity();
-      };
+        const showFieldState = (field) => {
+          const error = document.querySelector(`#${field.id}-error`);
+          if (!error) return field.checkValidity();
+          if (field.validity.valueMissing)
+            error.textContent = `${field.previousElementSibling.textContent} is required.`;
+          else if (field.validity.typeMismatch)
+            error.textContent = "Enter a valid work email.";
+          else error.textContent = "";
+          field.setAttribute("aria-invalid", String(!field.checkValidity()));
+          if (error.id) field.setAttribute("aria-describedby", error.id);
+          return field.checkValidity();
+        };
 
-      requiredFields.forEach((field) =>
-        field.addEventListener("blur", () => showFieldState(field)),
-      );
+        requiredFields.forEach((field) =>
+          field.addEventListener("blur", () => showFieldState(field)),
+        );
 
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const validity = requiredFields.map(showFieldState);
-        if (validity.includes(false)) {
-          requiredFields.find((field) => !field.checkValidity()).focus();
-          return;
-        }
-        const message = document.createElement("p");
-        message.className = "success";
-        message.setAttribute("role", "status");
-        message.tabIndex = -1;
-        message.textContent =
-          "Thanks. We have your request and will reply by email.";
-        form.replaceWith(message);
-        message.focus();
-      });
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const validity = requiredFields.map(showFieldState);
+          if (validity.includes(false)) {
+            requiredFields.find((field) => !field.checkValidity()).focus();
+            return;
+          }
+          const message = document.createElement("p");
+          message.className = "success";
+          message.setAttribute("role", "status");
+          message.tabIndex = -1;
+          message.textContent =
+            "Thanks. We have your request and will reply by email.";
+          form.replaceWith(message);
+          message.focus();
+        });
+      }
 
       const quoteComment = [
         ...document.body.childNodes,
@@ -3410,6 +4021,7 @@
       }
 
       const carouselTrack = document.querySelector("#testimonial-track");
+      if (carouselTrack) {
       const carouselSlides = [
         ...carouselTrack.querySelectorAll(".testimonial-slide"),
       ];
@@ -3557,6 +4169,7 @@
       }
       window.addEventListener("resize", updateCarousel);
       updateCarousel();
+      }
     </script>
     <script>
       (() => {
@@ -3756,7 +4369,7 @@
         });
         const dds = [...document.querySelectorAll(".dd")].map((el) => ({
           el,
-          btn: el.querySelector(".navbtn"),
+          btn: el.querySelector("button.navbtn"),
           menu: el.querySelector(".dd-menu"),
         }));
         let closeTimer;
@@ -3877,5 +4490,125 @@
         });
       }
     </script>
+      <script>
+        (() => {
+          const regions = {
+            as: {
+              name: "Asia",
+              summary:
+                "From South Asia to South-East and East Asia, scoped to the countries you choose.",
+              details: [
+                ["Country selection", "Choose markets for your brief"],
+                ["Company profiles", "Fields scoped to your needs"],
+                ["Business contacts", "Roles and fields agreed with you"],
+              ],
+            },
+            af: {
+              name: "Africa",
+              summary:
+                "Business data across African markets, scoped region by region.",
+              details: [
+                ["Country selection", "Agree available markets during scoping"],
+                ["Company profiles", "Select the firmographic fields you need"],
+                ["Business contacts", "Define roles and contact fields"],
+              ],
+            },
+            na: {
+              name: "North America",
+              summary:
+                "Business datasets across the United States and Canada, shaped to your requirements.",
+              details: [
+                ["Market scope", "United States and Canada"],
+                ["Company profiles", "Choose company attributes"],
+                ["Business contacts", "Specify roles and fields"],
+              ],
+            },
+            la: {
+              name: "Latin America",
+              summary:
+                "Mexico, Central and South America and the Caribbean, scoped to your selected markets.",
+              details: [
+                ["Country selection", "Choose markets for your brief"],
+                ["Company profiles", "Fields scoped to your needs"],
+                ["Business contacts", "Roles and fields agreed with you"],
+              ],
+            },
+            oc: {
+              name: "Oceania",
+              summary:
+                "Australia, New Zealand and Pacific markets defined around your criteria.",
+              details: [
+                ["Country selection", "Choose markets for your brief"],
+                ["Company profiles", "Fields scoped to your needs"],
+                ["Business contacts", "Roles and fields agreed with you"],
+              ],
+            },
+            eu: {
+              name: "Europe",
+              summary:
+                "Western, Northern, Southern and Central and Eastern Europe, as one build or separately.",
+              details: [
+                ["Country selection", "Choose markets for your brief"],
+                ["Company profiles", "Fields scoped to your needs"],
+                ["Business contacts", "Roles and fields agreed with you"],
+              ],
+            },
+          };
+          const rows = Array.from(document.querySelectorAll(".gr-row"));
+          const title = document.getElementById("region-title");
+          const summary = document.getElementById("region-summary");
+          const panel = document.getElementById("region-panel");
+          const details = document.getElementById("region-details");
+          const pins = Array.from(document.querySelectorAll(".gr-pin"));
+          if (!rows.length || !title || !summary || !panel || !details) return;
+
+          function selectRegion(key) {
+            const region = regions[key];
+            if (!region) return;
+            rows.forEach((row) => {
+              const selected = row.dataset.k === key;
+              row.setAttribute("aria-selected", String(selected));
+              row.tabIndex = selected ? 0 : -1;
+            });
+            pins.forEach((pin) => pin.classList.toggle("on", pin.dataset.k === key));
+            panel.setAttribute("aria-labelledby", `region-tab-${key}`);
+            title.textContent = region.name;
+            summary.textContent = region.summary;
+            details.replaceChildren(
+              ...region.details.map(([label, description]) => {
+                const card = document.createElement("div");
+                const heading = document.createElement("b");
+                const text = document.createElement("span");
+                card.className = "gr-m";
+                heading.textContent = label;
+                text.textContent = description;
+                card.append(heading, text);
+                return card;
+              }),
+            );
+          }
+
+          rows.forEach((row, index) => {
+            row.addEventListener("mouseenter", () => selectRegion(row.dataset.k));
+            row.addEventListener("focus", () => selectRegion(row.dataset.k));
+            row.addEventListener("click", () => selectRegion(row.dataset.k));
+            row.addEventListener("keydown", (event) => {
+              const direction =
+                event.key === "ArrowDown" || event.key === "ArrowRight"
+                  ? 1
+                  : event.key === "ArrowUp" || event.key === "ArrowLeft"
+                    ? -1
+                    : 0;
+              if (event.key === "Home" || event.key === "End") {
+                event.preventDefault();
+                rows[event.key === "Home" ? 0 : rows.length - 1].focus();
+              } else if (direction) {
+                event.preventDefault();
+                rows[(index + direction + rows.length) % rows.length].focus();
+              }
+            });
+          });
+        })();
+      </script>
   </body>
 </html>

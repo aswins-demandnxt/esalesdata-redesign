@@ -1934,6 +1934,13 @@
         height: 10px;
         flex: none;
       }
+      .navbtn-toggle {
+        width: 26px;
+        height: 26px;
+        justify-content: center;
+        margin-left: -2px;
+        border-radius: 4px;
+      }
       .navbtn[aria-expanded="true"] .navchev {
         transform: rotate(180deg);
       }
@@ -2845,13 +2852,17 @@
           </div>
           <a href="b2c.html">B2C Data</a>
           <div class="dd">
+            <a class="navbtn" href="data-management.html"
+              >Data management services</a
+            >
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Data management services menu"
               aria-expanded="false"
               aria-controls="menu-data-management"
             >
-              Data management services<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -3307,7 +3318,7 @@
                   </ul>
                 </section>
               </div>
-              <a class="text-link" href="#contact">Improve your data</a>
+              <a class="text-link" href="data-management.html#find">Improve your data</a>
             </article>
             <article class="service-card service-card-reseller">
               <h3>Data reseller services</h3>
@@ -3728,8 +3739,8 @@
         </div>
         <div class="footer-column">
           <strong>Services</strong><a href="#services">B2B Data</a
-          ><a href="b2c.html">B2C Data</a><a href="#services">Data management</a
-          ><a href="#services">Data reseller services</a>
+          ><a href="b2c.html">B2C Data</a><a href="data-management.html#top">Data management</a
+          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
         </div>
         <div class="footer-column">
           <strong>Company</strong
@@ -4410,7 +4421,7 @@
         });
         const dds = [...document.querySelectorAll(".dd")].map((el) => ({
           el,
-          btn: el.querySelector(".navbtn"),
+          btn: el.querySelector("button.navbtn"),
           menu: el.querySelector(".dd-menu"),
         }));
         let closeTimer;

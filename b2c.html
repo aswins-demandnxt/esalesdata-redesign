@@ -1720,6 +1720,13 @@
         height: 10px;
         flex: none;
       }
+      .navbtn-toggle {
+        width: 26px;
+        height: 26px;
+        justify-content: center;
+        margin-left: -2px;
+        border-radius: 4px;
+      }
       .navbtn[aria-expanded="true"] .navchev {
         transform: rotate(180deg);
       }
@@ -8646,6 +8653,346 @@
         border-radius: calc(var(--edge) - 8px);
       }
     </style>
+    <style>
+      .consumer-services-preview {
+        --consumer-edge: 28px;
+        position: relative;
+        overflow: hidden;
+        padding: 84px 0 88px;
+        background: #eef2f7;
+      }
+      .consumer-services-preview::before {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(#c9d2de 1.2px, transparent 1.4px) 0 0 /
+          22px 22px;
+        content: "";
+        opacity: 0.55;
+        -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
+        mask-image: linear-gradient(180deg, #000, transparent 70%);
+      }
+      .consumer-services-preview .shell {
+        position: relative;
+        width: min(calc(100% - 64px), 1240px);
+      }
+      .consumer-services-preview .vs-head {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        align-items: end;
+        margin-bottom: 34px;
+      }
+      .consumer-services-preview .vs-head h2 {
+        margin: 0;
+        font-size: clamp(2rem, 3.6vw, 3.15rem);
+        font-weight: 600;
+      }
+      .consumer-services-preview .vs-head p {
+        max-width: 460px;
+        justify-self: end;
+        margin: 0;
+        color: #5b2635;
+      }
+      .consumer-services-preview .vs-panel {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--consumer-edge);
+        padding: 22px;
+        background: #061426;
+        box-shadow: 0 22px 50px rgba(6, 20, 38, 0.18);
+      }
+      .consumer-services-preview .vs-panel::before {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          560px 300px at 100% 0%,
+          rgba(122, 18, 48, 0.55),
+          transparent 62%
+        );
+        content: "";
+        pointer-events: none;
+      }
+      .consumer-services-preview .vs-list {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .consumer-services-preview .vr {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        overflow: hidden;
+        grid-template-columns: 60px minmax(0, 1fr);
+        align-items: center;
+        gap: 18px;
+        min-height: 128px;
+        border: 1px solid rgba(245, 219, 226, 0.14);
+        border-radius: 16px;
+        padding: 16px 92px 16px 16px;
+        background: rgba(255, 255, 255, 0.04);
+        color: #fff;
+        opacity: 0;
+        transform: translateY(12px);
+        animation: consumer-card-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)
+          forwards;
+        animation-delay: calc(var(--card-index, 0) * 0.07s);
+        transition:
+          background 0.3s,
+          border-color 0.3s,
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      @keyframes consumer-card-in {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .consumer-services-preview .vr:nth-child(1) {
+        --card-index: 0;
+      }
+      .consumer-services-preview .vr:nth-child(2) {
+        --card-index: 1;
+      }
+      .consumer-services-preview .vr:nth-child(3) {
+        --card-index: 2;
+      }
+      .consumer-services-preview .vr:nth-child(4) {
+        --card-index: 3;
+      }
+      .consumer-services-preview .vr:nth-child(5) {
+        --card-index: 4;
+      }
+      .consumer-services-preview .vr:nth-child(6) {
+        --card-index: 5;
+      }
+      .consumer-services-preview .vr:hover {
+        transform: translateY(-3px);
+        border-color: #7a1230;
+        background: #7a1230;
+        box-shadow: 0 16px 30px rgba(0, 0, 0, 0.35);
+      }
+      .consumer-services-preview .vr > * {
+        position: relative;
+        z-index: 2;
+      }
+      .consumer-services-preview .vi {
+        display: grid;
+        width: 60px;
+        height: 60px;
+        place-items: center;
+        border-radius: 14px;
+        background: rgba(245, 219, 226, 0.12);
+        color: #ff8296;
+        transition: background 0.3s, color 0.3s;
+      }
+      .consumer-services-preview .vi svg {
+        width: 28px;
+        height: 28px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .consumer-services-preview .vr:hover .vi {
+        background: #fff;
+        color: #7a1230;
+      }
+      .consumer-services-preview .vb h3 {
+        margin: 0 0 6px;
+        color: #fff;
+        font-size: 0.98rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+      .consumer-services-preview .vb p {
+        margin: 0;
+        color: #f5dbe2;
+        font-size: 14.5px;
+        line-height: 1.45;
+      }
+      .consumer-services-preview .vs-note {
+        margin: 18px 0 0;
+        color: #5b2635;
+        font-size: 13px;
+      }
+      .consumer-services-preview .vr::before,
+      .consumer-services-preview .vr::after {
+        position: absolute;
+        z-index: 1;
+        content: "";
+        pointer-events: none;
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .consumer-services-preview .vr:hover::before,
+      .consumer-services-preview .vr:hover::after {
+        transform: scale(1.12) rotate(6deg);
+      }
+      .consumer-services-preview .vr:nth-child(1)::after {
+        top: -26px;
+        right: -26px;
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.3) 0 3px,
+          transparent 3px 9px
+        );
+      }
+      .consumer-services-preview .vr:nth-child(2)::after {
+        right: -40px;
+        bottom: -40px;
+        width: 130px;
+        height: 130px;
+        border: 2px solid rgba(255, 130, 150, 0.45);
+        border-radius: 50%;
+      }
+      .consumer-services-preview .vr:nth-child(2)::before {
+        right: -12px;
+        bottom: -12px;
+        width: 74px;
+        height: 74px;
+        border: 2px solid rgba(255, 130, 150, 0.35);
+        border-radius: 50%;
+      }
+      .consumer-services-preview .vr:nth-child(3)::after {
+        right: 0;
+        bottom: 0;
+        width: 86px;
+        height: 86px;
+        border-radius: 86px 0 0;
+        background: linear-gradient(
+          135deg,
+          rgba(201, 24, 57, 0.75),
+          rgba(122, 18, 48, 0.2)
+        );
+      }
+      .consumer-services-preview .vr:nth-child(4)::after {
+        top: 14px;
+        right: 16px;
+        width: 70px;
+        height: 56px;
+        background: radial-gradient(
+            rgba(255, 255, 255, 0.4) 1.6px,
+            transparent 2px
+          )
+          0 0 / 12px 12px;
+      }
+      .consumer-services-preview .vr:nth-child(5)::after {
+        top: 0;
+        right: -10px;
+        bottom: 0;
+        width: 80px;
+        background: repeating-linear-gradient(
+          115deg,
+          rgba(255, 130, 150, 0.28) 0 6px,
+          transparent 6px 18px
+        );
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%);
+        mask-image: linear-gradient(90deg, transparent, #000 60%);
+      }
+      .consumer-services-preview .vr:nth-child(6)::after {
+        top: 0;
+        right: 0;
+        width: 78px;
+        height: 78px;
+        background: linear-gradient(
+          225deg,
+          rgba(255, 255, 255, 0.22),
+          rgba(255, 255, 255, 0.04)
+        );
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+      }
+      .consumer-services-preview .vr:nth-child(6)::before {
+        top: 0;
+        right: 0;
+        width: 44px;
+        height: 44px;
+        background: rgba(201, 24, 57, 0.7);
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+      }
+      .consumer-services-preview .vr:nth-child(1) .vi {
+        border-radius: 50%;
+      }
+      .consumer-services-preview .vr:nth-child(3) .vi {
+        border-radius: 22px 6px 22px 6px;
+      }
+      .consumer-services-preview .vr:nth-child(4) .vi {
+        clip-path: polygon(
+          30% 0,
+          70% 0,
+          100% 30%,
+          100% 70%,
+          70% 100%,
+          30% 100%,
+          0 70%,
+          0 30%
+        );
+      }
+      .consumer-services-preview .vr:nth-child(5) .vi {
+        border-radius: 6px 22px 6px 22px;
+      }
+      .consumer-services-preview .vr:nth-child(6) .vi {
+        border-radius: 50% 50% 14px 50%;
+      }
+      @media (max-width: 1020px) {
+        .consumer-services-preview {
+          --consumer-edge: 20px;
+        }
+        .consumer-services-preview .shell {
+          width: min(calc(100% - 32px), 1240px);
+        }
+        .consumer-services-preview .vs-head {
+          grid-template-columns: 1fr;
+        }
+        .consumer-services-preview .vs-head p {
+          justify-self: start;
+        }
+        .consumer-services-preview .vs-list {
+          grid-template-columns: 1fr;
+        }
+        .consumer-services-preview .vs-panel {
+          padding: 14px;
+        }
+      }
+      @media (max-width: 560px) {
+        .consumer-services-preview .vr {
+          grid-template-columns: 48px minmax(0, 1fr);
+          gap: 14px;
+          min-height: 0;
+          padding-right: 70px;
+        }
+        .consumer-services-preview .vi {
+          width: 48px;
+          height: 48px;
+        }
+        .consumer-services-preview .vi svg {
+          width: 24px;
+          height: 24px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .consumer-services-preview .vr,
+        .consumer-services-preview .vr::before,
+        .consumer-services-preview .vr::after {
+          transition: none;
+        }
+        .consumer-services-preview .vr {
+          opacity: 1;
+          transform: none;
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">
@@ -9359,13 +9706,17 @@
           </div>
           <a href="b2c.html" aria-current="page">B2C Data</a>
           <div class="dd">
+            <a class="navbtn" href="data-management.html"
+              >Data management services</a
+            >
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Data management services menu"
               aria-expanded="false"
               aria-controls="menu-data-management"
             >
-              Data management services<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -9577,212 +9928,121 @@
         </div>
       </section>
 
-      <section class="svc-sec" id="services">
+      <section class="consumer-services-preview" id="services">
         <div class="shell">
-          <div class="svc-head rv">
+          <div class="vs-head">
             <h2>Explore consumer data services</h2>
             <p>
-              Choose a criterion to see the services inside it, from audience
-              attributes to interest areas and delivery.
+              Consumer audiences organised by industry, each built around the
+              attributes that matter to its campaigns.
             </p>
           </div>
-          <div class="svc rv" id="svc">
-            <aside class="rail">
-              <div
-                class="idx"
-                role="tablist"
-                aria-label="B2C services"
-                id="idx"
-              ></div>
-            </aside>
-            <div class="pageb">
-              <div class="pb-top">
-                <h3 id="pb-t"></h3>
-                <p id="pb-p"></p>
-              </div>
-              <div class="mos" id="mos" aria-live="polite"></div>
-              <p class="pb-note">
-                Examples are illustrative. Final criteria, available fields and
-                delivery format are agreed during project scoping.
-              </p>
-            </div>
+          <div class="vs-panel">
+            <ul class="vs-list">
+              <li class="vr">
+                <span class="vi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 11l9-7 9 7" />
+                    <path d="M6 10v10h12V10" />
+                  </svg>
+                </span>
+                <span class="vb">
+                  <h3>Real Estate</h3>
+                  <p>
+                    Homeowners, recent movers and mortgage-active households,
+                    by property type, equity and life moment.
+                  </p>
+                </span>
+              </li>
+              <li class="vr">
+                <span class="vi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M5 16l1.6-5.2A2 2 0 0 1 8.5 9.4h7a2 2 0 0 1 1.9 1.4L19 16"
+                    />
+                    <path d="M3.5 16h17v3h-17z" />
+                    <path d="M7 19v1.5M17 19v1.5" />
+                  </svg>
+                </span>
+                <span class="vb">
+                  <h3>Automotive</h3>
+                  <p>
+                    Vehicle owners and in-market buyers, by make, model year,
+                    ownership cycle and purchase intent.
+                  </p>
+                </span>
+              </li>
+              <li class="vr">
+                <span class="vi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"
+                    />
+                    <path d="M12 9v5M9.5 11.5h5" />
+                  </svg>
+                </span>
+                <span class="vb">
+                  <h3>Healthcare &amp; Wellness</h3>
+                  <p>
+                    Wellness, fitness and senior-care audiences built on
+                    interest-level attributes.
+                  </p>
+                </span>
+              </li>
+              <li class="vr">
+                <span class="vi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 10l9-6 9 6" />
+                    <path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18" />
+                  </svg>
+                </span>
+                <span class="vb">
+                  <h3>Financial Services</h3>
+                  <p>
+                    Banking, credit, investment and insurance audiences by
+                    interest and life stage.
+                  </p>
+                </span>
+              </li>
+              <li class="vr">
+                <span class="vi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 8h14l-1 12H6z" />
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                  </svg>
+                </span>
+                <span class="vb">
+                  <h3>Retail &amp; Shopping</h3>
+                  <p>
+                    Category affinity and seasonal shoppers for promotions and
+                    product launches.
+                  </p>
+                </span>
+              </li>
+              <li class="vr">
+                <span class="vi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 4L3 11l7 2.5L12.5 21z" />
+                    <path d="M10 13.5L21 4" />
+                  </svg>
+                </span>
+                <span class="vb">
+                  <h3>Travel &amp; Leisure</h3>
+                  <p>
+                    Frequent travellers and leisure seekers by trip type and
+                    destination interest.
+                  </p>
+                </span>
+              </li>
+            </ul>
           </div>
+          <p class="vs-note">
+            Examples are illustrative. Final criteria, available fields and
+            delivery format are agreed during project scoping.
+          </p>
         </div>
       </section>
-      <script>
-        (function () {
-          const ic = {
-            u: '<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/>',
-            h: '<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/>',
-            l: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
-            s: '<path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 15.9 6.9 18.2l1.2-5.6L4 8.8l5.6-.6z"/>',
-            g: '<rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/>',
-            d: '<path d="M4 7h16M4 12h16M4 17h10"/>',
-          };
-          const OTHER = [
-            "Other criteria",
-            "Further selects can be agreed during scoping.",
-          ];
-          const D = [
-            {
-              t: "Demographics",
-              sub: "The individual profile behind the campaign. Define who the audience is.",
-              ic: ic.u,
-              more: 1,
-              s: [
-                ["Age range", "Target the life stage your offer suits."],
-                ["Gender", "Shape messaging by gender where relevant."],
-                ["Income band", "Match offers to household spending power."],
-                ["Education", "Reach audiences by education level."],
-                ["Marital status", "Single, married and other situations."],
-              ],
-            },
-            {
-              t: "Household",
-              sub: "Household context and property profile. Target by the home and the people in it.",
-              ic: ic.h,
-              more: 1,
-              s: [
-                ["Homeownership", "Owners and renters as separate audiences."],
-                [
-                  "Dwelling type",
-                  "Houses, apartments and other property types.",
-                ],
-                ["Home value", "Segment by property value band."],
-                [
-                  "Household composition",
-                  "Single, couple and family households.",
-                ],
-                ["Children", "Households with or without children."],
-              ],
-            },
-            {
-              t: "Life moments",
-              sub: "Timely changes and decisions. Reach consumers when circumstances shift.",
-              ic: ic.l,
-              more: 1,
-              s: [
-                ["New movers", "Households that have recently relocated."],
-                ["New homeowners", "Recent buyers setting up a home."],
-                ["New parents", "Households welcoming a child."],
-                ["Recent graduates", "Early-career consumers."],
-                ["Retirees", "Consumers entering retirement."],
-              ],
-            },
-            {
-              t: "Interests & lifestyle",
-              sub: "Relevant interests and activities. Align the offer with what consumers care about.",
-              ic: ic.s,
-              more: 1,
-              s: [
-                ["Travel", "Consumers with an interest in travel."],
-                ["Home improvement", "Renovation and home-project interest."],
-                ["Fitness", "Health, sport and active lifestyles."],
-                ["Pets", "Pet-owning households."],
-                [
-                  "Shopping preferences",
-                  "Category and seasonal shopping interest.",
-                ],
-              ],
-            },
-            {
-              t: "Consumer interest areas",
-              sub: "Campaign themes that give an audience a clear market focus.",
-              ic: ic.g,
-              s: [
-                [
-                  "Real estate & homeowners",
-                  "Home improvement, insurance, solar and mortgage campaigns.",
-                ],
-                [
-                  "Automotive",
-                  "Vehicle ownership, service and upgrade campaigns.",
-                ],
-                [
-                  "Financial services",
-                  "Banking, insurance, investment and credit campaigns.",
-                ],
-                [
-                  "Healthcare & wellness",
-                  "Fitness, wellness, senior care and health services.",
-                ],
-                [
-                  "Retail & shopping",
-                  "Category affinity, seasonal and promotional campaigns.",
-                ],
-                [
-                  "Travel & leisure",
-                  "Destinations, hospitality, experiences and travel products.",
-                ],
-              ],
-            },
-            {
-              t: "Delivery & custom builds",
-              sub: "How an audience is scoped, shaped and handed over.",
-              ic: ic.d,
-              s: [
-                [
-                  "Custom audience scoping",
-                  "Agree criteria, geography and volume with us.",
-                ],
-                [
-                  "Custom field selection",
-                  "Fields and field order agreed up front.",
-                ],
-                ["File delivery", "XLSX, CSV or TXT, ready for your team."],
-              ],
-            },
-          ];
-          const idx = document.getElementById("idx"),
-            mos = document.getElementById("mos"),
-            pt = document.getElementById("pb-t"),
-            pp = document.getElementById("pb-p"),
-            top_ = document.querySelector(".pb-top");
-          const E = (x) => x.replace("&", "&amp;");
-          idx.innerHTML = D.map(
-            (f, i) =>
-              `<button role="tab" aria-selected="${i === 0}" data-k="${i}"><span class="th"><svg viewBox="0 0 24 24">${f.ic}</svg></span><span class="tt">${E(f.t)}</span><span class="nb">0${i + 1}</span></button>`,
-          ).join("");
-          const bt = idx.querySelectorAll("button");
-          let cur = 0;
-          function show(k) {
-            cur = k;
-            const f = D[k];
-            bt.forEach((b, i) => b.setAttribute("aria-selected", i === k));
-            const list = f.more ? f.s.concat([OTHER]) : f.s;
-            mos.className = "mos m" + list.length;
-            mos.innerHTML = list
-              .map(
-                (x, i) =>
-                  `<div class="tile${f.more && i === list.length - 1 ? " dash" : ""}" style="--i:${i}"><span class="ti"><svg viewBox="0 0 24 24">${f.ic}</svg></span><div class="tx"><b>${E(x[0])}</b><p>${x[1]}</p></div></div>`,
-              )
-              .join("");
-            pt.textContent = f.t;
-            pp.textContent = f.sub;
-            top_.classList.remove("sw");
-            void top_.offsetWidth;
-            top_.classList.add("sw");
-          }
-          bt.forEach((b) => {
-            b.addEventListener("click", () => show(+b.dataset.k));
-            b.addEventListener("keydown", (e) => {
-              const d =
-                e.key === "ArrowDown" || e.key === "ArrowRight"
-                  ? 1
-                  : e.key === "ArrowUp" || e.key === "ArrowLeft"
-                    ? -1
-                    : 0;
-              if (d) {
-                e.preventDefault();
-                const n = bt[(cur + d + D.length) % D.length];
-                n.focus();
-                n.click();
-              }
-            });
-          });
-          show(0);
-        })();
-      </script>
+
       <section class="how" id="how">
         <div class="shell">
           <div class="how-head rv">
@@ -10435,8 +10695,8 @@
         <div class="footer-column">
           <strong>Services</strong><a href="index.html#services">B2B Data</a
           ><a href="b2c.html">B2C Data</a
-          ><a href="index.html#services">Data management</a
-          ><a href="index.html#services">Data reseller services</a>
+          ><a href="data-management.html#top">Data management</a
+          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
         </div>
         <div class="footer-column">
           <strong>Company</strong
@@ -10595,7 +10855,7 @@
           .filter((element) => !element.hidden)
           .map((element) => ({
             element,
-            button: element.querySelector(".navbtn"),
+            button: element.querySelector("button.navbtn"),
             menu: element.querySelector(".dd-menu"),
           }))
           .filter(({ button, menu }) => button && menu);
