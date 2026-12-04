@@ -1720,6 +1720,13 @@
         height: 10px;
         flex: none;
       }
+      .navbtn-toggle {
+        width: 26px;
+        height: 26px;
+        justify-content: center;
+        margin-left: -2px;
+        border-radius: 4px;
+      }
       .navbtn[aria-expanded="true"] .navchev {
         transform: rotate(180deg);
       }
@@ -6275,13 +6282,17 @@
           </div>
           <a href="b2c.html">B2C Data</a>
           <div class="dd">
+            <a class="navbtn" href="data-management.html"
+              >Data management services</a
+            >
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Data management services menu"
               aria-expanded="false"
               aria-controls="menu-data-management"
             >
-              Data management services<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -7140,8 +7151,8 @@
           <strong>Services</strong
           ><a href="esalesdata-landing.html#services">B2B Data</a
           ><a href="b2c.html">B2C Data</a
-          ><a href="esalesdata-landing.html#services">Data management</a
-          ><a href="esalesdata-landing.html#services">Data reseller services</a>
+          ><a href="data-management.html#top">Data management</a
+          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
         </div>
         <div class="footer-column">
           <strong>Company</strong
@@ -8999,7 +9010,7 @@
           .filter((element) => !element.hidden)
           .map((element) => ({
             element,
-            button: element.querySelector(".navbtn"),
+            button: element.querySelector("button.navbtn"),
             menu: element.querySelector(".dd-menu"),
           }))
           .filter(({ button, menu }) => button && menu);
