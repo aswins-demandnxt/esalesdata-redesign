@@ -120,10 +120,11 @@ function setHub(f){
  document.getElementById('hN2').textContent=b;document.getElementById('hN2').setAttribute('y',415);
  
 }
-function show(i){
+function show(i,revealCard){
  var f=flat[i];cur=i;
  nodes.forEach(function(n,j){n.classList.toggle('on',j===i)});
  R.forEach(function(g,k){g.band.classList.toggle('on',k===f.k)});
+ if(revealCard===false){setHub(f);hk=f.k;return}
  if(still||!root.classList.contains('in')){setCard(i);setHub(f);hk=f.k;return}
  card.classList.remove('v');if(f.k!==hk)hub.classList.add('sw');setTimeout(function(){setCard(i);if(f.k!==hk){setHub(f);hk=f.k;hub.classList.remove('sw')}},180);
 }
@@ -133,16 +134,16 @@ function setCard(i){var f=flat[i];
 function placeCard(){if(shown<0||px[shown]===undefined)return;var x=px[shown],y=py[shown],r=x<340,cx=r?x+42:x-42-cw,cy=Math.max(6,Math.min(514-cH,y-cH/2)),p=Math.max(20,Math.min(cH-20,y-cy));
  card.setAttribute('transform','translate('+cx.toFixed(1)+' '+cy.toFixed(1)+')');
  }
-function go(i){if(i!==cur)show(i)}
+function go(i){if(i!==cur||shown!==i)show(i)}
 var t=0,last=0;
 function frame(ms){
  var dt=last?(ms-last)/1000:0;last=ms;if(!hold&&!still)t+=dt;
  flat.forEach(function(f,j){var g=R[f.k],a=(g.a0+f.i*(g.a1-g.a0)/(g.items.length-1)+Math.sin(t*.5+j*1.7)*2.5)*Math.PI/180;
   px[j]=410+g.r*Math.cos(a);py[j]=400+g.r*Math.sin(a);nodes[j].setAttribute('transform','translate('+(410+g.r*Math.cos(a)).toFixed(1)+' '+(400+g.r*Math.sin(a)).toFixed(1)+')')});
  placeCard();if(!still)requestAnimationFrame(frame)}
-show(0);requestAnimationFrame(frame);
-function start(){root.classList.add('in');if(still)return;setTimeout(function(){setInterval(function(){if(!hold&&!document.hidden)go((cur+1)%flat.length)},2800)},2000)}
-if(still||!('IntersectionObserver' in window)){root.classList.add('in');if(!still)start()}
+show(0,false);requestAnimationFrame(frame);
+function start(){root.classList.add('in');setTimeout(function(){if(cur===0&&shown<0)setCard(0)},1350);if(still)return;setTimeout(function(){setInterval(function(){if(!hold&&!document.hidden)go((cur+1)%flat.length)},2800)},2000)}
+if(still||!('IntersectionObserver' in window)){root.classList.add('in');if(still)setCard(0);else start()}
 else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){start();io.disconnect()}},{threshold:.35});io.observe(root)}
 })();
 </script></body></html>
