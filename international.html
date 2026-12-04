@@ -2316,16 +2316,13 @@
         border-radius: 50%;
         background: #fff;
         box-shadow: 0 0 0 1px #d8dee7, 0 8px 18px rgba(6, 20, 38, 0.14);
-        transition: transform 0.3s;
+        transition: box-shadow 0.3s, transform 0.4s;
       }
-      .gr-ic svg {
-        width: 27px;
-        height: 27px;
-        fill: none;
-        stroke: #7a1230;
-        stroke-width: 1.6;
-        stroke-linecap: round;
-        stroke-linejoin: round;
+      .gr-ic img {
+        display: block;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
       }
       .gr-row:hover .gr-ic {
         transform: scale(1.05);
@@ -2358,6 +2355,7 @@
         font-style: normal;
         font-weight: 600;
         line-height: 1;
+        transition: background 0.3s, color 0.3s, border-color 0.3s;
       }
       .gr-row[aria-selected="true"] {
         background: #7a1230;
@@ -2628,6 +2626,9 @@
         }
         .gr-wrap {
           --gw: min(340px, 62vw);
+        }
+        .gr-globe {
+          padding: 0 12px;
         }
         .gr-info {
           margin: 0 12px 14px;
@@ -3521,12 +3522,7 @@
                 data-k="as"
               >
                 <span class="gr-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" />
-                    <path
-                      d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"
-                    />
-                  </svg>
+                  <img src="assets/regions/asia.png" alt="" />
                 </span>
                 <span class="gr-body">
                   <span class="gr-nm">Asia</span>
@@ -3550,9 +3546,7 @@
                 data-k="af"
               >
                 <span class="gr-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 2.5 18 7l-1 6-4 2-1 6-4-4-1-6-3-3 3-4z" />
-                  </svg>
+                  <img src="assets/regions/africa.png" alt="" />
                 </span>
                 <span class="gr-body">
                   <span class="gr-nm">Africa</span>
@@ -3576,9 +3570,7 @@
                 data-k="na"
               >
                 <span class="gr-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M3 5h18M3 10h18M3 15h18M3 20h18M7 3v18M12 3v18M17 3v18" />
-                  </svg>
+                  <img src="assets/regions/north-america.png" alt="" />
                 </span>
                 <span class="gr-body">
                   <span class="gr-nm">North America</span>
@@ -3596,9 +3588,7 @@
                 data-k="la"
               >
                 <span class="gr-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M8 3h8l2 5-3 2 2 4-4 7-3-5-1-5-3-3z" />
-                  </svg>
+                  <img src="assets/regions/latin-america.png" alt="" />
                 </span>
                 <span class="gr-body">
                   <span class="gr-nm">Latin America</span>
@@ -3621,10 +3611,7 @@
                 data-k="oc"
               >
                 <span class="gr-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12 3c4 0 7 3 7 7 0 5-7 11-7 11S5 15 5 10c0-4 3-7 7-7z" />
-                    <circle cx="12" cy="10" r="2" />
-                  </svg>
+                  <img src="assets/regions/oceania.png" alt="" />
                 </span>
                 <span class="gr-body">
                   <span class="gr-nm">Oceania</span>
@@ -3646,10 +3633,7 @@
                 data-k="eu"
               >
                 <span class="gr-ic" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9" />
-                    <path d="m12 3 2 6 6 3-6 3-2 6-2-6-6-3 6-3z" />
-                  </svg>
+                  <img src="assets/regions/europe.png" alt="" />
                 </span>
                 <span class="gr-body">
                   <span class="gr-nm">Europe</span>
