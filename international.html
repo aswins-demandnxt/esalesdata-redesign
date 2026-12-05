@@ -1477,8 +1477,10 @@
       }
 
       .footer {
+        isolation: isolate;
+        overflow: hidden;
         padding-block: 62px 30px;
-        background: #f3f5f8;
+        background: var(--paper);
       }
       .footer-grid {
         display: grid;
@@ -1511,6 +1513,18 @@
         display: block;
         margin-block: 8px;
       }
+      .brand-e {
+        color: var(--green);
+      }
+      .brand-sales {
+        color: var(--ink);
+      }
+      .brand-data {
+        color: var(--muted);
+      }
+      .footer-mark {
+        display: none;
+      }
       .footer-bottom {
         display: flex;
         flex-wrap: wrap;
@@ -1527,6 +1541,7 @@
         gap: 10px 22px;
       }
       .footer-bottom {
+        position: relative;
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
@@ -1544,6 +1559,30 @@
         color: #9ca9bb;
         content: "|";
         pointer-events: none;
+      }
+      @media (min-width: 720px) {
+        .footer-mark {
+          position: absolute;
+          z-index: -1;
+          bottom: -35px;
+          left: 50%;
+          transform: translateX(-50%);
+          display: block;
+          -webkit-mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 100%);
+          mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 100%);
+          font-size: min(14.5vw, 12rem);
+          font-weight: 700;
+          letter-spacing: -0.045em;
+          line-height: 1;
+          white-space: nowrap;
+          user-select: none;
+          pointer-events: none;
+        }
+        .footer-mark .brand-e,
+        .footer-mark .brand-sales,
+        .footer-mark .brand-data {
+          opacity: 0.58;
+        }
       }
       @media (max-width: 820px) {
         .footer-bottom {
@@ -3169,12 +3208,15 @@
       }
 
       .country-coverage {
-        max-width: 1352px;
-        margin: 0 auto;
+        width: 100%;
+        max-width: none;
+        margin: 0;
         padding: clamp(40px, 6vw, 72px) clamp(20px, 4.7vw, 63px) 56px;
       }
 
       .country-coverage__head {
+        max-width: var(--page);
+        margin-inline: auto;
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
@@ -3200,6 +3242,8 @@
 
       /* Region tabs, joined to the panel below */
       .coverage-card {
+        max-width: var(--page);
+        margin-inline: auto;
         filter: drop-shadow(0 16px 26px rgba(11, 20, 38, 0.1));
       }
       .coverage-tabs {
@@ -4764,7 +4808,10 @@
     <footer class="footer">
       <div class="footer-grid shell">
         <div class="footer-brand">
-          <a class="wordmark" href="#top">eSalesData</a>
+          <a class="wordmark" href="#top"
+            ><span class="brand-e">e</span><span class="brand-sales">Sales</span
+            ><span class="brand-data">Data</span></a
+          >
           <p>B2B contact data and data appending since 2008.</p>
           <address class="footer-contact">
             <strong>Contact</strong>
@@ -4804,6 +4851,10 @@
           >
           <a href="https://www.esalesdata.com/opt-out-request/">Opt-out</a>
           <a href="https://www.esalesdata.com/disclaimer/">Disclaimer</a>
+        </div>
+        <div class="footer-mark" aria-hidden="true">
+          <span class="brand-e">e</span><span class="brand-sales">Sales</span
+          ><span class="brand-data">Data</span>
         </div>
       </div>
     </footer>
