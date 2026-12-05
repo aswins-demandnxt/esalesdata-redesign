@@ -298,7 +298,7 @@
         max-width: 540px;
         margin-bottom: 36px;
         color: #f5dbe2;
-        font-size: clamp(1.05rem, 2vw, 1.25rem);
+        font-size: clamp(1.05rem, 2vw, 1.15rem);
       }
       .hero-actions {
         display: flex;
@@ -347,18 +347,61 @@
         gap: 14px;
         margin: 0;
       }
+      .hero-stats > div {
+        position: relative;
+        isolation: isolate;
+        min-width: 0;
+        transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .hero-stats > div::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -9px;
+        width: min(84px, 72%);
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--green), #d65b79);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 380ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
       .hero-stats dt {
+        font-family: "Familjen Grotesk", Arial, sans-serif;
         font-size: clamp(1.8rem, 7vw, 2.9rem);
         font-weight: 700;
         letter-spacing: -0.045em;
         line-height: 1;
         font-variant-numeric: tabular-nums;
+        transform-origin: left center;
+        transition:
+          color 220ms ease,
+          transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
       .hero-stats dd {
         margin: 8px 0 0;
         color: var(--muted);
         font-size: 15px;
         line-height: 1.35;
+        transition:
+          color 220ms ease,
+          transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      @media (hover: hover) and (pointer: fine) {
+        .hero-stats > div:hover {
+          transform: translateY(-5px);
+        }
+        .hero-stats > div:hover::after {
+          transform: scaleX(1);
+        }
+        .hero-stats > div:hover dt {
+          color: var(--green);
+          transform: translateY(-2px) scale(1.045);
+        }
+        .hero-stats > div:hover dd {
+          color: var(--ink);
+          transform: translateX(4px);
+        }
       }
       .verify {
         display: block;
@@ -1575,6 +1618,7 @@
         .hero-stage {
           height: clamp(620px, calc(100svh - 124px), 740px);
           min-height: 0;
+          border-bottom-right-radius: 0;
         }
         .hero-copy {
           max-width: 62%;
@@ -1767,16 +1811,26 @@
           scroll-behavior: auto;
         }
         .process-card,
+        .hero-stats > div,
+        .hero-stats > div::after,
+        .hero-stats dt,
+        .hero-stats dd,
         .service-card-management .service-category-panel .service-types li {
           transition: none;
         }
         .process-card:hover,
         .process-card:focus-within,
+        .hero-stats > div:hover,
+        .hero-stats > div:hover dt,
+        .hero-stats > div:hover dd,
         .service-card-management
           .service-category-panel
           .service-types
           li:hover {
           transform: none;
+        }
+        .hero-stats > div:hover::after {
+          transform: scaleX(1);
         }
         .service-category-visual *,
         .service-category-visual svg {
@@ -2054,7 +2108,7 @@
       }
       .dd-menu.b2b-menu {
         grid-template-columns: 210px minmax(0, 1fr);
-        width: min(940px, calc(100vw - 32px));
+        width: min(800px, calc(100vw - 32px));
         gap: 12px;
         padding: 12px;
       }
@@ -2113,6 +2167,29 @@
         padding: 0;
         list-style: none;
       }
+      #b2b-panel-industries ul {
+        grid-template-columns: repeat(2, minmax(0, 250px));
+        justify-content: start;
+        gap: 4px 16px;
+      }
+      .dd-menu .b2b-panel-cta {
+        width: fit-content;
+        margin-right: 0;
+        border: 1px solid var(--green);
+        padding: 10px 14px;
+        background: var(--green);
+        color: var(--white);
+        text-decoration: none;
+      }
+      .b2b-panel-cta .menu-icon {
+        order: 2;
+      }
+      .dd-menu .b2b-panel-cta:hover,
+      .dd-menu .b2b-panel-cta:focus-visible {
+        background: #5e0e25;
+        color: var(--white);
+        text-decoration: none;
+      }
       @media (max-width: 719px) {
         .dd-menu.b2b-menu {
           grid-template-columns: minmax(0, 1fr);
@@ -2131,6 +2208,10 @@
         }
         .b2b-panel ul {
           grid-template-columns: minmax(0, 1fr);
+        }
+        #b2b-panel-industries ul {
+          grid-template-columns: minmax(0, 1fr);
+          width: 100%;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -2334,39 +2415,32 @@
                     <a href="it-industry.html">Information Technology</a>
                   </li>
                   <li>
-                    <a href="industries.html#banking-finance"
-                      >Financial Services</a
-                    >
+                    <a href="industries.html#banking-finance">Banking</a>
                   </li>
+                  <li>
+                    <a href="industries.html#insurance">Insurance</a>
+                  </li>
+                  <li><a href="industries.html#real-estate">Real Estate</a></li>
                   <li>
                     <a href="industries.html#manufacturing">Manufacturing</a>
                   </li>
+                  <li>
+                    <a href="industries.html#construction">Construction</a>
+                  </li>
+                  <li><a href="industries.html#retail">Retail</a></li>
+                  <li>
+                    <a href="industries.html#oil-gas">Oil and Gas</a>
+                  </li>
                   <li><a href="industries.html#education">Education</a></li>
+                  <li><a href="industries.html#automotive">Automotive</a></li>
+                  <li><a href="industries.html#logistics">Logistics</a></li>
                   <li>
-                    <a href="industries.html#retail">Retail &amp; E-commerce</a>
-                  </li>
-                  <li>
-                    <a href="industries.html#telecom">Telecommunications</a>
-                  </li>
-                  <li>
-                    <a href="industries.html#construction"
-                      >Construction &amp; Engineering</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="industries.html#industry-index"
+                      >View all industry lists</a
                     >
                   </li>
-                  <li>
-                    <a href="industries.html#professionals"
-                      >Professional Services</a
-                    >
-                  </li>
-                  <li>
-                    <a href="industries.html#logistics"
-                      >Transportation &amp; Logistics</a
-                    >
-                  </li>
-                  <li>
-                    <a href="industries.html#energy">Energy &amp; Utilities</a>
-                  </li>
-                  <li><a href="industries.html#real-estate">Real Estate</a></li>
                 </ul>
               </section>
               <section
@@ -2378,48 +2452,49 @@
               >
                 <ul>
                   <li>
+                    <a href="https://www.esalesdata.com/professionals/">CEO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CFO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CIO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CMO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CTO</a>
+                  </li>
+                  <li>
                     <a href="https://www.esalesdata.com/professionals/"
-                      >C-Level Executives</a
+                      >Business Owners</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/professionals/"
-                      >Business Leadership</a
+                      >Decision Makers</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/professionals/"
-                      >Finance &amp; Accounting</a
+                      >IT Decision Makers</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >HR &amp; Recruitment</a
-                    >
+                    <a href="https://www.esalesdata.com/professionals/">HR Managers</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Marketing &amp; Commercial</a
-                    >
+                    <a href="https://www.esalesdata.com/professionals/">Accountants</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Legal Professionals</a
-                    >
+                    <a href="https://www.esalesdata.com/professionals/">Attorneys</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >IT &amp; Engineering</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Construction &amp; Real Estate Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Education Professionals</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="https://www.esalesdata.com/professionals/"
+                      >View all professional lists</a
                     >
                   </li>
                 </ul>
@@ -2433,53 +2508,51 @@
               >
                 <ul>
                   <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Physicians</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Doctors</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Nurses</a>
+                  </li>
+                  <li>
                     <a href="https://www.esalesdata.com/healthcare/"
-                      >Physicians &amp; Medical Specialists</a
+                      >Registered Nurses</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/healthcare/"
-                      >Nursing Professionals</a
+                      >Nurse Practitioners</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Hospitals</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Pharmacists</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Dentists</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Surgeons</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Chiropractors</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/healthcare/"
-                      >Dental Professionals</a
+                      >Physical Therapists</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Allied Healthcare Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Healthcare Executives &amp; Administration</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Surgeons &amp; Surgical Specialists</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Mental Health Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Hospitals &amp; Healthcare Facilities</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Pharmacy Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Pharmaceuticals &amp; Medical Devices</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="https://www.esalesdata.com/healthcare/"
+                      >View all healthcare lists</a
                     >
                   </li>
                 </ul>
@@ -2493,53 +2566,47 @@
               >
                 <ul>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >ERP Software</a
-                    >
+                    <a href="https://www.esalesdata.com/technology/">Salesforce</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">AWS</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">SAP</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">Oracle</a>
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/technology/"
-                      >Accounting Software</a
+                      >Microsoft Dynamics 365</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >CRM Software</a
-                    >
+                    <a href="https://www.esalesdata.com/technology/">NetSuite</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">HubSpot</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">Workday</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">ServiceNow</a>
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/technology/"
-                      >Customer Service &amp; IT Management</a
+                      >Cloud Computing</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Communication &amp; Collaboration</a
-                    >
+                    <a href="https://www.esalesdata.com/technology/">Fortune 500</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >HRMS, HCM &amp; Payroll</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >E-commerce Platforms</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Cloud &amp; IT Infrastructure</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Database &amp; Business Intelligence</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Enterprise Technology &amp; Development</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="https://www.esalesdata.com/technology/"
+                      >View all technology lists</a
                     >
                   </li>
                 </ul>
@@ -3035,11 +3102,13 @@
 
           <div class="hero-copy reveal">
             <h1 style="font-weight: 600">
-              Custom B2B data and the services that keep it accurate
+              Custom B2B data and services built around your requirements
             </h1>
             <p class="hero-sub">
-              Tailored datasets and data services from one team. Define your
-              market, and we research, verify and deliver the file.
+              Get company and professional records based on your selected
+              industries, job roles, locations and business criteria. Every
+              project includes defined research requirements and data
+              verification.
             </p>
             <div class="hero-actions">
               <a class="button" href="#contact">Request a Consultation</a>
@@ -3082,8 +3151,8 @@
             <article class="service-card">
               <h3>B2B Data</h3>
               <p>
-                Reach decision-makers across sectors, roles, healthcare and
-                technology with targeted business data.
+                Find company and professional records by industry, business
+                role, location and technology usage.
               </p>
               <ul class="service-types">
                 <li>
@@ -3106,7 +3175,7 @@
                       /></svg></span
                   ><span
                     ><strong>Professionals</strong
-                    ><small>Lists by role and seniority.</small></span
+                    ><small>Contacts by role and seniority.</small></span
                   >
                 </li>
                 <li>
@@ -3117,7 +3186,10 @@
                       /></svg></span
                   ><span
                     ><strong>Healthcare</strong
-                    ><small>Clinicians and healthcare teams.</small></span
+                    ><small
+                      >Healthcare organizations and clinical
+                      professionals.</small
+                    ></span
                   >
                 </li>
                 <li>
@@ -3127,23 +3199,28 @@
                       <path d="M8 21h8m-4-4v4m-5-9 3-3 2 2 3-4" /></svg></span
                   ><span
                     ><strong>Technology</strong
-                    ><small>IT leaders, users and decision-makers.</small></span
+                    ><small>
+                      Companies and professionals by technology usage.</small
+                    ></span
                   >
                 </li>
               </ul>
-              <a class="text-link" href="#contact">Build a B2B contact list</a>
+              <a class="text-link" href="#contact">Build B2B list</a>
             </article>
             <article class="service-card">
               <h3>B2C Data</h3>
               <p>
-                Consumer audience data organized by demographic and geographic
-                criteria.
+                Consumer records classified by demographic attributes and
+                geographic coverage.
               </p>
-              <a class="text-link" href="#contact">Build a consumer audience</a>
+              <a class="text-link" href="b2c.html">Explore B2C data</a>
             </article>
             <article class="service-card service-card-management">
               <h3>Data management services</h3>
-              <p>Keep your data accurate, complete and ready for outreach.</p>
+              <p>
+                Maintain accurate and complete records across your existing
+                database.
+              </p>
               <div class="service-categories">
                 <section class="service-category">
                   <div class="service-category-heading">
@@ -3318,13 +3395,15 @@
                   </ul>
                 </section>
               </div>
-              <a class="text-link" href="data-management.html#find">Improve your data</a>
+              <a class="text-link" href="data-management.html"
+                >Explore data management</a
+              >
             </article>
             <article class="service-card service-card-reseller">
               <h3>Data reseller services</h3>
               <p>
-                Flexible data supply for agencies, platforms and resellers
-                serving their own markets.
+                Data supply for agencies, platforms and resellers with specific
+                market requirements.
               </p>
               <ul class="service-types">
                 <li>
@@ -3343,7 +3422,9 @@
                   >
                 </li>
               </ul>
-              <a class="text-link" href="#contact">Discuss reseller data</a>
+              <a class="text-link" href="data-management.html"
+                >Discuss reseller data</a
+              >
             </article>
           </div>
         </div>
@@ -3378,8 +3459,8 @@
               <article class="process-card">
                 <h3>Share your requirements</h3>
                 <p>
-                  Tell us what information you need, which industries or markets
-                  you want to cover and how you plan to use the data.
+                  Specify the industries, job roles, locations and data fields
+                  required for your project.
                 </p>
                 <div class="process-card-detail">
                   <span class="process-detail-label">What you can share</span>
@@ -3394,9 +3475,8 @@
               <article class="process-card">
                 <h3>Define the scope</h3>
                 <p>
-                  We review your requirements and work with you to establish the
-                  data scope, relevant selection criteria, available fields and
-                  delivery expectations.
+                  We review your criteria, confirm the required fields and
+                  prepare a sample for your evaluation.
                 </p>
                 <div class="process-card-detail">
                   <span class="process-detail-label">What we define</span>
@@ -3410,9 +3490,8 @@
               <article class="process-card">
                 <h3>Data preparation and review</h3>
                 <p>
-                  The data is prepared according to the agreed specifications,
-                  followed by applicable checks and reviews to improve its
-                  structure, consistency and completeness.
+                  Once the sample is approved, research begins. Records are
+                  checked against the agreed specifications.
                 </p>
                 <div class="process-card-detail">
                   <div class="process-audit">
@@ -3430,8 +3509,9 @@
               <article class="process-card">
                 <h3>Receive your data</h3>
                 <p>
-                  Receive the completed data in the agreed structure and file
-                  format, ready for your team's next steps.
+                  Receive the completed dataset in your preferred file format,
+                  with your assigned specialist available for further
+                  assistance.
                 </p>
                 <div class="process-card-detail">
                   <span class="process-detail-label">Delivery formats</span>
@@ -3445,7 +3525,7 @@
             </div>
           </div>
           <p class="section-end-link">
-            Not sure what to ask for?
+            Have a specific requirement?
             <a class="text-link" href="#contact">Request a Consultation</a>
           </p>
         </div>
@@ -3517,7 +3597,7 @@
                   <path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5" />
                 </svg>
               </div>
-              <h3>Criteria agreed upfront</h3>
+              <h3>Defined Criteria & Sample Approval</h3>
               <p>
                 Fields, selects and verification rules are set before research
                 begins. A free sample lets you check them before you commit.
@@ -3606,10 +3686,11 @@
       <section class="section contact" id="contact">
         <div class="contact-grid shell">
           <div class="contact-copy reveal">
-            <h2>Bring us the data problem your team keeps working around.</h2>
+            <h2>Tell Us What Data Your Business Needs</h2>
             <p>
-              Tell us the market you want to reach. We'll reply with a scoped
-              plan covering criteria, sources, fields and timeline.
+              Share your required industries, job roles, locations and data
+              fields. Our team will review your requirements and discuss the
+              next steps.
             </p>
             <div class="contact-details">
               <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
@@ -3673,7 +3754,6 @@
                   name="service"
                   aria-labelledby="service-label"
                 >
-                  <option>Tailored dataset</option>
                   <option>B2B Data</option>
                   <option>B2C Data</option>
                   <option>Data management services</option>
@@ -3739,8 +3819,11 @@
         </div>
         <div class="footer-column">
           <strong>Services</strong><a href="#services">B2B Data</a
-          ><a href="b2c.html">B2C Data</a><a href="data-management.html#top">Data management</a
-          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
+          ><a href="b2c.html">B2C Data</a
+          ><a href="data-management.html#top">Data management</a
+          ><a href="data-management.html#svc-reseller-supply"
+            >Data reseller services</a
+          >
         </div>
         <div class="footer-column">
           <strong>Company</strong
@@ -4265,6 +4348,12 @@
             '<path d="M6 3v5a4 4 0 0 0 8 0V3M4 3h4m4 0h4m-2 12a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="11" r="2"/>',
           nurse:
             '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M10 3h4m-2-2v4"/>',
+          doctor:
+            '<circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0M12 14v6m-3-3h6"/>',
+          registered:
+            '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v7m-3.5-3.5h7"/>',
+          spine:
+            '<path d="M12 3v18M9 5c0 1.5 1.3 2.5 3 2.5S15 6.5 15 5M9 10c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5M9 15c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5"/>',
           tooth:
             '<path d="M7 3c-3 1-4 5-2 9 1 2 1 8 4 9 2 0 1-5 3-5s1 5 3 5c3-1 3-7 4-9 2-4 1-8-2-9-2-1-3 1-5 1S9 2 7 3Z"/>',
           activity: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
@@ -4286,56 +4375,73 @@
           chart: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/>',
           database:
             '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 2 4 3 8 3s8-1 8-3V5M4 11v6c0 2 4 3 8 3s8-1 8-3v-6"/>',
+          shield:
+            '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+          home:
+            '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+          droplet:
+            '<path d="M12 2s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12Z"/><path d="M9 16c.7 1.3 1.7 2 3 2"/>',
+          car:
+            '<path d="m5 11 2-5h10l2 5"/><path d="M3 11h18v7H3zM6 18v2m12-2v2"/><circle cx="7" cy="14.5" r="1.5"/><circle cx="17" cy="14.5" r="1.5"/>',
+          arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
         };
         const sets = {
           "menu-company": ["users", "scale", "megaphone", "messages"],
           "b2b-panel-industries": [
+            "server",
             "landmark",
-            "building",
-            "leaf",
-            "truck",
-            "network",
+            "shield",
+            "home",
+            "factory",
+            "hardhat",
             "shopping",
-            "wheat",
+            "droplet",
             "graduation",
-            "bed",
-            "briefcase",
-            "flask",
+            "car",
+            "truck",
+            "arrow",
           ],
           "b2b-panel-professionals": [
             "crown",
-            "briefcase",
             "calculator",
-            "users",
+            "database",
             "megaphone",
-            "scale",
             "code",
-            "hardhat",
-            "graduation",
+            "briefcase",
+            "crown",
+            "server",
+            "users",
+            "calculator",
+            "scale",
+            "arrow",
           ],
           "b2b-panel-healthcare": [
             "stethoscope",
+            "doctor",
             "nurse",
-            "tooth",
-            "activity",
-            "building",
-            "scissors",
-            "brain",
+            "registered",
+            "stethoscope",
             "hospital",
             "pill",
-            "flask",
+            "tooth",
+            "scissors",
+            "spine",
+            "activity",
+            "arrow",
           ],
           "b2b-panel-technology": [
-            "server",
-            "calculator",
-            "database",
-            "headset",
-            "messages",
-            "users",
-            "shopping",
             "cloud",
-            "chart",
-            "code",
+            "cloud",
+            "database",
+            "database",
+            "network",
+            "server",
+            "network",
+            "users",
+            "headset",
+            "cloud",
+            "crown",
+            "arrow",
           ],
           "b2b-panel-international": [
             "leaf",
@@ -4372,7 +4478,11 @@
               icon.setAttribute("aria-hidden", "true");
               icon.setAttribute("focusable", "false");
               icon.innerHTML = paths[names[index]] || paths.briefcase;
-              link.prepend(icon);
+              if (link.classList.contains("b2b-panel-cta")) {
+                link.append(icon);
+              } else {
+                link.prepend(icon);
+              }
             });
         });
       })();
@@ -4422,6 +4532,7 @@
         const dds = [...document.querySelectorAll(".dd")].map((el) => ({
           el,
           btn: el.querySelector("button.navbtn"),
+          link: el.querySelector("a.navbtn"),
           menu: el.querySelector(".dd-menu"),
         }));
         let closeTimer;
@@ -4454,7 +4565,18 @@
           btn.setAttribute("aria-expanded", "true");
           const top = header.getBoundingClientRect().bottom;
           menu.style.top = top + "px";
-          menu.style.left = "50%";
+           if (menu.classList.contains("resources-menu")) {
+             const buttonRect = btn.getBoundingClientRect();
+             const halfMenuWidth = menu.offsetWidth / 2;
+             const buttonCenter = buttonRect.left + buttonRect.width / 2;
+             const menuCenter = Math.min(
+               innerWidth - halfMenuWidth - 16,
+               Math.max(halfMenuWidth + 16, buttonCenter),
+             );
+             menu.style.left = menuCenter + "px";
+           } else {
+             menu.style.left = "50%";
+           }
           menu.style.transform = "translateX(-50%)";
           menu.style.maxHeight = innerHeight - top - 16 + "px";
         };
@@ -4473,6 +4595,12 @@
           d.btn.addEventListener("mouseenter", () => {
             if (hoverMenus.matches) openMenu(d);
           });
+          if (d.link) {
+            d.link.addEventListener("mouseenter", () => {
+              if (hoverMenus.matches) openMenu(d);
+            });
+            d.link.addEventListener("focus", () => openMenu(d));
+          }
           d.el.addEventListener("mouseleave", () => {
             if (hoverMenus.matches) scheduleClose();
           });
