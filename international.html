@@ -2711,137 +2711,136 @@
       }
       @media (prefers-reduced-motion: reduce) { .ih-shine { animation: none; display: none; } }
 </style>
-    <style>
-      .country-coverage {
-        --coverage-ink: #0b1426;
-        --coverage-muted: #3b4357;
-        --coverage-burgundy: #8a1538;
-        --coverage-burgundy-dark: #6f102d;
-        --coverage-bg: #f7e8ec;
-        --coverage-line: #e0c9d0;
-        --coverage-ease: cubic-bezier(0.4, 0, 0.2, 1);
-        color: var(--coverage-ink);
-        background: var(--coverage-bg);
-        font-family: "Switzer", Arial, sans-serif;
-      }
-      .country-coverage ul { margin: 0; padding: 0; list-style: none; }
-      .country-coverage h3 { margin: 0; }
-      
-      .country-coverage {
-        max-width: 1352px;
-        margin: 0 auto;
-        padding: clamp(40px, 6vw, 72px) clamp(20px, 4.7vw, 63px) 56px;
-      }
-      
-      .country-coverage__head {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        flex-wrap: wrap;
-        gap: 24px 64px;
-        margin-bottom: 48px;
-      }
-      .country-coverage__title {
-        margin: 0;
-        max-width: 640px;
-        font-size: clamp(32px, 4vw, 46px);
-        line-height: 1.08;
-        letter-spacing: -0.03em;
-        font-weight: 800;
-      }
-      .country-coverage__intro { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--coverage-muted); }
-      
-      /* Accordion */
-      .country-coverage-accordion { border-top: 1px solid var(--coverage-line); }
-      .country-coverage-item + .country-coverage-item { border-top: 1px solid color-mix(in srgb, var(--coverage-line) 72%, transparent); }
-      
-      .country-coverage-item__button {
-        display: grid;
-        grid-template-columns: 280px 1fr 24px;
-        grid-template-areas: "name top icon";
-        align-items: baseline;
-        gap: 8px 32px;
-        width: 100%;
-        padding: 24px 0;
-        border: 0;
-        background: none;
-        font: inherit;
-        color: var(--coverage-ink);
-        text-align: left;
-        cursor: pointer;
-      }
-      .country-coverage-item__name { grid-area: name; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; }
-      .country-coverage-item__total { margin-left: 10px; font-size: 15px; font-weight: 600; letter-spacing: 0; color: var(--coverage-muted); }
-      .country-coverage-item__top { grid-area: top; font-size: 17px; line-height: 1.5; transition: opacity 0.2s var(--coverage-ease); }
-      .country-coverage-item__icon { grid-area: icon; align-self: center; color: var(--coverage-burgundy); }
-      .country-coverage-item__plus { transform-origin: 12px 12px; transition: transform 0.3s var(--coverage-ease); }
-      
-      .country-coverage-item__button:hover .country-coverage-item__name { color: var(--coverage-burgundy); }
-      .country-coverage-item__button:focus-visible { outline: 3px solid var(--coverage-burgundy); outline-offset: 2px; border-radius: 4px; }
-      
-      .country-coverage-item[data-open="true"] .country-coverage-item__top { opacity: 0; }
-      .country-coverage-item[data-open="true"] .country-coverage-item__plus { transform: scaleY(0); }
-      
-      /* Expanding panel */
-      .country-coverage-item__panel {
-        display: grid;
-        grid-template-rows: 0fr;
-        visibility: hidden;
-        transition: grid-template-rows 0.35s var(--coverage-ease), visibility 0s linear 0.35s;
-      }
-      .country-coverage-item[data-open="true"] .country-coverage-item__panel {
-        grid-template-rows: 1fr;
-        visibility: visible;
-        transition: grid-template-rows 0.35s var(--coverage-ease), visibility 0s;
-      }
-      .country-coverage-item__inner { min-height: 0; overflow: hidden; }
-      
-      .country-coverage-item__body {
-        display: grid;
-        grid-template-columns: 360px 1fr;
-        gap: 32px 56px;
-        align-items: end;
-        padding: 8px 0 40px;
-      }
-      .country-coverage-item__sub { margin: 0 0 20px; font-size: 16px; line-height: 1.5; color: var(--coverage-muted); }
-      
-      .country-coverage-cta {
-        display: inline-block;
-        padding: 12px 18px;
-        border-radius: 8px;
-        background: var(--coverage-burgundy);
-        color: #fff;
-        font-size: 15px;
-        font-weight: 700;
-        text-decoration: none;
-      }
-      .country-coverage-cta:hover { background: var(--coverage-burgundy-dark); }
-      .country-coverage-cta:focus-visible { outline: 3px solid var(--coverage-burgundy); outline-offset: 3px; }
-      
-      .country-coverage-countries { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 24px; }
-      .country-coverage-countries li { padding: 18px 24px 22px 0; }
-      .country-coverage-countries__name { font-size: 17px; font-weight: 600; }
-      .country-coverage-countries__count { margin: 6px 0 2px; font-size: 40px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 800; color: var(--coverage-burgundy); }
-      .country-coverage-countries__contacts { font-size: 15px; color: var(--coverage-muted); }
-      
-      .country-coverage__note { margin: 40px 0 0; font-size: 14px; color: var(--coverage-muted); }
-      
-      @media (max-width: 900px) {
-        .country-coverage-item__button { grid-template-columns: 1fr 24px; grid-template-areas: "name icon" "top top"; padding: 20px 0; }
-        .country-coverage-item__name { font-size: 24px; }
-        .country-coverage-item__top { font-size: 16px; }
-        .country-coverage-item[data-open="true"] .country-coverage-item__top { display: none; }
-        .country-coverage-item__body { grid-template-columns: 1fr; }
-        .country-coverage-countries { grid-template-columns: repeat(2, 1fr); }
-      }
-      @media (max-width: 480px) {
-        .country-coverage-countries__count { font-size: 32px; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .country-coverage-item__panel, .country-coverage-item[data-open="true"] .country-coverage-item__panel, .country-coverage-item__plus, .country-coverage-item__top { transition: none; }
-      }
-      
-    </style>
+<style>
+.country-coverage {
+  --coverage-ink: #0b1426;
+  --coverage-muted: #5b2635;
+  --coverage-burgundy: #8a1538;
+  --coverage-burgundy-dark: #6f102d;
+  --coverage-bg: #f7e8ec;
+  --coverage-tab-bg: rgba(138, 21, 56, 0.08);
+  --coverage-tab-hover: rgba(138, 21, 56, 0.14);
+  --coverage-panel-bg: #ffffff;
+  --coverage-line: #e3e6ee;
+  color: var(--coverage-ink);
+  background: var(--coverage-bg);
+  font-family: "Switzer", Arial, sans-serif;
+}
+
+.country-coverage {
+  max-width: 1352px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 72px) clamp(20px, 4.7vw, 63px) 56px;
+}
+
+.country-coverage__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 24px 64px;
+  margin-bottom: 48px;
+}
+.country-coverage__title {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+.country-coverage__intro { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--coverage-muted); }
+
+/* Region tabs, joined to the panel below */
+.coverage-tabs { display: flex; gap: 6px; }
+.coverage-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 0;
+  border-radius: 16px 16px 0 0;
+  background: var(--coverage-tab-bg);
+  font: inherit;
+  text-align: left;
+  color: var(--coverage-ink);
+  cursor: pointer;
+  transition: background-color 240ms ease, color 240ms ease, transform 240ms ease;
+}
+.coverage-tab__name { display: block; font-size: 19px; font-weight: 600; }
+.coverage-tab:hover { background: var(--coverage-tab-hover); }
+.coverage-tab[aria-selected="true"] { transform: translateY(-3px); background: var(--coverage-panel-bg); }
+.coverage-tab[aria-selected="true"] .coverage-tab__name { font-weight: 800; color: var(--coverage-burgundy); }
+.coverage-tab:focus-visible, .coverage-cta:focus-visible { outline: 3px solid var(--coverage-burgundy); outline-offset: 2px; }
+
+/* Panel */
+.coverage-panel {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 56px;
+  padding: 40px;
+  background: var(--coverage-panel-bg);
+  border-radius: 0 0 24px 24px;
+}
+.coverage-panel:focus-visible { outline: 3px solid var(--coverage-burgundy); outline-offset: 2px; }
+.coverage-panel.is-switching > * { animation: coverage-panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.coverage-panel.is-switching > table { animation-delay: 55ms; }
+@keyframes coverage-panel-in {
+  from { transform: translateY(14px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.coverage-panel__name { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+.coverage-panel__sub { margin: 8px 0 28px; font-size: 16px; line-height: 1.5; color: var(--coverage-muted); }
+.coverage-panel__total { font-size: 64px; line-height: 1; letter-spacing: -0.03em; font-weight: 800; color: var(--coverage-burgundy); }
+.coverage-panel__label { margin: 6px 0 28px; font-size: 16px; color: var(--coverage-muted); }
+
+.coverage-cta {
+  display: inline-block;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: var(--coverage-burgundy);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.coverage-cta:hover { background: var(--coverage-burgundy-dark); }
+
+.country-coverage table { width: 100%; border-collapse: collapse; }
+.country-coverage th { padding: 0 0 8px; font-size: 13px; font-weight: 600; text-align: right; color: var(--coverage-muted); }
+.country-coverage th:nth-child(-n+2) { text-align: left; }
+.country-coverage td {
+  padding: 14px 0;
+  border-top: 1px solid var(--coverage-line);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.country-coverage td.rank { width: 44px; text-align: left; font-size: 15px; color: var(--coverage-muted); }
+.country-coverage td.country { text-align: left; font-weight: 600; }
+.country-coverage td.num { width: 120px; }
+.coverage-sr-only { position: absolute; left: -9999px; }
+
+.country-coverage__note { margin: 40px 0 0; font-size: 14px; color: var(--coverage-muted); }
+
+@media (max-width: 900px) {
+  .coverage-tabs { overflow-x: auto; padding-bottom: 0; }
+  .coverage-tab { flex: 0 0 auto; min-width: 140px; padding: 14px 16px; }
+  .coverage-tab__name { font-size: 17px; }
+  .coverage-panel { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px; border-radius: 0 0 20px 20px; }
+  .coverage-panel__name { font-size: 32px; }
+  .coverage-panel__total { font-size: 48px; }
+  .country-coverage td { font-size: 16px; }
+  .country-coverage td.num { width: 76px; }
+  .country-coverage td.rank { width: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coverage-tab { transition: none; }
+  .coverage-panel.is-switching > * { animation: none; }
+}
+
+</style>
   </head>
   <body>
     <header class="site-header">
@@ -3919,171 +3918,33 @@
           </p>
         </div>
       </section>
-      <section class="country-coverage" aria-labelledby="coverage-title">
-        <div class="country-coverage__head">
-          <h2 class="country-coverage__title" id="coverage-title">See what is available in each country</h2>
-          <p class="country-coverage__intro">Top countries in every region, with the number of companies and contacts we hold. Final counts depend on the filters you choose.</p>
-        </div>
-      
-        <!-- Sample figures for layout only: replace with real counts before launch.
-             Each region links to its own page; update the paths to match your site. -->
-        <ul class="country-coverage-accordion" id="accordion">
-          <li class="country-coverage-item" data-open="true">
-            <h3 class="country-coverage-item__heading">
-              <button class="country-coverage-item__button" type="button" id="btn-asia" aria-expanded="true" aria-controls="panel-asia">
-                <span class="country-coverage-item__name">Asia<span class="country-coverage-item__total">5.2M</span></span>
-                <span class="country-coverage-item__top">India <b>1.0M</b>, Japan <b>642K</b>, Singapore <b>403K</b></span>
-                <svg class="country-coverage-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="country-coverage-item__plus" d="M12 5v14"/></svg>
-              </button>
-            </h3>
-            <div class="country-coverage-item__panel" id="panel-asia" role="region" aria-labelledby="btn-asia">
-              <div class="country-coverage-item__inner">
-                <div class="country-coverage-item__body">
-                  <div>
-                    <p class="country-coverage-item__sub">South Asia, South-East Asia, East Asia, Central Asia and the Middle East. 5.2M company records.</p>
-                    <a class="country-coverage-cta" href="/b2b-data/international/asia/">Explore Asia data</a>
-                  </div>
-                  <ul class="country-coverage-countries">
-                <li><div class="country-coverage-countries__name">India</div><div class="country-coverage-countries__count">1.0M</div><div class="country-coverage-countries__contacts">3.0M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Japan</div><div class="country-coverage-countries__count">642K</div><div class="country-coverage-countries__contacts">2.0M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Singapore</div><div class="country-coverage-countries__count">403K</div><div class="country-coverage-countries__contacts">1.1M contacts</div></li>
-                <li><div class="country-coverage-countries__name">South Korea</div><div class="country-coverage-countries__count">381K</div><div class="country-coverage-countries__contacts">1.3M contacts</div></li>
-                <li><div class="country-coverage-countries__name">United Arab Emirates</div><div class="country-coverage-countries__count">273K</div><div class="country-coverage-countries__contacts">682K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Indonesia</div><div class="country-coverage-countries__count">244K</div><div class="country-coverage-countries__contacts">683K contacts</div></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="country-coverage-item" data-open="false">
-            <h3 class="country-coverage-item__heading">
-              <button class="country-coverage-item__button" type="button" id="btn-europe" aria-expanded="false" aria-controls="panel-europe">
-                <span class="country-coverage-item__name">Europe<span class="country-coverage-item__total">8.5M</span></span>
-                <span class="country-coverage-item__top">United Kingdom <b>1.5M</b>, Germany <b>1.3M</b>, France <b>841K</b></span>
-                <svg class="country-coverage-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="country-coverage-item__plus" d="M12 5v14"/></svg>
-              </button>
-            </h3>
-            <div class="country-coverage-item__panel" id="panel-europe" role="region" aria-labelledby="btn-europe">
-              <div class="country-coverage-item__inner">
-                <div class="country-coverage-item__body">
-                  <div>
-                    <p class="country-coverage-item__sub">Western, Northern, Southern, and Central and Eastern Europe. 8.5M company records.</p>
-                    <a class="country-coverage-cta" href="/b2b-data/international/europe/">Explore Europe data</a>
-                  </div>
-                  <ul class="country-coverage-countries">
-                <li><div class="country-coverage-countries__name">United Kingdom</div><div class="country-coverage-countries__count">1.5M</div><div class="country-coverage-countries__contacts">4.5M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Germany</div><div class="country-coverage-countries__count">1.3M</div><div class="country-coverage-countries__contacts">3.1M contacts</div></li>
-                <li><div class="country-coverage-countries__name">France</div><div class="country-coverage-countries__count">841K</div><div class="country-coverage-countries__contacts">2.8M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Italy</div><div class="country-coverage-countries__count">794K</div><div class="country-coverage-countries__contacts">2.0M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Spain</div><div class="country-coverage-countries__count">612K</div><div class="country-coverage-countries__contacts">1.5M contacts</div></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="country-coverage-item" data-open="false">
-            <h3 class="country-coverage-item__heading">
-              <button class="country-coverage-item__button" type="button" id="btn-latin-america" aria-expanded="false" aria-controls="panel-latin-america">
-                <span class="country-coverage-item__name">Latin America<span class="country-coverage-item__total">3.6M</span></span>
-                <span class="country-coverage-item__top">Brazil <b>691K</b>, Mexico <b>524K</b>, Argentina <b>331K</b></span>
-                <svg class="country-coverage-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="country-coverage-item__plus" d="M12 5v14"/></svg>
-              </button>
-            </h3>
-            <div class="country-coverage-item__panel" id="panel-latin-america" role="region" aria-labelledby="btn-latin-america">
-              <div class="country-coverage-item__inner">
-                <div class="country-coverage-item__body">
-                  <div>
-                    <p class="country-coverage-item__sub">Mexico, Central America, the Caribbean and South America. 3.6M company records.</p>
-                    <a class="country-coverage-cta" href="/b2b-data/international/latin-america/">Explore Latin America data</a>
-                  </div>
-                  <ul class="country-coverage-countries">
-                <li><div class="country-coverage-countries__name">Brazil</div><div class="country-coverage-countries__count">691K</div><div class="country-coverage-countries__contacts">1.8M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Mexico</div><div class="country-coverage-countries__count">524K</div><div class="country-coverage-countries__contacts">1.5M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Argentina</div><div class="country-coverage-countries__count">331K</div><div class="country-coverage-countries__contacts">861K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Colombia</div><div class="country-coverage-countries__count">262K</div><div class="country-coverage-countries__contacts">812K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Chile</div><div class="country-coverage-countries__count">193K</div><div class="country-coverage-countries__contacts">463K contacts</div></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="country-coverage-item" data-open="false">
-            <h3 class="country-coverage-item__heading">
-              <button class="country-coverage-item__button" type="button" id="btn-africa" aria-expanded="false" aria-controls="panel-africa">
-                <span class="country-coverage-item__name">Africa<span class="country-coverage-item__total">1.9M</span></span>
-                <span class="country-coverage-item__top">South Africa <b>411K</b>, Nigeria <b>183K</b>, Egypt <b>152K</b></span>
-                <svg class="country-coverage-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="country-coverage-item__plus" d="M12 5v14"/></svg>
-              </button>
-            </h3>
-            <div class="country-coverage-item__panel" id="panel-africa" role="region" aria-labelledby="btn-africa">
-              <div class="country-coverage-item__inner">
-                <div class="country-coverage-item__body">
-                  <div>
-                    <p class="country-coverage-item__sub">North, West, East, Central and Southern Africa. 1.9M company records.</p>
-                    <a class="country-coverage-cta" href="/b2b-data/international/africa/">Explore Africa data</a>
-                  </div>
-                  <ul class="country-coverage-countries">
-                <li><div class="country-coverage-countries__name">South Africa</div><div class="country-coverage-countries__count">411K</div><div class="country-coverage-countries__contacts">1.2M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Nigeria</div><div class="country-coverage-countries__count">183K</div><div class="country-coverage-countries__contacts">494K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Egypt</div><div class="country-coverage-countries__count">152K</div><div class="country-coverage-countries__contacts">502K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Kenya</div><div class="country-coverage-countries__count">94K</div><div class="country-coverage-countries__contacts">235K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Morocco</div><div class="country-coverage-countries__count">81K</div><div class="country-coverage-countries__contacts">227K contacts</div></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="country-coverage-item" data-open="false">
-            <h3 class="country-coverage-item__heading">
-              <button class="country-coverage-item__button" type="button" id="btn-north-america" aria-expanded="false" aria-controls="panel-north-america">
-                <span class="country-coverage-item__name">North America<span class="country-coverage-item__total">4.7M</span></span>
-                <span class="country-coverage-item__top">United States <b>3.2M</b>, Canada <b>868K</b></span>
-                <svg class="country-coverage-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="country-coverage-item__plus" d="M12 5v14"/></svg>
-              </button>
-            </h3>
-            <div class="country-coverage-item__panel" id="panel-north-america" role="region" aria-labelledby="btn-north-america">
-              <div class="country-coverage-item__inner">
-                <div class="country-coverage-item__body">
-                  <div>
-                    <p class="country-coverage-item__sub">The United States and Canada. 4.7M company records.</p>
-                    <a class="country-coverage-cta" href="/b2b-data/international/north-america/">Explore North America data</a>
-                  </div>
-                  <ul class="country-coverage-countries">
-                <li><div class="country-coverage-countries__name">United States</div><div class="country-coverage-countries__count">3.2M</div><div class="country-coverage-countries__contacts">8.3M contacts</div></li>
-                <li><div class="country-coverage-countries__name">Canada</div><div class="country-coverage-countries__count">868K</div><div class="country-coverage-countries__contacts">2.3M contacts</div></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-          <li class="country-coverage-item" data-open="false">
-            <h3 class="country-coverage-item__heading">
-              <button class="country-coverage-item__button" type="button" id="btn-oceania" aria-expanded="false" aria-controls="panel-oceania">
-                <span class="country-coverage-item__name">Oceania<span class="country-coverage-item__total">1.3M</span></span>
-                <span class="country-coverage-item__top">Australia <b>733K</b>, New Zealand <b>178K</b>, Pacific Islands <b>42K</b></span>
-                <svg class="country-coverage-item__icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="country-coverage-item__plus" d="M12 5v14"/></svg>
-              </button>
-            </h3>
-            <div class="country-coverage-item__panel" id="panel-oceania" role="region" aria-labelledby="btn-oceania">
-              <div class="country-coverage-item__inner">
-                <div class="country-coverage-item__body">
-                  <div>
-                    <p class="country-coverage-item__sub">Australia, New Zealand and the Pacific Islands. 1.3M company records.</p>
-                    <a class="country-coverage-cta" href="/b2b-data/international/oceania/">Explore Oceania data</a>
-                  </div>
-                  <ul class="country-coverage-countries">
-                <li><div class="country-coverage-countries__name">Australia</div><div class="country-coverage-countries__count">733K</div><div class="country-coverage-countries__contacts">2.1M contacts</div></li>
-                <li><div class="country-coverage-countries__name">New Zealand</div><div class="country-coverage-countries__count">178K</div><div class="country-coverage-countries__contacts">463K contacts</div></li>
-                <li><div class="country-coverage-countries__name">Pacific Islands</div><div class="country-coverage-countries__count">42K</div><div class="country-coverage-countries__contacts">130K contacts</div></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ul>
-      
-        <p class="country-coverage__note">Figures are indicative. Country availability and counts are confirmed during project scoping.</p>
-      </section>
+<section class="country-coverage" aria-labelledby="coverage-title">
+  <div class="country-coverage__head">
+    <h2 class="country-coverage__title" id="coverage-title">See what is available in each country</h2>
+    <p class="country-coverage__intro">Top countries in every region, with the number of companies and contacts we hold. Final counts depend on the filters you choose.</p>
+  </div>
+
+  <div>
+    <div class="coverage-tabs" role="tablist" aria-label="Regions" id="coverage-tabs"></div>
+    <div class="coverage-panel" role="tabpanel" id="coverage-panel" tabindex="0">
+      <div>
+        <h3 class="coverage-panel__name" id="coverage-panel-name"></h3>
+        <p class="coverage-panel__sub" id="coverage-panel-sub"></p>
+        <div class="coverage-panel__total" id="coverage-panel-total"></div>
+        <div class="coverage-panel__label">company records</div>
+        <a class="coverage-cta" id="coverage-panel-cta" href="#"></a>
+      </div>
+      <table>
+        <thead>
+          <tr><th><span class="coverage-sr-only">Rank</span></th><th scope="col">Country</th><th scope="col">Companies</th><th scope="col">Contacts</th></tr>
+        </thead>
+        <tbody id="coverage-rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="country-coverage__note">Figures are indicative. Country availability and counts are confirmed during project scoping.</p>
+</section>
     </main>
 
     <footer class="footer">
@@ -4915,37 +4776,290 @@
         });
       }
     </script>
-    <script>
-      (function () {
-        var items = Array.prototype.slice.call(document.querySelectorAll(".country-coverage-item"));
-        var buttons = items.map(function (item) { return item.querySelector(".country-coverage-item__button"); });
-      
-        function setOpen(item, open) {
-          item.setAttribute("data-open", open ? "true" : "false");
-          item.querySelector(".country-coverage-item__button").setAttribute("aria-expanded", open ? "true" : "false");
-        }
-      
-        items.forEach(function (item) {
-          item.querySelector(".country-coverage-item__button").addEventListener("click", function () {
-            var willOpen = item.getAttribute("data-open") !== "true";
-            if (!willOpen) return;
-            items.forEach(function (other) { setOpen(other, other === item); });
-          });
-        });
-      
-        // Arrow keys, Home and End move between the region headings
-        buttons.forEach(function (btn, i) {
-          btn.addEventListener("keydown", function (e) {
-            var next = null;
-            if (e.key === "ArrowDown") next = (i + 1) % buttons.length;
-            if (e.key === "ArrowUp") next = (i - 1 + buttons.length) % buttons.length;
-            if (e.key === "Home") next = 0;
-            if (e.key === "End") next = buttons.length - 1;
-            if (next !== null) { e.preventDefault(); buttons[next].focus(); }
-          });
-        });
-      })();
-    </script>
+<script>
+(function () {
+/* Sample figures for layout only: replace with real counts before launch.
+   href is each region's own page; update the paths to match your site. */
+var COVERAGE_REGIONS = [
+  {
+    "id": "asia",
+    "name": "Asia",
+    "total": "5.2M",
+    "sub": "South Asia, South-East Asia, East Asia, Central Asia and the Middle East",
+    "href": "/b2b-data/international/asia/",
+    "countries": [
+      [
+        "India",
+        "1.0M",
+        "3.0M"
+      ],
+      [
+        "Japan",
+        "642K",
+        "2.0M"
+      ],
+      [
+        "Singapore",
+        "403K",
+        "1.1M"
+      ],
+      [
+        "South Korea",
+        "381K",
+        "1.3M"
+      ],
+      [
+        "United Arab Emirates",
+        "273K",
+        "682K"
+      ],
+      [
+        "Indonesia",
+        "244K",
+        "683K"
+      ]
+    ]
+  },
+  {
+    "id": "europe",
+    "name": "Europe",
+    "total": "8.5M",
+    "sub": "Western, Northern, Southern, and Central and Eastern Europe",
+    "href": "/b2b-data/international/europe/",
+    "countries": [
+      [
+        "United Kingdom",
+        "1.5M",
+        "4.5M"
+      ],
+      [
+        "Germany",
+        "1.3M",
+        "3.1M"
+      ],
+      [
+        "France",
+        "841K",
+        "2.8M"
+      ],
+      [
+        "Italy",
+        "794K",
+        "2.0M"
+      ],
+      [
+        "Spain",
+        "612K",
+        "1.5M"
+      ]
+    ]
+  },
+  {
+    "id": "latin-america",
+    "name": "Latin America",
+    "total": "3.6M",
+    "sub": "Mexico, Central America, the Caribbean and South America",
+    "href": "/b2b-data/international/latin-america/",
+    "countries": [
+      [
+        "Brazil",
+        "691K",
+        "1.8M"
+      ],
+      [
+        "Mexico",
+        "524K",
+        "1.5M"
+      ],
+      [
+        "Argentina",
+        "331K",
+        "861K"
+      ],
+      [
+        "Colombia",
+        "262K",
+        "812K"
+      ],
+      [
+        "Chile",
+        "193K",
+        "463K"
+      ]
+    ]
+  },
+  {
+    "id": "africa",
+    "name": "Africa",
+    "total": "1.9M",
+    "sub": "North, West, East, Central and Southern Africa",
+    "href": "/b2b-data/international/africa/",
+    "countries": [
+      [
+        "South Africa",
+        "411K",
+        "1.2M"
+      ],
+      [
+        "Nigeria",
+        "183K",
+        "494K"
+      ],
+      [
+        "Egypt",
+        "152K",
+        "502K"
+      ],
+      [
+        "Kenya",
+        "94K",
+        "235K"
+      ],
+      [
+        "Morocco",
+        "81K",
+        "227K"
+      ]
+    ]
+  },
+  {
+    "id": "north-america",
+    "name": "North America",
+    "total": "4.7M",
+    "sub": "The United States and Canada",
+    "href": "/b2b-data/international/north-america/",
+    "countries": [
+      [
+        "United States",
+        "3.2M",
+        "8.3M"
+      ],
+      [
+        "Canada",
+        "868K",
+        "2.3M"
+      ]
+    ]
+  },
+  {
+    "id": "oceania",
+    "name": "Oceania",
+    "total": "1.3M",
+    "sub": "Australia, New Zealand and the Pacific Islands",
+    "href": "/b2b-data/international/oceania/",
+    "countries": [
+      [
+        "Australia",
+        "733K",
+        "2.1M"
+      ],
+      [
+        "New Zealand",
+        "178K",
+        "463K"
+      ],
+      [
+        "Pacific Islands",
+        "42K",
+        "130K"
+      ]
+    ]
+  }
+];
+
+var tabsEl = document.getElementById("coverage-tabs");
+var panelEl = document.getElementById("coverage-panel");
+var nameEl = document.getElementById("coverage-panel-name");
+var subEl = document.getElementById("coverage-panel-sub");
+var totalEl = document.getElementById("coverage-panel-total");
+var ctaEl = document.getElementById("coverage-panel-cta");
+var rowsEl = document.getElementById("coverage-rows");
+var tabEls = [];
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+var cancelAnim = null;
+var contentTimer = null;
+
+function show(index, animate) {
+  var from = panelEl.offsetHeight;
+  if (cancelAnim) cancelAnim();
+  var r = COVERAGE_REGIONS[index];
+
+  tabEls.forEach(function (t, i) {
+    t.setAttribute("aria-selected", i === index ? "true" : "false");
+    t.tabIndex = i === index ? 0 : -1;
+  });
+  panelEl.setAttribute("aria-labelledby", "coverage-tab-" + r.id);
+  panelEl.setAttribute("data-edge", index === 0 ? "first" : index === COVERAGE_REGIONS.length - 1 ? "last" : "mid");
+  nameEl.textContent = r.name;
+  subEl.textContent = r.sub;
+  totalEl.textContent = r.total;
+  ctaEl.textContent = "Explore " + r.name + " data";
+  ctaEl.href = r.href;
+  rowsEl.innerHTML = r.countries.map(function (c, i) {
+    return '<tr><td class="rank">' + (i + 1) + '</td><td class="country">' + c[0] +
+           '</td><td class="num">' + c[1] + '</td><td class="num">' + c[2] + '</td></tr>';
+  }).join("");
+
+  panelEl.classList.remove("is-switching");
+  clearTimeout(contentTimer);
+  if (animate && !reduceMotion.matches) {
+    panelEl.offsetWidth;
+    panelEl.classList.add("is-switching");
+    contentTimer = setTimeout(function () {
+      panelEl.classList.remove("is-switching");
+    }, 520);
+  }
+
+  if (!animate || reduceMotion.matches) return;
+  var to = panelEl.offsetHeight;
+  if (from === to) return;
+
+  // Ease the panel from its old height to its new one
+  panelEl.style.overflow = "hidden";
+  panelEl.style.height = from + "px";
+  panelEl.offsetHeight; // force reflow so the start height applies
+  panelEl.style.transition = "height 320ms cubic-bezier(0.4, 0, 0.2, 1)";
+  panelEl.style.height = to + "px";
+
+  var timer;
+  var done = function () {
+    panelEl.style.transition = "";
+    panelEl.style.height = "";
+    panelEl.style.overflow = "";
+    panelEl.removeEventListener("transitionend", onEnd);
+    clearTimeout(timer);
+    cancelAnim = null;
+  };
+  var onEnd = function (e) { if (e.target === panelEl) done(); };
+  timer = setTimeout(done, 400);
+  cancelAnim = done;
+  panelEl.addEventListener("transitionend", onEnd);
+}
+
+COVERAGE_REGIONS.forEach(function (r, i) {
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "coverage-tab";
+  b.id = "coverage-tab-" + r.id;
+  b.setAttribute("role", "tab");
+  b.setAttribute("aria-controls", "coverage-panel");
+  b.innerHTML = '<span class="coverage-tab__name">' + r.name + '</span>';
+  b.addEventListener("click", function () { show(i, true); });
+  b.addEventListener("keydown", function (e) {
+    var next = null;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % COVERAGE_REGIONS.length;
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + COVERAGE_REGIONS.length) % COVERAGE_REGIONS.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = COVERAGE_REGIONS.length - 1;
+    if (next !== null) { e.preventDefault(); show(next, true); tabEls[next].focus(); }
+  });
+  tabsEl.appendChild(b);
+  tabEls.push(b);
+});
+
+show(0);
+})();
+</script>
       <script src="assets/international-globe.js" defer></script>
   </body>
 </html>
