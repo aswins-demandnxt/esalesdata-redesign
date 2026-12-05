@@ -1840,7 +1840,7 @@
       }
       .dd-menu.b2b-menu {
         grid-template-columns: 210px minmax(0, 1fr);
-        width: min(940px, calc(100vw - 32px));
+        width: min(800px, calc(100vw - 32px));
         gap: 12px;
         padding: 12px;
       }
@@ -1898,6 +1898,26 @@
         margin: 0;
         padding: 0;
         list-style: none;
+      }
+      .dd-menu .b2b-panel-cta {
+        width: fit-content;
+        margin-right: 0;
+        border: 0;
+        padding: 10px 18px;
+        background: transparent;
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .b2b-panel-cta .menu-icon {
+        order: 2;
+      }
+      .dd-menu .b2b-panel-cta:hover,
+      .dd-menu .b2b-panel-cta:focus-visible {
+        background: transparent;
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
       @media (max-width: 719px) {
         .dd-menu.b2b-menu {
@@ -5568,6 +5588,340 @@
           transition: none;
         }
       }
+      /* Landing-header parity */
+      .site-header {
+        position: sticky;
+        z-index: 50;
+        top: 0;
+        background: var(--paper);
+        /* border-bottom: 1px solid var(--line); */
+      }
+      .nav-shell {
+        width: min(calc(100% - 32px), 1480px);
+        margin-inline: auto;
+      }
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px 16px;
+        align-items: center;
+        min-height: 72px;
+        background: var(--paper);
+      }
+      .wordmark {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+      }
+      .nav-links {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 32px;
+        overflow-x: auto;
+        padding: 0 0 12px;
+        font-size: 15px;
+        font-weight: 700;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        transition: color 160ms ease-out;
+      }
+      .nav-links a:hover {
+        color: var(--green);
+        text-decoration: none;
+      }
+      .nav .button {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 40px;
+        padding: 8px 13px;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      @media (min-width: 720px) {
+        .nav-shell {
+          width: min(calc(100% - 64px), 1480px);
+        }
+        .nav {
+          grid-template-columns: auto 1fr auto;
+          min-height: 78px;
+        }
+        .nav-links {
+          grid-column: auto;
+          justify-content: center;
+          padding-bottom: 0;
+          gap: 32px;
+          overflow: visible;
+          font-size: 15px;
+        }
+        .nav .button {
+          grid-column: auto;
+          grid-row: auto;
+        }
+      }
+      /* Nav dropdowns */
+      .dd {
+        display: inline-flex;
+      }
+      .dd[hidden] {
+        display: none;
+      }
+      .navbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 0;
+        padding: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+        transition: color 160ms ease-out;
+      }
+      .navbtn:hover,
+      .navbtn[aria-expanded="true"] {
+        color: var(--green);
+        text-decoration: none;
+      }
+      .navchev {
+        width: 10px;
+        height: 10px;
+        flex: none;
+      }
+      .navbtn-toggle {
+        width: 26px;
+        height: 26px;
+        justify-content: center;
+        margin-left: -2px;
+        border-radius: 4px;
+      }
+      .navbtn[aria-expanded="true"] .navchev {
+        transform: rotate(180deg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .navchev {
+          transition: transform 150ms ease-out;
+        }
+        .dd-menu:not([hidden]):not(.is-closing) {
+          animation: dropdown-in 200ms ease-out both;
+        }
+        .dd-menu.is-closing {
+          pointer-events: none;
+          animation: dropdown-out 180ms ease-in both;
+        }
+        .b2b-tab {
+          transition:
+            background-color 160ms ease,
+            color 160ms ease,
+            transform 160ms ease;
+        }
+        .b2b-tab[aria-selected="true"] {
+          transform: translateX(3px);
+        }
+        .b2b-panel:not([hidden]) {
+          animation: b2b-panel-in 200ms ease-out both;
+        }
+      }
+      @keyframes dropdown-in {
+        from {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+      }
+      @keyframes dropdown-out {
+        from {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        to {
+          opacity: 0;
+          transform: translateX(-50%) translateY(-8px);
+        }
+      }
+      @keyframes b2b-panel-in {
+        from {
+          opacity: 0;
+          transform: translateX(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .dd-menu {
+        position: fixed;
+        z-index: 60;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: min(780px, calc(100vw - 32px));
+        min-width: 0;
+        margin: 0;
+        padding: 10px;
+        gap: 4px 12px;
+        overflow-y: auto;
+        list-style: none;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .dd-menu[hidden] {
+        display: none;
+      }
+      .dd-menu.resources-menu {
+        grid-template-columns: minmax(0, 1fr);
+        width: min(280px, calc(100vw - 32px));
+      }
+      .dd-menu a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.35;
+        white-space: normal;
+        text-decoration: none;
+      }
+      .menu-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.68;
+      }
+      .dd-menu a:hover,
+      .dd-menu a:focus-visible {
+        background: #f3f5f8;
+        color: var(--green);
+        text-decoration: none;
+      }
+      .dd-menu.b2b-menu {
+        grid-template-columns: 210px minmax(0, 1fr);
+        width: min(800px, calc(100vw - 32px));
+        gap: 12px;
+        padding: 12px;
+      }
+      .b2b-tabs {
+        display: grid;
+        align-content: start;
+        gap: 4px;
+        border-right: 1px solid var(--line);
+        padding-right: 12px;
+      }
+      .b2b-tab {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 10px;
+        border: 0;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: transparent;
+        color: var(--ink);
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: left;
+        cursor: pointer;
+      }
+      .b2b-tab-icon {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: 0.72;
+      }
+      .b2b-tab:hover,
+      .b2b-tab:focus-visible {
+        background: #f3f5f8;
+        color: var(--green);
+      }
+      .b2b-tab[aria-selected="true"] {
+        background: #f7e9ee;
+        color: var(--green);
+      }
+      .b2b-panel[hidden] {
+        display: none;
+      }
+      .b2b-panel ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      #b2b-panel-industries ul {
+        grid-template-columns: repeat(2, minmax(0, 250px));
+        justify-content: start;
+        gap: 4px 16px;
+      }
+      .dd-menu .b2b-panel-cta {
+        width: fit-content;
+        margin-right: 0;
+        border: 0;
+        padding: 10px 18px;
+        background: transparent;
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .b2b-panel-cta .menu-icon {
+        order: 2;
+      }
+      .dd-menu .b2b-panel-cta:hover,
+      .dd-menu .b2b-panel-cta:focus-visible {
+        background: transparent;
+        color: var(--green);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      @media (max-width: 719px) {
+        .dd-menu.b2b-menu {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .b2b-tabs {
+          grid-template-columns: repeat(5, minmax(116px, 1fr));
+          overflow-x: auto;
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+          padding-right: 0;
+          padding-bottom: 8px;
+          scrollbar-width: none;
+        }
+        .b2b-tabs::-webkit-scrollbar {
+          display: none;
+        }
+        .b2b-panel ul {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        #b2b-panel-industries ul {
+          grid-template-columns: minmax(0, 1fr);
+          width: 100%;
+        }
+      }
     </style>
     <script>
       document.documentElement.classList.add("js");
@@ -5580,7 +5934,7 @@
           >eSalesData</a
         >
         <div class="nav-links">
-          <!-- <a href="esalesdata-landing.html#top">Home</a> -->
+          <!-- <a href="index.html#top">Home</a> -->
           <div class="dd">
             <button
               type="button"
@@ -5624,7 +5978,6 @@
               class="navbtn"
               aria-expanded="false"
               aria-controls="menu-b2b"
-              aria-current="page"
             >
               B2B Data<svg
                 class="navchev"
@@ -5758,39 +6111,32 @@
                     <a href="it-industry.html">Information Technology</a>
                   </li>
                   <li>
-                    <a href="industries.html#banking-finance"
-                      >Financial Services</a
-                    >
+                    <a href="industries.html#banking-finance">Banking</a>
                   </li>
+                  <li>
+                    <a href="industries.html#insurance">Insurance</a>
+                  </li>
+                  <li><a href="industries.html#real-estate">Real Estate</a></li>
                   <li>
                     <a href="industries.html#manufacturing">Manufacturing</a>
                   </li>
+                  <li>
+                    <a href="industries.html#construction">Construction</a>
+                  </li>
+                  <li><a href="industries.html#retail">Retail</a></li>
+                  <li>
+                    <a href="industries.html#oil-gas">Oil and Gas</a>
+                  </li>
                   <li><a href="industries.html#education">Education</a></li>
+                  <li><a href="industries.html#automotive">Automotive</a></li>
+                  <li><a href="industries.html#logistics">Logistics</a></li>
                   <li>
-                    <a href="industries.html#retail">Retail &amp; E-commerce</a>
-                  </li>
-                  <li>
-                    <a href="industries.html#telecom">Telecommunications</a>
-                  </li>
-                  <li>
-                    <a href="industries.html#construction"
-                      >Construction &amp; Engineering</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="industries.html#industry-index"
+                      >View all industry lists</a
                     >
                   </li>
-                  <li>
-                    <a href="industries.html#professionals"
-                      >Professional Services</a
-                    >
-                  </li>
-                  <li>
-                    <a href="industries.html#logistics"
-                      >Transportation &amp; Logistics</a
-                    >
-                  </li>
-                  <li>
-                    <a href="industries.html#energy">Energy &amp; Utilities</a>
-                  </li>
-                  <li><a href="industries.html#real-estate">Real Estate</a></li>
                 </ul>
               </section>
               <section
@@ -5802,48 +6148,49 @@
               >
                 <ul>
                   <li>
+                    <a href="https://www.esalesdata.com/professionals/">CEO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CFO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CIO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CMO</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/professionals/">CTO</a>
+                  </li>
+                  <li>
                     <a href="https://www.esalesdata.com/professionals/"
-                      >C-Level Executives</a
+                      >Business Owners</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/professionals/"
-                      >Business Leadership</a
+                      >Decision Makers</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/professionals/"
-                      >Finance &amp; Accounting</a
+                      >IT Decision Makers</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >HR &amp; Recruitment</a
-                    >
+                    <a href="https://www.esalesdata.com/professionals/">HR Managers</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Marketing &amp; Commercial</a
-                    >
+                    <a href="https://www.esalesdata.com/professionals/">Accountants</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Legal Professionals</a
-                    >
+                    <a href="https://www.esalesdata.com/professionals/">Attorneys</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >IT &amp; Engineering</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Construction &amp; Real Estate Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/professionals/"
-                      >Education Professionals</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="https://www.esalesdata.com/professionals/"
+                      >View all professional lists</a
                     >
                   </li>
                 </ul>
@@ -5857,53 +6204,51 @@
               >
                 <ul>
                   <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Physicians</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Doctors</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Nurses</a>
+                  </li>
+                  <li>
                     <a href="https://www.esalesdata.com/healthcare/"
-                      >Physicians &amp; Medical Specialists</a
+                      >Registered Nurses</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/healthcare/"
-                      >Nursing Professionals</a
+                      >Nurse Practitioners</a
+                    >
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Hospitals</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Pharmacists</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Dentists</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/">Surgeons</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/healthcare/"
+                      >Chiropractors</a
                     >
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/healthcare/"
-                      >Dental Professionals</a
+                      >Physical Therapists</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Allied Healthcare Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Healthcare Executives &amp; Administration</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Surgeons &amp; Surgical Specialists</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Mental Health Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Hospitals &amp; Healthcare Facilities</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Pharmacy Professionals</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/healthcare/"
-                      >Pharmaceuticals &amp; Medical Devices</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="https://www.esalesdata.com/healthcare/"
+                      >View all healthcare lists</a
                     >
                   </li>
                 </ul>
@@ -5917,53 +6262,47 @@
               >
                 <ul>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >ERP Software</a
-                    >
+                    <a href="https://www.esalesdata.com/technology/">Salesforce</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">AWS</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">SAP</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">Oracle</a>
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/technology/"
-                      >Accounting Software</a
+                      >Microsoft Dynamics 365</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >CRM Software</a
-                    >
+                    <a href="https://www.esalesdata.com/technology/">NetSuite</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">HubSpot</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">Workday</a>
+                  </li>
+                  <li>
+                    <a href="https://www.esalesdata.com/technology/">ServiceNow</a>
                   </li>
                   <li>
                     <a href="https://www.esalesdata.com/technology/"
-                      >Customer Service &amp; IT Management</a
+                      >Cloud Computing</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Communication &amp; Collaboration</a
-                    >
+                    <a href="https://www.esalesdata.com/technology/">Fortune 500</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >HRMS, HCM &amp; Payroll</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >E-commerce Platforms</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Cloud &amp; IT Infrastructure</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Database &amp; Business Intelligence</a
-                    >
-                  </li>
-                  <li>
-                    <a href="https://www.esalesdata.com/technology/"
-                      >Enterprise Technology &amp; Development</a
+                    <a
+                      class="b2b-panel-cta"
+                      href="https://www.esalesdata.com/technology/"
+                      >View all technology lists</a
                     >
                   </li>
                 </ul>
@@ -5976,18 +6315,12 @@
                 hidden
               >
                 <ul>
-                  <li><a href="esalesdata-landing.html#services">Asia</a></li>
-                  <li><a href="esalesdata-landing.html#services">Africa</a></li>
-                  <li>
-                    <a href="esalesdata-landing.html#services">North America</a>
-                  </li>
-                  <li>
-                    <a href="esalesdata-landing.html#services">Latin America</a>
-                  </li>
-                  <li>
-                    <a href="esalesdata-landing.html#services">Oceania</a>
-                  </li>
-                  <li><a href="esalesdata-landing.html#services">Europe</a></li>
+                  <li><a href="#services">Asia</a></li>
+                  <li><a href="#services">Africa</a></li>
+                  <li><a href="#services">North America</a></li>
+                  <li><a href="#services">Latin America</a></li>
+                  <li><a href="#services">Oceania</a></li>
+                  <li><a href="#services">Europe</a></li>
                 </ul>
               </section>
             </div>
@@ -6309,43 +6642,17 @@
               aria-label="Data management services"
               hidden
             >
-              <li>
-                <a href="esalesdata-landing.html#services">Data Cleansing</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Data Verification</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services"
-                  >Data Standardization</a
-                >
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Data Appending</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Email Appending</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services"
-                  >CRM Data Enrichment</a
-                >
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Data Enrichment</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Data Licensing</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Account Profiling</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Email Marketing</a>
-              </li>
-              <li>
-                <a href="esalesdata-landing.html#services">Data Resellers</a>
-              </li>
+              <li><a href="#services">Data Cleansing</a></li>
+              <li><a href="#services">Data Verification</a></li>
+              <li><a href="#services">Data Standardization</a></li>
+              <li><a href="#services">Data Appending</a></li>
+              <li><a href="#services">Email Appending</a></li>
+              <li><a href="#services">CRM Data Enrichment</a></li>
+              <li><a href="#services">Data Enrichment</a></li>
+              <li><a href="#services">Data Licensing</a></li>
+              <li><a href="#services">Account Profiling</a></li>
+              <li><a href="#services">Email Marketing</a></li>
+              <li><a href="#services">Data Resellers</a></li>
             </ul>
           </div>
           <div class="dd">
@@ -6383,10 +6690,7 @@
             </ul>
           </div>
         </div>
-        <a
-          class="button"
-          href="esalesdata-landing.html#contact"
-          style="border-radius: 8px"
+        <a class="button" href="#contact" style="border-radius: 8px"
           >Request a Consultation</a
         >
       </nav>
@@ -7555,160 +7859,186 @@
         updateCarousel();
       </script>
       <script>
-        (() => {
-          const ns = "http://www.w3.org/2000/svg";
-          const paths = {
-            factory:
-              '<path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16"/><path d="M8 17h1m3 0h1m3 0h1"/>',
-            landmark:
-              '<path d="m3 10 9-6 9 6"/><path d="M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 21h16"/>',
-            building:
-              '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/>',
-            leaf: '<path d="M20 4c-8 0-14 4-14 10 0 3 2 5 5 5 6 0 9-7 9-15Z"/><path d="M4 21c2-6 6-10 12-13"/>',
-            truck:
-              '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
-            network:
-              '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/>',
-            shopping:
-              '<path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
-            wheat:
-              '<path d="M12 21V7M8 5c2 0 4 2 4 4-2 0-4-2-4-4Zm8 2c-2 0-4 2-4 4 2 0 4-2 4-4ZM8 10c2 0 4 2 4 4-2 0-4-2-4-4Zm8 2c-2 0-4 2-4 4 2 0 4-2 4-4Z"/>',
-            graduation:
-              '<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5m4-2v6"/>',
-            bed: '<path d="M3 20v-9m18 9v-7H3v7m3-7V7h7a4 4 0 0 1 4 4v2"/>',
-            briefcase:
-              '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/>',
-            flask:
-              '<path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/>',
-            crown:
-              '<path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Z"/><path d="M5 19h14"/>',
-            users:
-              '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-            calculator:
-              '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01m4 0h.01m4 0h.01M8 18h.01m4 0h.01m4 0h.01"/>',
-            megaphone:
-              '<path d="m3 11 15-6v14L3 13v-2Z"/><path d="M11 16v4H7l-2-6"/>',
-            scale:
-              '<path d="M12 3v18M5 6h14M5 6l-3 7h6L5 6Zm14 0-3 7h6l-3-7ZM7 21h10"/>',
-            code: '<path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/>',
-            hardhat:
-              '<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M9 15V8m6 7V8"/>',
-            stethoscope:
-              '<path d="M6 3v5a4 4 0 0 0 8 0V3M4 3h4m4 0h4m-2 12a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="11" r="2"/>',
-            nurse:
-              '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M10 3h4m-2-2v4"/>',
-            tooth:
-              '<path d="M7 3c-3 1-4 5-2 9 1 2 1 8 4 9 2 0 1-5 3-5s1 5 3 5c3-1 3-7 4-9 2-4 1-8-2-9-2-1-3 1-5 1S9 2 7 3Z"/>',
-            activity: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
-            hospital:
-              '<path d="M4 21V5h10v16M14 9h6v12M8 9h2m-2 4h2m-2 4h2m8-4h-2m2 4h-2M9 5V2m-2 2h4"/>',
-            scissors:
-              '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="m8.5 8.5 12 8.5M8.5 15.5 21 7"/>',
-            brain:
-              '<path d="M9.5 4A3 3 0 0 0 6 7a3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2V5a3 3 0 0 0-2.5-1Zm5 0A3 3 0 0 1 18 7a3 3 0 0 1 1 5 3 3 0 0 1-2 5 3 3 0 0 1-5 2V5a3 3 0 0 1 2.5-1Z"/>',
-            pill: '<path d="m10.5 20.5-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m7 17 7-7"/>',
-            server:
-              '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6m-6 10h6"/>',
-            headset:
-              '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"/>',
-            messages:
-              '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.5-5A7 7 0 0 1 3 13V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v7Z"/><path d="M8 10h8M8 14h5"/>',
-            cloud:
-              '<path d="M17.5 19H6a4 4 0 0 1-.5-8A7 7 0 0 1 19 9a5 5 0 0 1-1.5 10Z"/>',
-            chart: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/>',
-            database:
-              '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 2 4 3 8 3s8-1 8-3V5M4 11v6c0 2 4 3 8 3s8-1 8-3v-6"/>',
-          };
-          const sets = {
-            "menu-company": ["users", "scale", "megaphone", "messages"],
-            "b2b-panel-industries": [
-              "landmark",
-              "building",
-              "leaf",
-              "truck",
-              "network",
-              "shopping",
-              "wheat",
-              "graduation",
-              "bed",
-              "briefcase",
-              "flask",
-            ],
-            "b2b-panel-professionals": [
-              "crown",
-              "briefcase",
-              "calculator",
-              "users",
-              "megaphone",
-              "scale",
-              "code",
-              "hardhat",
-              "graduation",
-            ],
-            "b2b-panel-healthcare": [
-              "stethoscope",
-              "nurse",
-              "tooth",
-              "activity",
-              "building",
-              "scissors",
-              "brain",
-              "hospital",
-              "pill",
-              "flask",
-            ],
-            "b2b-panel-technology": [
-              "server",
-              "calculator",
-              "database",
-              "headset",
-              "messages",
-              "users",
-              "shopping",
-              "cloud",
-              "chart",
-              "code",
-            ],
-            "b2b-panel-international": [
-              "leaf",
-              "network",
-              "truck",
-              "shopping",
-              "cloud",
-              "graduation",
-            ],
-            "menu-data-management": [
-              "database",
-              "activity",
-              "code",
-              "briefcase",
-              "messages",
-              "database",
-              "network",
-              "users",
-              "server",
-              "megaphone",
-              "briefcase",
-            ],
-            "menu-resources": ["chart", "messages"],
-          };
+      (() => {
+        const ns = "http://www.w3.org/2000/svg";
+        const paths = {
+          factory:
+            '<path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16"/><path d="M8 17h1m3 0h1m3 0h1"/>',
+          landmark:
+            '<path d="m3 10 9-6 9 6"/><path d="M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 21h16"/>',
+          building:
+            '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/>',
+          leaf: '<path d="M20 4c-8 0-14 4-14 10 0 3 2 5 5 5 6 0 9-7 9-15Z"/><path d="M4 21c2-6 6-10 12-13"/>',
+          truck:
+            '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+          network:
+            '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/>',
+          shopping:
+            '<path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+          wheat:
+            '<path d="M12 21V7M8 5c2 0 4 2 4 4-2 0-4-2-4-4Zm8 2c-2 0-4 2-4 4 2 0 4-2 4-4ZM8 10c2 0 4 2 4 4-2 0-4-2-4-4Zm8 2c-2 0-4 2-4 4 2 0 4-2 4-4Z"/>',
+          graduation:
+            '<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5m4-2v6"/>',
+          bed: '<path d="M3 20v-9m18 9v-7H3v7m3-7V7h7a4 4 0 0 1 4 4v2"/>',
+          briefcase:
+            '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/>',
+          flask:
+            '<path d="M9 3h6m-5 0v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M8 15h8"/>',
+          crown:
+            '<path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Z"/><path d="M5 19h14"/>',
+          users:
+            '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+          calculator:
+            '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01m4 0h.01m4 0h.01M8 18h.01m4 0h.01m4 0h.01"/>',
+          megaphone:
+            '<path d="m3 11 15-6v14L3 13v-2Z"/><path d="M11 16v4H7l-2-6"/>',
+          scale:
+            '<path d="M12 3v18M5 6h14M5 6l-3 7h6L5 6Zm14 0-3 7h6l-3-7ZM7 21h10"/>',
+          code: '<path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/>',
+          hardhat: '<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M9 15V8m6 7V8"/>',
+          stethoscope:
+            '<path d="M6 3v5a4 4 0 0 0 8 0V3M4 3h4m4 0h4m-2 12a4 4 0 0 0 8 0v-1"/><circle cx="20" cy="11" r="2"/>',
+          nurse:
+            '<circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0M10 3h4m-2-2v4"/>',
+          doctor:
+            '<circle cx="12" cy="7" r="4"/><path d="M5 21a7 7 0 0 1 14 0M12 14v6m-3-3h6"/>',
+          registered:
+            '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="M12 8v7m-3.5-3.5h7"/>',
+          spine:
+            '<path d="M12 3v18M9 5c0 1.5 1.3 2.5 3 2.5S15 6.5 15 5M9 10c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5M9 15c0 1.5 1.3 2.5 3 2.5s3-1 3-2.5"/>',
+          tooth:
+            '<path d="M7 3c-3 1-4 5-2 9 1 2 1 8 4 9 2 0 1-5 3-5s1 5 3 5c3-1 3-7 4-9 2-4 1-8-2-9-2-1-3 1-5 1S9 2 7 3Z"/>',
+          activity: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+          hospital:
+            '<path d="M4 21V5h10v16M14 9h6v12M8 9h2m-2 4h2m-2 4h2m8-4h-2m2 4h-2M9 5V2m-2 2h4"/>',
+          scissors:
+            '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="m8.5 8.5 12 8.5M8.5 15.5 21 7"/>',
+          brain:
+            '<path d="M9.5 4A3 3 0 0 0 6 7a3 3 0 0 0-1 5 3 3 0 0 0 2 5 3 3 0 0 0 5 2V5a3 3 0 0 0-2.5-1Zm5 0A3 3 0 0 1 18 7a3 3 0 0 1 1 5 3 3 0 0 1-2 5 3 3 0 0 1-5 2V5a3 3 0 0 1 2.5-1Z"/>',
+          pill: '<path d="m10.5 20.5-7-7a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7Z"/><path d="m7 17 7-7"/>',
+          server:
+            '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6m-6 10h6"/>',
+          headset:
+            '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"/>',
+          messages:
+            '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.5-5A7 7 0 0 1 3 13V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v7Z"/><path d="M8 10h8M8 14h5"/>',
+          cloud:
+            '<path d="M17.5 19H6a4 4 0 0 1-.5-8A7 7 0 0 1 19 9a5 5 0 0 1-1.5 10Z"/>',
+          chart: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/>',
+          database:
+            '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 2 4 3 8 3s8-1 8-3V5M4 11v6c0 2 4 3 8 3s8-1 8-3v-6"/>',
+          shield:
+            '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+          home:
+            '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+          droplet:
+            '<path d="M12 2s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12Z"/><path d="M9 16c.7 1.3 1.7 2 3 2"/>',
+          car:
+            '<path d="m5 11 2-5h10l2 5"/><path d="M3 11h18v7H3zM6 18v2m12-2v2"/><circle cx="7" cy="14.5" r="1.5"/><circle cx="17" cy="14.5" r="1.5"/>',
+          arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+        };
+        const sets = {
+          "menu-company": ["users", "scale", "megaphone", "messages"],
+          "b2b-panel-industries": [
+            "server",
+            "landmark",
+            "shield",
+            "home",
+            "factory",
+            "hardhat",
+            "shopping",
+            "droplet",
+            "graduation",
+            "car",
+            "truck",
+            "arrow",
+          ],
+          "b2b-panel-professionals": [
+            "crown",
+            "calculator",
+            "database",
+            "megaphone",
+            "code",
+            "briefcase",
+            "crown",
+            "server",
+            "users",
+            "calculator",
+            "scale",
+            "arrow",
+          ],
+          "b2b-panel-healthcare": [
+            "stethoscope",
+            "doctor",
+            "nurse",
+            "registered",
+            "stethoscope",
+            "hospital",
+            "pill",
+            "tooth",
+            "scissors",
+            "spine",
+            "activity",
+            "arrow",
+          ],
+          "b2b-panel-technology": [
+            "cloud",
+            "cloud",
+            "database",
+            "database",
+            "network",
+            "server",
+            "network",
+            "users",
+            "headset",
+            "cloud",
+            "crown",
+            "arrow",
+          ],
+          "b2b-panel-international": [
+            "leaf",
+            "network",
+            "truck",
+            "shopping",
+            "cloud",
+            "graduation",
+          ],
+          "menu-data-management": [
+            "database",
+            "activity",
+            "code",
+            "briefcase",
+            "messages",
+            "database",
+            "network",
+            "users",
+            "server",
+            "megaphone",
+            "briefcase",
+          ],
+          "menu-resources": ["chart", "messages"],
+        };
 
-          Object.entries(sets).forEach(([menuId, names]) => {
-            document
-              .getElementById(menuId)
-              ?.querySelectorAll("a")
-              .forEach((link, index) => {
-                const icon = document.createElementNS(ns, "svg");
-                icon.setAttribute("class", "menu-icon");
-                icon.setAttribute("viewBox", "0 0 24 24");
-                icon.setAttribute("aria-hidden", "true");
-                icon.setAttribute("focusable", "false");
-                icon.innerHTML = paths[names[index]] || paths.briefcase;
+        Object.entries(sets).forEach(([menuId, names]) => {
+          document
+            .getElementById(menuId)
+            ?.querySelectorAll("a")
+            .forEach((link, index) => {
+              const icon = document.createElementNS(ns, "svg");
+              icon.setAttribute("class", "menu-icon");
+              icon.setAttribute("viewBox", "0 0 24 24");
+              icon.setAttribute("aria-hidden", "true");
+              icon.setAttribute("focusable", "false");
+              icon.innerHTML = paths[names[index]] || paths.briefcase;
+              if (link.classList.contains("b2b-panel-cta")) {
+                link.append(icon);
+              } else {
                 link.prepend(icon);
-              });
-          });
-        })();
-      </script>
+              }
+            });
+        });
+      })();
+    </script>
 
       <script type="module">
         import Lenis from "./vendor/lenis.mjs";
@@ -8961,16 +9291,15 @@
         );
       }
     </script>
-    <script data-child-header-menu>
+    <script>
       (() => {
         const header = document.querySelector(".site-header");
         const hoverMenus = matchMedia("(hover: hover) and (pointer: fine)");
         const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-
         document.querySelectorAll(".b2b-menu").forEach((menu) => {
           const tabs = [...menu.querySelectorAll('[role="tab"]')];
           const panels = [...menu.querySelectorAll('[role="tabpanel"]')];
-          const selectTab = (tab, focus = false) => {
+          const selectTab = (tab, moveFocus = false) => {
             tabs.forEach((candidate) => {
               const selected = candidate === tab;
               candidate.setAttribute("aria-selected", String(selected));
@@ -8979,7 +9308,7 @@
             panels.forEach((panel) => {
               panel.hidden = panel.id !== tab.getAttribute("aria-controls");
             });
-            if (focus) tab.focus();
+            if (moveFocus) tab.focus();
           };
           tabs.forEach((tab, index) => {
             tab.addEventListener("click", () => selectTab(tab));
@@ -8991,39 +9320,35 @@
                 !["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(
                   event.key,
                 )
-              )
+              ) {
                 return;
+              }
               event.preventDefault();
               const backwards =
                 event.key === "ArrowUp" || event.key === "ArrowLeft";
-              selectTab(
-                tabs[
-                  (index + (backwards ? -1 : 1) + tabs.length) % tabs.length
-                ],
-                true,
-              );
+              const nextIndex = backwards
+                ? (index - 1 + tabs.length) % tabs.length
+                : (index + 1) % tabs.length;
+              selectTab(tabs[nextIndex], true);
             });
           });
         });
-
-        const dropdowns = [...document.querySelectorAll(".dd")]
-          .filter((element) => !element.hidden)
-          .map((element) => ({
-            element,
-            button: element.querySelector("button.navbtn"),
-            menu: element.querySelector(".dd-menu"),
-          }))
-          .filter(({ button, menu }) => button && menu);
+        const dds = [...document.querySelectorAll(".dd")].map((el) => ({
+          el,
+          btn: el.querySelector("button.navbtn"),
+          link: el.querySelector("a.navbtn"),
+          menu: el.querySelector(".dd-menu"),
+        }));
         let closeTimer;
         const finishClose = (menu) => {
           clearTimeout(menu.closeTimer);
           menu.classList.remove("is-closing");
           menu.hidden = true;
         };
-        const closeMenu = ({ button, menu }, returnFocus = false) => {
+        const closeMenu = ({ btn, menu }, returnFocus = false) => {
           if (menu.hidden || menu.classList.contains("is-closing")) return;
-          if (returnFocus) button.focus();
-          button.setAttribute("aria-expanded", "false");
+          if (returnFocus) btn.focus();
+          btn.setAttribute("aria-expanded", "false");
           if (reducedMotion.matches) {
             finishClose(menu);
             return;
@@ -9031,61 +9356,151 @@
           menu.classList.add("is-closing");
           menu.closeTimer = setTimeout(() => finishClose(menu), 190);
         };
-        const closeAll = (returnFocus = false) => {
+        const closeAll = (returnFocus) => {
           clearTimeout(closeTimer);
-          dropdowns.forEach((dropdown) => closeMenu(dropdown, returnFocus));
+          dds.forEach((dropdown) => closeMenu(dropdown, returnFocus));
         };
-        const openMenu = ({ button, menu }) => {
+        const openMenu = ({ btn, menu }) => {
+          clearTimeout(closeTimer);
           closeAll(false);
           clearTimeout(menu.closeTimer);
           menu.classList.remove("is-closing");
           menu.hidden = false;
-          button.setAttribute("aria-expanded", "true");
+          btn.setAttribute("aria-expanded", "true");
           const top = header.getBoundingClientRect().bottom;
           menu.style.top = top + "px";
-          menu.style.left = "50%";
+           if (menu.classList.contains("resources-menu")) {
+             const buttonRect = btn.getBoundingClientRect();
+             const halfMenuWidth = menu.offsetWidth / 2;
+             const buttonCenter = buttonRect.left + buttonRect.width / 2;
+             const menuCenter = Math.min(
+               innerWidth - halfMenuWidth - 16,
+               Math.max(halfMenuWidth + 16, buttonCenter),
+             );
+             menu.style.left = menuCenter + "px";
+           } else {
+             menu.style.left = "50%";
+           }
           menu.style.transform = "translateX(-50%)";
           menu.style.maxHeight = innerHeight - top - 16 + "px";
         };
         const scheduleClose = () => {
           clearTimeout(closeTimer);
-          closeTimer = setTimeout(() => closeAll(false), 300);
+          closeTimer = setTimeout(() => closeAll(false), 140);
         };
-
-        dropdowns.forEach((dropdown) => {
-          dropdown.button.addEventListener("click", (event) => {
-            event.stopPropagation();
-            dropdown.menu.hidden
-              ? openMenu(dropdown)
-              : closeMenu(dropdown, false);
+        dds.forEach((d) => {
+          d.btn.addEventListener("click", () => {
+            if (hoverMenus.matches) {
+              openMenu(d);
+              return;
+            }
+            d.menu.hidden ? openMenu(d) : closeAll(false);
           });
-          dropdown.button.addEventListener("mouseenter", () => {
-            if (hoverMenus.matches) openMenu(dropdown);
+          d.btn.addEventListener("mouseenter", () => {
+            if (hoverMenus.matches) openMenu(d);
           });
-          dropdown.menu.addEventListener("mouseenter", () =>
-            clearTimeout(closeTimer),
-          );
-          dropdown.menu.addEventListener("mouseleave", () => {
+          if (d.link) {
+            d.link.addEventListener("mouseenter", () => {
+              if (hoverMenus.matches) openMenu(d);
+            });
+            d.link.addEventListener("focus", () => openMenu(d));
+          }
+          d.el.addEventListener("mouseleave", () => {
             if (hoverMenus.matches) scheduleClose();
           });
-          dropdown.button.addEventListener("keydown", (event) => {
-            if (event.key !== "ArrowDown") return;
-            event.preventDefault();
-            openMenu(dropdown);
-            (
-              dropdown.menu.querySelector('[role="tab"]') ||
-              dropdown.menu.querySelector("a")
-            )?.focus();
+          d.menu.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+          d.btn.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              if (d.menu.hidden) openMenu(d);
+              (
+                d.menu.querySelector('[role="tab"]') ||
+                d.menu.querySelector("a")
+              ).focus();
+            }
+          });
+          d.menu.addEventListener("keydown", (e) => {
+            if (e.target.matches('[role="tab"]')) return;
+            const links = [...d.menu.querySelectorAll("a")],
+              i = links.indexOf(document.activeElement);
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              links[(i + 1) % links.length].focus();
+            }
+            if (e.key === "ArrowUp") {
+              e.preventDefault();
+              links[(i - 1 + links.length) % links.length].focus();
+            }
           });
         });
-
-        document.addEventListener("click", (event) => {
-          if (!event.target.closest(".dd-menu, .navbtn")) closeAll(false);
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeAll(true);
         });
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape") closeAll(true);
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest(".dd")) closeAll(false);
         });
-        addEventListener("resize", () => closeAll(false));
+        window.addEventListener("resize", () => closeAll(false));
+      })();
+    </script>
+    <script>
+      (() => {
+        const ns = "http://www.w3.org/2000/svg";
+        const paths = {
+          arrow: '<path d="M5 12h14m-5-5 5 5-5 5"/>',
+          activity: '<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+          briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v2h4v-2"/>',
+          building: '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 21v-3h4v3"/>',
+          calculator: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8v4H8zM8 14h.01m4 0h.01m4 0h.01M8 18h.01m4 0h.01m4 0h.01"/>',
+          car: '<path d="m5 11 2-5h10l2 5"/><path d="M3 11h18v7H3zM6 18v2m12-2v2"/><circle cx="7" cy="14.5" r="1.5"/><circle cx="17" cy="14.5" r="1.5"/>',
+          chart: '<path d="M4 20V10m6 10V4m6 16v-7m5 7H2"/>',
+          cloud: '<path d="M17.5 19H6a4 4 0 0 1-.5-8A7 7 0 0 1 19 9a5 5 0 0 1-1.5 10Z"/>',
+          code: '<path d="m8 9-4 3 4 3m8-6 4 3-4 3m-2-9-4 12"/>',
+          crown: '<path d="m3 7 4 4 5-7 5 7 4-4-2 12H5L3 7Z"/><path d="M5 19h14"/>',
+          database: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 2 4 3 8 3s8-1 8-3V5M4 11v6c0 2 4 3 8 3s8-1 8-3v-6"/>',
+          droplet: '<path d="M12 2s7 7.2 7 12a7 7 0 0 1-14 0c0-4.8 7-12 7-12Z"/><path d="M9 16c.7 1.3 1.7 2 3 2"/>',
+          graduation: '<path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M7 12v5c3 2 7 2 10 0v-5m4-2v6"/>',
+          hardhat: '<path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M9 15V8m6 7V8"/>',
+          headset: '<path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a2 2 0 0 1-2-2v-2a2 2 0 0 1 1-2Zm16 0h-3v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-1-2Z"/>',
+          factory: '<path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16"/><path d="M8 17h1m3 0h1m3 0h1"/>',
+          home: '<path d="m3 11 9-7 9 7"/><path d="M5 10v10h14V10M9 20v-6h6v6"/>',
+          hospital: '<path d="M4 21V5h10v16M14 9h6v12M8 9h2m-2 4h2m-2 4h2m8-4h-2m2 4h-2M9 5V2m-2 2h4"/>',
+          landmark: '<path d="m3 10 9-6 9 6"/><path d="M5 10h14M6 10v8m4-8v8m4-8v8m4-8v8M4 21h16"/>',
+          leaf: '<path d="M20 4c-8 0-14 4-14 10 0 3 2 5 5 5 6 0 9-7 9-15Z"/><path d="M4 21c2-6 6-10 12-13"/>',
+          messages: '<path d="M21 15a4 4 0 0 1-4 4H8l-5 3 1.5-5A7 7 0 0 1 3 13V8a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v7Z"/><path d="M8 10h8M8 14h5"/>',
+          network: '<circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="m11 7-5 9m7-9 5 9M7 18h10"/>',
+          shield: '<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+          server: '<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6m-6 10h6"/>',
+          scale: '<path d="M12 3v18M5 6h14M5 6l-3 7h6L5 6Zm14 0-3 7h6l-3-7ZM7 21h10"/>',
+          shopping: '<path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/>',
+          truck: '<path d="M3 6h11v11H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+          users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'
+        };
+        const sets = {
+          "menu-company": ["users", "scale", "megaphone", "messages"],
+          "b2b-panel-industries": ["server", "landmark", "shield", "home", "factory", "hardhat", "shopping", "droplet", "graduation", "car", "truck", "arrow"],
+          "b2b-panel-professionals": ["crown", "calculator", "database", "megaphone", "code", "briefcase", "crown", "server", "users", "calculator", "scale", "arrow"],
+          "b2b-panel-healthcare": ["stethoscope", "doctor", "nurse", "registered", "stethoscope", "hospital", "pill", "tooth", "scissors", "spine", "activity", "arrow"],
+          "b2b-panel-technology": ["cloud", "cloud", "database", "database", "network", "server", "network", "users", "headset", "cloud", "crown", "arrow"],
+          "b2b-panel-international": ["leaf", "network", "truck", "shopping", "cloud", "graduation"],
+          "menu-data-management": ["database", "activity", "code", "briefcase", "messages", "database", "network", "users", "server", "megaphone", "briefcase"],
+          "menu-resources": ["chart", "messages"]
+        };
+        const init = () => {
+          Object.entries(sets).forEach(([menuId, names]) => {
+            document.getElementById(menuId)?.querySelectorAll("a").forEach((link, index) => {
+              if (link.querySelector(":scope > svg.menu-icon")) return;
+              const icon = document.createElementNS(ns, "svg");
+              icon.setAttribute("class", "menu-icon");
+              icon.setAttribute("viewBox", "0 0 24 24");
+              icon.setAttribute("aria-hidden", "true");
+              icon.setAttribute("focusable", "false");
+              icon.innerHTML = paths[names[index]] || paths.briefcase;
+              link.classList.contains("b2b-panel-cta") ? link.append(icon) : link.prepend(icon);
+            });
+          });
+        };
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+        else init();
       })();
     </script>
   </body>
