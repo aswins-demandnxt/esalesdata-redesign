@@ -2841,6 +2841,60 @@
 }
 
 </style>
+    <style>
+/* ===== International: fields section ===== */
+      .fx { position: relative; padding: 84px 0 92px; background: var(--paper); }
+      .fx-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: end; margin-bottom: 34px; }
+      .fx-head h2 { margin: 0; font-size: clamp(2rem, 3.6vw, 3.15rem); font-weight: 600; }
+      .fx-head p { max-width: 460px; justify-self: end; margin: 0; color: var(--muted); }
+      .fx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+      .fx-card { --band: var(--ink); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 18px 44px rgba(6, 20, 38, 0.06); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; }
+      .fx-card:hover { transform: translateY(-3px); border-color: rgba(122, 18, 48, 0.4); box-shadow: 0 26px 56px rgba(122, 18, 48, 0.14); }
+      .fx-c1 { --band: #061426; }
+      .fx-c2 { --band: #061426; }
+      .fx-c3 { --band: #061426; }
+      .fx-c4 { --band: #061426; }
+      .fx-band { display: flex; align-items: center; gap: 16px; padding: 28px 24px; background: var(--band); color: #fff; }
+      .fx-ic { display: grid; flex: none; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #fff; color: var(--band); }
+      .fx-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .fx-band h3 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 600; color: #fff; }
+      .fx-band p { margin: 0; color: #f5dbe2; font-size: 13.5px; line-height: 1.3; }
+      .fx-list { display: flex; flex-direction: column; flex: 1; margin: 0; padding: 14px 24px 0; list-style: none; }
+      .fx-list li { display: flex; align-items: center; gap: 14px; min-height: 62px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 500; transition: color 0.25s, padding 0.25s; }
+      .fx-list li:last-child { border-bottom: 0; }
+      .fx-list li svg { flex: none; width: 17px; height: 17px; fill: none; stroke: var(--band); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .fx-list li:hover { padding-left: 6px; color: var(--band); }
+      .fx-more { margin: 0; padding: 4px 24px 24px; color: var(--band); font-size: 15px; font-weight: 700; }
+      .fx-custom { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px 24px; margin-top: 24px; padding: 24px 28px; border-radius: 22px; color: #fff; background: linear-gradient(115deg, #061426 0%, #3a0f26 55%, #7a1230 100%); box-shadow: 0 22px 56px rgba(6, 20, 38, 0.18); }
+      .fx-custom-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #fff; color: var(--green); }
+      .fx-custom-ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .fx-custom-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; min-width: 0; }
+      .fx-custom h3 { margin: 0; font-size: 1.5rem; font-weight: 600; color: #fff; }
+      .fx-custom p { margin: 0; color: #f5dbe2; }
+      .fx-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #fff; color: var(--green); font-weight: 700; font-size: 15px; white-space: nowrap; transition: transform 0.25s, box-shadow 0.25s; }
+      .fx-cta svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s; }
+      .fx-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28); }
+      .fx-cta:hover svg { transform: translateX(3px); }
+      .fx-cta:focus-visible { outline: 3px solid #ff8296; outline-offset: 3px; }
+      .fx-note { margin: 18px 0 0; color: var(--muted); font-size: 13px; }
+      .js .fx-reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s, border-color 0.3s; }
+      .js .fx-reveal.in { opacity: 1; transform: none; }
+      .js .fx-card.in:hover { transform: translateY(-3px); }
+      @media (max-width: 1020px) {
+        .fx-head { grid-template-columns: 1fr; }
+        .fx-head p { justify-self: start; }
+        .fx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 720px) { .fx { padding: 64px 0 72px; } .fx-custom { grid-template-columns: auto minmax(0, 1fr); } .fx-cta { grid-column: 1 / -1; justify-content: center; } }
+      @media (max-width: 620px) {
+        .fx-grid { grid-template-columns: 1fr; gap: 20px; }
+        .fx-custom { padding: 22px 20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fx-card, .fx-cta, .fx-cta svg, .fx-list li { transition: none; }
+        .js .fx-reveal { opacity: 1; transform: none; transition: none; }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header">
@@ -3945,6 +3999,43 @@
 
   <p class="country-coverage__note">Figures are indicative. Country availability and counts are confirmed during project scoping.</p>
 </section>
+
+<section class="fx" id="fields" aria-labelledby="fields-title">
+      <div class="shell">
+        <div class="fx-head fx-reveal">
+          <h2 id="fields-title">Select the fields for your international data</h2>
+          <p>Every dataset is built from the details you choose. Pick from the fields below, or ask for another and we scope it with you.</p>
+        </div>
+        <div class="fx-grid">
+        <article class="fx-card fx-c1 fx-reveal" aria-labelledby="fx-t0">
+          <header class="fx-band"><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.5-1.5 1.7-2.3 3.2-2.3s2.7.8 3.2 2.3M14.5 10h4M14.5 14h4"/></svg></span><div><h3 id="fx-t0">Contact</h3><p>How to reach them</p></div></header>
+          <ul class="fx-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Full Name</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Email Address</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Official Email</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Phone Number</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Postal Address</span></li></ul>
+          <p class="fx-more">And more</p>
+        </article>
+        <article class="fx-card fx-c2 fx-reveal" aria-labelledby="fx-t1">
+          <header class="fx-band"><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="10" height="17" rx="1.5"/><path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3"/></svg></span><div><h3 id="fx-t1">Company</h3><p>About the business</p></div></header>
+          <ul class="fx-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Company Name</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Company Website</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Company Size</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Business Revenue</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Assets Size</span></li></ul>
+          <p class="fx-more">And more</p>
+        </article>
+        <article class="fx-card fx-c3 fx-reveal" aria-labelledby="fx-t2">
+          <header class="fx-band"><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></span><div><h3 id="fx-t2">Classification</h3><p>How it is classified</p></div></header>
+          <ul class="fx-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>SIC Code</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>NAICS Code</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Industry Affiliation</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Ownership Type</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Entity Type</span></li></ul>
+          <p class="fx-more">And more</p>
+        </article>
+        <article class="fx-card fx-c4 fx-reveal" aria-labelledby="fx-t3">
+          <header class="fx-band"><span class="fx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><div><h3 id="fx-t3">Role and location</h3><p>Who and where</p></div></header>
+          <ul class="fx-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Job Title</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Work Experience</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Demographics</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Country</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Geographical Location</span></li></ul>
+          <p class="fx-more">And more</p>
+        </article>
+        </div>
+        <div class="fx-custom fx-reveal">
+          <span class="fx-custom-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.9"/><circle cx="15" cy="12" r="1.9"/><circle cx="8" cy="17" r="1.9"/></svg></span>
+          <div class="fx-custom-copy"><h3>Custom fields</h3><p>Need a field that is not listed? We scope it with you.</p></div>
+          <a class="fx-cta" href="https://www.esalesdata.com/contact-us/"><span>Discuss your fields</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p class="fx-note">Field availability varies by country and is confirmed during project scoping.</p>
+      </div>
+    </section>
     </main>
 
     <footer class="footer">
@@ -5061,5 +5152,13 @@ show(0);
 })();
 </script>
       <script src="assets/international-globe.js" defer></script>
+    <script>
+(function () {
+        var items = [].slice.call(document.querySelectorAll(".fx-reveal"));
+        if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach(function (e) { e.classList.add("in"); }); return; }
+        var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: 0.12 });
+        items.forEach(function (e, i) { e.style.transitionDelay = (e.classList.contains("fx-card") ? (i - 1) * 70 : 0) + "ms"; io.observe(e); });
+      })();
+    </script>
   </body>
 </html>
