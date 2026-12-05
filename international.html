@@ -2246,8 +2246,8 @@
       .gr::before {
         position: absolute;
         inset: 0;
-        background: radial-gradient(#c9d2de 1.2px, transparent 1.4px) 0 0 /
-          22px 22px;
+        background: radial-gradient(#c9d2de 1.2px, transparent 1.4px) 0 0 / 22px
+          22px;
         content: "";
         opacity: 0.55;
         -webkit-mask-image: linear-gradient(180deg, #000, transparent 70%);
@@ -2303,7 +2303,10 @@
         color: #061426;
         text-align: left;
         cursor: pointer;
-        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        transition:
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
       }
       .gr-row:hover {
         background: #f6f2ef;
@@ -2315,8 +2318,12 @@
         place-items: center;
         border-radius: 50%;
         background: #fff;
-        box-shadow: 0 0 0 1px #d8dee7, 0 8px 18px rgba(6, 20, 38, 0.14);
-        transition: box-shadow 0.3s, transform 0.4s;
+        box-shadow:
+          0 0 0 1px #d8dee7,
+          0 8px 18px rgba(6, 20, 38, 0.14);
+        transition:
+          box-shadow 0.3s,
+          transform 0.4s;
       }
       .gr-ic img {
         display: block;
@@ -2355,7 +2362,10 @@
         font-style: normal;
         font-weight: 600;
         line-height: 1;
-        transition: background 0.3s, color 0.3s, border-color 0.3s;
+        transition:
+          background 0.3s,
+          color 0.3s,
+          border-color 0.3s;
       }
       .gr-row[aria-selected="true"] {
         background: #7a1230;
@@ -2363,7 +2373,9 @@
         box-shadow: 0 14px 28px rgba(122, 18, 48, 0.3);
       }
       .gr-row[aria-selected="true"] .gr-ic {
-        box-shadow: 0 0 0 3px #fff, 0 8px 18px rgba(0, 0, 0, 0.3);
+        box-shadow:
+          0 0 0 3px #fff,
+          0 8px 18px rgba(0, 0, 0, 0.3);
       }
       .gr-row[aria-selected="true"] .gr-pl i {
         border-color: rgba(255, 255, 255, 0.3);
@@ -2465,7 +2477,9 @@
         content: "";
       }
       @keyframes grspin {
-        to { transform: rotate(360deg); }
+        to {
+          transform: rotate(360deg);
+        }
       }
       .gr-pin {
         position: absolute;
@@ -2484,8 +2498,13 @@
         font-weight: 700;
         white-space: nowrap;
         cursor: pointer;
-        box-shadow: 0 0 0 1px rgba(245, 219, 226, 0.3), 0 6px 16px rgba(0, 0, 0, 0.35);
-        transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+        box-shadow:
+          0 0 0 1px rgba(245, 219, 226, 0.3),
+          0 6px 16px rgba(0, 0, 0, 0.35);
+        transition:
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
         will-change: transform, opacity;
       }
       .gr-pin b {
@@ -2513,8 +2532,14 @@
         animation: grping 1.8s ease-out infinite;
       }
       @keyframes grping {
-        0% { transform: scale(0.6); opacity: 1; }
-        100% { transform: scale(3); opacity: 0; }
+        0% {
+          transform: scale(0.6);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(3);
+          opacity: 0;
+        }
       }
       .gr-info {
         position: relative;
@@ -2528,8 +2553,14 @@
         animation: grsw 0.5s ease both;
       }
       @keyframes grsw {
-        from { transform: translateY(8px); opacity: 0; }
-        to { transform: none; opacity: 1; }
+        from {
+          transform: translateY(8px);
+          opacity: 0;
+        }
+        to {
+          transform: none;
+          opacity: 1;
+        }
       }
       .gr-info h3 {
         margin: 0 0 6px;
@@ -2556,7 +2587,9 @@
         font-size: 15px;
         font-weight: 700;
         white-space: nowrap;
-        transition: background 0.25s, transform 0.25s;
+        transition:
+          background 0.25s,
+          transform 0.25s;
       }
       .gr-btn:hover {
         transform: translateY(-2px);
@@ -2668,7 +2701,7 @@
         }
       }
     </style>
-  <style>
+    <style>
       /* International hero: site spacing system (shell 1240, 64px/32px gutters) */
       .international-hero {
         --ih-h: clamp(120px, 15vw, 210px);
@@ -2683,9 +2716,14 @@
         margin-inline: auto;
       }
       @media (min-width: 720px) {
-        .international-hero .international-hero__inner { width: min(calc(100% - 64px), var(--page)); }
+        .international-hero .international-hero__inner {
+          width: min(calc(100% - 64px), var(--page));
+        }
       }
-      .international-hero__breadcrumb { margin: 0 0 24px; font-size: 14px; }
+      .international-hero__breadcrumb {
+        margin: 0 0 24px;
+        font-size: 14px;
+      }
       .international-hero h1 {
         max-width: 22ch;
         margin: 0 auto 24px;
@@ -2695,153 +2733,323 @@
         letter-spacing: -0.035em;
         text-wrap: balance;
       }
-      .international-hero__copy { gap: clamp(32px, 4vw, 48px); margin: 0 auto 32px; }
-      .international-hero__copy p { max-width: 590px; color: var(--muted); font-size: 17px; line-height: 1.55; }
-      .international-hero__copy p:first-child { justify-self: start; }
-      .international-hero__copy p:last-child { justify-self: end; }
-      .international-hero__actions { gap: 16px; }
-      .international-hero__actions .button { min-height: 52px; padding-inline: 22px; }
-      .ih-band { position: absolute; left: 0; right: 0; bottom: 0; z-index: 0; height: var(--ih-h); pointer-events: none; }
-      .ih-band svg { display: block; width: 100%; height: 100%; }
-      .ih-shine { animation: ih-shine 8s ease-in-out infinite; }
-      @keyframes ih-shine { 0% { transform: skewX(-20deg) translateX(0); } 55%, 100% { transform: skewX(-20deg) translateX(2200px); } }
-      @media (max-width: 719px) {
-        .international-hero { --ih-h: 96px; padding: 16px 0 112px; }
-        .international-hero__copy p:last-child { justify-self: start; }
+      .international-hero__copy {
+        gap: clamp(32px, 4vw, 48px);
+        margin: 0 auto 32px;
       }
-      @media (prefers-reduced-motion: reduce) { .ih-shine { animation: none; display: none; } }
-</style>
-<style>
-.country-coverage {
-  --coverage-ink: #0b1426;
-  --coverage-muted: #5b2635;
-  --coverage-burgundy: #8a1538;
-  --coverage-burgundy-dark: #6f102d;
-  --coverage-bg: #f7e8ec;
-  --coverage-tab-bg: rgba(138, 21, 56, 0.08);
-  --coverage-tab-hover: rgba(138, 21, 56, 0.14);
-  --coverage-panel-bg: #ffffff;
-  --coverage-line: #e3e6ee;
-  color: var(--coverage-ink);
-  background: var(--coverage-bg);
-  font-family: "Switzer", Arial, sans-serif;
-}
-
-.country-coverage {
-  max-width: 1352px;
-  margin: 0 auto;
-  padding: clamp(40px, 6vw, 72px) clamp(20px, 4.7vw, 63px) 56px;
-}
-
-.country-coverage__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 24px 64px;
-  margin-bottom: 48px;
-}
-.country-coverage__title {
-  margin: 0;
-  max-width: 640px;
-  font-size: clamp(32px, 4vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-weight: 800;
-}
-.country-coverage__intro { margin: 0; max-width: 420px; font-size: 17px; line-height: 1.6; color: var(--coverage-muted); }
-
-/* Region tabs, joined to the panel below */
-.coverage-tabs { display: flex; gap: 6px; }
-.coverage-tab {
-  flex: 1 1 0;
-  min-width: 0;
-  padding: 18px 20px;
-  border: 0;
-  border-radius: 16px 16px 0 0;
-  background: var(--coverage-tab-bg);
-  font: inherit;
-  text-align: left;
-  color: var(--coverage-ink);
-  cursor: pointer;
-  transition: background-color 240ms ease, color 240ms ease, transform 240ms ease;
-}
-.coverage-tab__name { display: block; font-size: 19px; font-weight: 600; }
-.coverage-tab:hover { background: var(--coverage-tab-hover); }
-.coverage-tab[aria-selected="true"] { transform: translateY(-3px); background: var(--coverage-panel-bg); }
-.coverage-tab[aria-selected="true"] .coverage-tab__name { font-weight: 800; color: var(--coverage-burgundy); }
-.coverage-tab:focus-visible, .coverage-cta:focus-visible { outline: 3px solid var(--coverage-burgundy); outline-offset: 2px; }
-
-/* Panel */
-.coverage-panel {
-  display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 56px;
-  padding: 40px;
-  background: var(--coverage-panel-bg);
-  border-radius: 0 0 24px 24px;
-}
-.coverage-panel:focus-visible { outline: 3px solid var(--coverage-burgundy); outline-offset: 2px; }
-.coverage-panel.is-switching > * { animation: coverage-panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.coverage-panel.is-switching > table { animation-delay: 55ms; }
-@keyframes coverage-panel-in {
-  from { transform: translateY(14px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
-}
-
-.coverage-panel__name { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
-.coverage-panel__sub { margin: 8px 0 28px; font-size: 16px; line-height: 1.5; color: var(--coverage-muted); }
-.coverage-panel__total { font-size: 64px; line-height: 1; letter-spacing: -0.03em; font-weight: 800; color: var(--coverage-burgundy); }
-.coverage-panel__label { margin: 6px 0 28px; font-size: 16px; color: var(--coverage-muted); }
-
-.coverage-cta {
-  display: inline-block;
-  padding: 12px 18px;
-  border-radius: 8px;
-  background: var(--coverage-burgundy);
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-}
-.coverage-cta:hover { background: var(--coverage-burgundy-dark); }
-
-.country-coverage table { width: 100%; border-collapse: collapse; }
-.country-coverage th { padding: 0 0 8px; font-size: 13px; font-weight: 600; text-align: right; color: var(--coverage-muted); }
-.country-coverage th:nth-child(-n+2) { text-align: left; }
-.country-coverage td {
-  padding: 14px 0;
-  border-top: 1px solid var(--coverage-line);
-  font-size: 18px;
-  font-weight: 700;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.country-coverage td.rank { width: 44px; text-align: left; font-size: 15px; color: var(--coverage-muted); }
-.country-coverage td.country { text-align: left; font-weight: 600; }
-.country-coverage td.num { width: 120px; }
-.coverage-sr-only { position: absolute; left: -9999px; }
-
-.country-coverage__note { margin: 40px 0 0; font-size: 14px; color: var(--coverage-muted); }
-
-@media (max-width: 900px) {
-  .coverage-tabs { overflow-x: auto; padding-bottom: 0; }
-  .coverage-tab { flex: 0 0 auto; min-width: 140px; padding: 14px 16px; }
-  .coverage-tab__name { font-size: 17px; }
-  .coverage-panel { grid-template-columns: 1fr; gap: 28px; padding: 24px 20px; border-radius: 0 0 20px 20px; }
-  .coverage-panel__name { font-size: 32px; }
-  .coverage-panel__total { font-size: 48px; }
-  .country-coverage td { font-size: 16px; }
-  .country-coverage td.num { width: 76px; }
-  .country-coverage td.rank { width: 28px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .coverage-tab { transition: none; }
-  .coverage-panel.is-switching > * { animation: none; }
-}
-
-</style>
+      .international-hero__copy p {
+        max-width: 590px;
+        color: var(--muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      .international-hero__copy p:first-child {
+        justify-self: start;
+      }
+      .international-hero__copy p:last-child {
+        justify-self: end;
+      }
+      .international-hero__actions {
+        gap: 16px;
+      }
+      .international-hero__actions .button {
+        min-height: 52px;
+        padding-inline: 22px;
+      }
+      .ih-band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 0;
+        height: var(--ih-h);
+        pointer-events: none;
+      }
+      .ih-band svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .ih-shine {
+        animation: ih-shine 8s ease-in-out infinite;
+      }
+      @keyframes ih-shine {
+        0% {
+          transform: skewX(-20deg) translateX(0);
+        }
+        55%,
+        100% {
+          transform: skewX(-20deg) translateX(2200px);
+        }
+      }
+      @media (max-width: 719px) {
+        .international-hero {
+          --ih-h: 96px;
+          padding: 16px 0 112px;
+        }
+        .international-hero__copy p:last-child {
+          justify-self: start;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ih-shine {
+          animation: none;
+          display: none;
+        }
+      }
+    </style>
     <style>
+      .country-coverage {
+        --coverage-ink: #0b1426;
+        --coverage-muted: #5b2635;
+        --coverage-burgundy: #8a1538;
+        --coverage-burgundy-dark: #6f102d;
+        --coverage-bg: #fff7f9;
+        --coverage-tab-bg: rgba(138, 21, 56, 0.08);
+        --coverage-tab-hover: rgba(138, 21, 56, 0.14);
+        --coverage-panel-bg: #ffffff;
+        --coverage-line: #e3e6ee;
+        color: var(--coverage-ink);
+        background: var(--coverage-bg);
+        font-family: "Switzer", Arial, sans-serif;
+      }
+
+      .country-coverage {
+        max-width: 1352px;
+        margin: 0 auto;
+        padding: clamp(40px, 6vw, 72px) clamp(20px, 4.7vw, 63px) 56px;
+      }
+
+      .country-coverage__head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 24px 64px;
+        margin-bottom: 48px;
+      }
+      .country-coverage__title {
+        margin: 0;
+        max-width: 640px;
+        font-size: clamp(32px, 4vw, 46px);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+      .country-coverage__intro {
+        margin: 0;
+        max-width: 420px;
+        font-size: 17px;
+        line-height: 1.6;
+        color: var(--coverage-ink);
+      }
+
+      /* Region tabs, joined to the panel below */
+      .coverage-card {
+        filter: drop-shadow(0 16px 26px rgba(11, 20, 38, 0.1));
+      }
+      .coverage-tabs {
+        display: flex;
+        gap: 6px;
+      }
+      .coverage-tab {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 18px 20px;
+        border: 0;
+        border-radius: 16px 16px 0 0;
+        background: var(--coverage-tab-bg);
+        font: inherit;
+        text-align: left;
+        color: var(--coverage-ink);
+        cursor: pointer;
+        transition:
+          background-color 240ms ease,
+          color 240ms ease,
+          transform 240ms ease;
+      }
+      .coverage-tab__name {
+        display: block;
+        font-size: 19px;
+        font-weight: 600;
+      }
+      .coverage-tab:hover {
+        background: var(--coverage-tab-hover);
+      }
+      .coverage-tab[aria-selected="true"] {
+        transform: translateY(-3px);
+        background: var(--coverage-panel-bg);
+      }
+      .coverage-tab[aria-selected="true"] .coverage-tab__name {
+        font-weight: 800;
+        color: var(--coverage-burgundy);
+      }
+      .coverage-tab:focus-visible,
+      .coverage-cta:focus-visible {
+        outline: 3px solid var(--coverage-burgundy);
+        outline-offset: 2px;
+      }
+
+      /* Panel */
+      .coverage-panel {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 56px;
+        padding: 40px;
+        background: var(--coverage-panel-bg);
+        border-radius: 0 0 24px 24px;
+      }
+      .coverage-panel:focus-visible {
+        outline: 3px solid var(--coverage-burgundy);
+        outline-offset: 2px;
+      }
+      .coverage-panel.is-switching > * {
+        animation: coverage-panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .coverage-panel.is-switching > table {
+        animation-delay: 55ms;
+      }
+      @keyframes coverage-panel-in {
+        from {
+          transform: translateY(14px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .coverage-panel__name {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .coverage-panel__sub {
+        margin: 8px 0 28px;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--coverage-muted);
+      }
+      .coverage-panel__total {
+        font-size: 64px;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        color: var(--coverage-burgundy);
+      }
+      .coverage-panel__label {
+        margin: 6px 0 28px;
+        font-size: 16px;
+        color: var(--coverage-muted);
+      }
+
+      .coverage-cta {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: var(--coverage-burgundy);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .coverage-cta:hover {
+        background: var(--coverage-burgundy-dark);
+      }
+
+      .country-coverage table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .country-coverage th {
+        padding: 0 0 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-align: right;
+        color: var(--coverage-muted);
+      }
+      .country-coverage th:nth-child(-n + 2) {
+        text-align: left;
+      }
+      .country-coverage td {
+        padding: 14px 0;
+        border-top: 1px solid var(--coverage-line);
+        font-size: 18px;
+        font-weight: 700;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .country-coverage td.rank {
+        width: 44px;
+        text-align: left;
+        font-size: 15px;
+        color: var(--coverage-muted);
+      }
+      .country-coverage td.country {
+        text-align: left;
+        font-weight: 600;
+      }
+      .country-coverage td.num {
+        width: 120px;
+      }
+      .coverage-sr-only {
+        position: absolute;
+        left: -9999px;
+      }
+
+      .country-coverage__note {
+        margin: 40px 0 0;
+        font-size: 14px;
+        color: var(--coverage-muted);
+      }
+
+      @media (max-width: 900px) {
+        .coverage-tabs {
+          overflow-x: auto;
+          padding-bottom: 0;
+        }
+        .coverage-tab {
+          flex: 0 0 auto;
+          min-width: 140px;
+          padding: 14px 16px;
+        }
+        .coverage-tab__name {
+          font-size: 17px;
+        }
+        .coverage-panel {
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 24px 20px;
+          border-radius: 0 0 20px 20px;
+        }
+        .coverage-panel__name {
+          font-size: 32px;
+        }
+        .coverage-panel__total {
+          font-size: 48px;
+        }
+        .country-coverage td {
+          font-size: 16px;
+        }
+        .country-coverage td.num {
+          width: 76px;
+        }
+        .country-coverage td.rank {
+          width: 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .coverage-tab {
+          transition: none;
+        }
+        .coverage-panel.is-switching > * {
+          animation: none;
+        }
+      }
+    </style>
+  <style>
 /* ===== International: fields section ===== */
       .fx { position: relative; padding: 84px 0 92px; background: var(--paper); }
       .fx-head { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: end; margin-bottom: 34px; }
@@ -2895,7 +3103,7 @@
         .js .fx-reveal { opacity: 1; transform: none; transition: none; }
       }
     </style>
-  </head>
+</head>
   <body>
     <header class="site-header">
       <nav class="nav nav-shell" aria-label="Main navigation">
@@ -3679,29 +3887,98 @@
     </header>
 
     <main id="main">
-      <section class="international-hero" id="top" aria-labelledby="international-title">
-        <div class="ih-band" aria-hidden="true"><svg viewBox="0 0 1500 590" preserveAspectRatio="none" focusable="false">
-<defs>
-<linearGradient id="ihNavy" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#061426"/><stop offset="1" stop-color="#10305a"/></linearGradient>
-<linearGradient id="ihRibA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a1230"/><stop offset=".55" stop-color="#c91839"/><stop offset="1" stop-color="#ff8296"/></linearGradient>
-<linearGradient id="ihShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-<clipPath id="ihRibClip"><path d="M520,366.5 C 820,420 1140,385 1560,236 L1560,363.0 L1544.9,369.2 L1529.9,375.4 L1514.8,381.5 L1499.7,387.5 L1484.6,393.4 L1469.6,399.2 L1454.5,404.8 L1439.4,410.3 L1424.3,415.7 L1409.3,420.9 L1394.2,426.0 L1379.1,430.9 L1364.1,435.7 L1349.0,440.2 L1333.9,444.6 L1318.8,448.8 L1303.8,452.8 L1288.7,456.6 L1273.6,460.2 L1258.6,463.6 L1243.5,466.8 L1228.4,469.8 L1213.3,472.6 L1198.3,475.1 L1183.2,477.5 L1168.1,479.6 L1153.0,481.5 L1138.0,483.1 L1122.9,484.5 L1107.8,485.7 L1092.8,486.7 L1077.7,487.4 L1062.6,487.9 L1047.5,488.1 L1032.5,488.1 L1017.4,487.9 L1002.3,487.4 L987.2,486.7 L972.2,485.8 L957.1,484.6 L942.0,483.2 L927.0,481.4 L911.9,479.4 L896.8,477.2 L881.7,474.8 L866.7,472.2 L851.6,469.4 L836.5,466.4 L821.4,463.2 L806.4,459.9 L791.3,456.3 L776.2,452.6 L761.2,448.7 L746.1,444.6 L731.0,440.3 L715.9,435.8 L700.9,431.1 L685.8,426.3 L670.7,421.6 L655.7,417.1 L640.6,412.3 L625.5,407.4 L610.4,402.2 L595.4,396.9 L580.3,391.4 L565.2,385.7 L550.1,379.8 L535.1,373.7 L520.0,367.5 Z"/></clipPath>
-</defs>
-<path d="M-60,-60 L-40.0,-30.0 L-12.7,-3.9 L14.6,21.5 L41.9,46.1 L69.1,70.0 L96.4,93.2 L123.6,115.6 L150.8,137.4 L177.9,158.4 L205.1,178.7 L232.1,198.4 L259.2,217.3 L286.2,235.6 L313.1,253.1 L340.0,270.1 L366.8,286.3 L393.5,301.9 L420.2,316.9 L446.8,331.2 L473.3,344.8 L499.7,357.9 L526.0,370.3 L552.2,382.1 L578.4,393.2 L604.4,403.8 L630.3,413.8 L656.1,423.1 L681.8,431.9 L707.3,440.1 L732.8,447.8 L758.0,454.8 L783.2,461.3 L808.2,467.3 L833.1,472.7 L857.8,477.5 L882.3,481.9 L906.7,485.6 L931.0,488.9 L949.6,491.0 L968.7,492.6 L987.6,493.8 L1006.4,494.6 L1025.0,495.1 L1043.4,495.2 L1061.7,494.9 L1079.8,494.3 L1097.8,493.4 L1115.6,492.1 L1133.2,490.6 L1150.8,488.7 L1168.1,486.6 L1185.4,484.1 L1202.4,481.5 L1219.4,478.5 L1236.2,475.3 L1252.9,471.9 L1269.4,468.2 L1285.8,464.3 L1302.1,460.2 L1318.3,456.0 L1334.3,451.5 L1350.2,446.9 L1366.0,442.0 L1381.7,437.1 L1397.3,432.0 L1412.8,426.7 L1428.1,421.4 L1443.4,415.9 L1458.5,410.3 L1473.6,404.6 L1488.5,398.9 L1503.3,393.1 L1518.1,387.2 L1532.8,381.2 L1547.3,375.3 L1560,640 L-60,640 Z" fill="url(#ihNavy)"/>
-<path d="M-40.0,-30.0 L-12.7,-3.9 L14.6,21.5 L41.9,46.1 L69.1,70.0 L96.4,93.2 L123.6,115.6 L150.8,137.4 L177.9,158.4 L205.1,178.7 L232.1,198.4 L259.2,217.3 L286.2,235.6 L313.1,253.1 L340.0,270.1 L366.8,286.3 L393.5,301.9 L420.2,316.9 L446.8,331.2 L473.3,344.8 L499.7,357.9 L526.0,370.3 L552.2,382.1 L578.4,393.2 L604.4,403.8 L630.3,413.8 L656.1,423.1 L681.8,431.9 L707.3,440.1 L732.8,447.8 L758.0,454.8 L783.2,461.3 L808.2,467.3 L833.1,472.7 L857.8,477.5 L882.3,481.9 L906.7,485.6 L931.0,488.9 L949.6,491.0 L968.7,492.6 L987.6,493.8 L1006.4,494.6 L1025.0,495.1 L1043.4,495.2 L1061.7,494.9 L1079.8,494.3 L1097.8,493.4 L1115.6,492.1 L1133.2,490.6 L1150.8,488.7 L1168.1,486.6 L1185.4,484.1 L1202.4,481.5 L1219.4,478.5 L1236.2,475.3 L1252.9,471.9 L1269.4,468.2 L1285.8,464.3 L1302.1,460.2 L1318.3,456.0 L1334.3,451.5 L1350.2,446.9 L1366.0,442.0 L1381.7,437.1 L1397.3,432.0 L1412.8,426.7 L1428.1,421.4 L1443.4,415.9 L1458.5,410.3 L1473.6,404.6 L1488.5,398.9 L1503.3,393.1 L1518.1,387.2 L1532.8,381.2 L1547.3,375.3" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-<path d="M520,366.5 C 820,420 1140,385 1560,236 L1560,363.0 L1544.9,369.2 L1529.9,375.4 L1514.8,381.5 L1499.7,387.5 L1484.6,393.4 L1469.6,399.2 L1454.5,404.8 L1439.4,410.3 L1424.3,415.7 L1409.3,420.9 L1394.2,426.0 L1379.1,430.9 L1364.1,435.7 L1349.0,440.2 L1333.9,444.6 L1318.8,448.8 L1303.8,452.8 L1288.7,456.6 L1273.6,460.2 L1258.6,463.6 L1243.5,466.8 L1228.4,469.8 L1213.3,472.6 L1198.3,475.1 L1183.2,477.5 L1168.1,479.6 L1153.0,481.5 L1138.0,483.1 L1122.9,484.5 L1107.8,485.7 L1092.8,486.7 L1077.7,487.4 L1062.6,487.9 L1047.5,488.1 L1032.5,488.1 L1017.4,487.9 L1002.3,487.4 L987.2,486.7 L972.2,485.8 L957.1,484.6 L942.0,483.2 L927.0,481.4 L911.9,479.4 L896.8,477.2 L881.7,474.8 L866.7,472.2 L851.6,469.4 L836.5,466.4 L821.4,463.2 L806.4,459.9 L791.3,456.3 L776.2,452.6 L761.2,448.7 L746.1,444.6 L731.0,440.3 L715.9,435.8 L700.9,431.1 L685.8,426.3 L670.7,421.6 L655.7,417.1 L640.6,412.3 L625.5,407.4 L610.4,402.2 L595.4,396.9 L580.3,391.4 L565.2,385.7 L550.1,379.8 L535.1,373.7 L520.0,367.5 Z" fill="url(#ihRibA)"/>
-<g clip-path="url(#ihRibClip)"><rect class="ih-shine" x="-260" y="0" width="260" height="590" fill="url(#ihShine)" transform="skewX(-20)"/></g>
-</svg></div>
+      <section
+        class="international-hero"
+        id="top"
+        aria-labelledby="international-title"
+      >
+        <div class="ih-band" aria-hidden="true">
+          <svg
+            viewBox="0 0 1500 590"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <defs>
+              <linearGradient id="ihNavy" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#061426" />
+                <stop offset="1" stop-color="#10305a" />
+              </linearGradient>
+              <linearGradient id="ihRibA" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#7a1230" />
+                <stop offset=".55" stop-color="#c91839" />
+                <stop offset="1" stop-color="#ff8296" />
+              </linearGradient>
+              <linearGradient id="ihShine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fff" stop-opacity="0" />
+                <stop offset=".5" stop-color="#fff" stop-opacity=".5" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </linearGradient>
+              <clipPath id="ihRibClip">
+                <path
+                  d="M520,366.5 C 820,420 1140,385 1560,236 L1560,363.0 L1544.9,369.2 L1529.9,375.4 L1514.8,381.5 L1499.7,387.5 L1484.6,393.4 L1469.6,399.2 L1454.5,404.8 L1439.4,410.3 L1424.3,415.7 L1409.3,420.9 L1394.2,426.0 L1379.1,430.9 L1364.1,435.7 L1349.0,440.2 L1333.9,444.6 L1318.8,448.8 L1303.8,452.8 L1288.7,456.6 L1273.6,460.2 L1258.6,463.6 L1243.5,466.8 L1228.4,469.8 L1213.3,472.6 L1198.3,475.1 L1183.2,477.5 L1168.1,479.6 L1153.0,481.5 L1138.0,483.1 L1122.9,484.5 L1107.8,485.7 L1092.8,486.7 L1077.7,487.4 L1062.6,487.9 L1047.5,488.1 L1032.5,488.1 L1017.4,487.9 L1002.3,487.4 L987.2,486.7 L972.2,485.8 L957.1,484.6 L942.0,483.2 L927.0,481.4 L911.9,479.4 L896.8,477.2 L881.7,474.8 L866.7,472.2 L851.6,469.4 L836.5,466.4 L821.4,463.2 L806.4,459.9 L791.3,456.3 L776.2,452.6 L761.2,448.7 L746.1,444.6 L731.0,440.3 L715.9,435.8 L700.9,431.1 L685.8,426.3 L670.7,421.6 L655.7,417.1 L640.6,412.3 L625.5,407.4 L610.4,402.2 L595.4,396.9 L580.3,391.4 L565.2,385.7 L550.1,379.8 L535.1,373.7 L520.0,367.5 Z"
+                />
+              </clipPath>
+            </defs>
+            <path
+              d="M-60,-60 L-40.0,-30.0 L-12.7,-3.9 L14.6,21.5 L41.9,46.1 L69.1,70.0 L96.4,93.2 L123.6,115.6 L150.8,137.4 L177.9,158.4 L205.1,178.7 L232.1,198.4 L259.2,217.3 L286.2,235.6 L313.1,253.1 L340.0,270.1 L366.8,286.3 L393.5,301.9 L420.2,316.9 L446.8,331.2 L473.3,344.8 L499.7,357.9 L526.0,370.3 L552.2,382.1 L578.4,393.2 L604.4,403.8 L630.3,413.8 L656.1,423.1 L681.8,431.9 L707.3,440.1 L732.8,447.8 L758.0,454.8 L783.2,461.3 L808.2,467.3 L833.1,472.7 L857.8,477.5 L882.3,481.9 L906.7,485.6 L931.0,488.9 L949.6,491.0 L968.7,492.6 L987.6,493.8 L1006.4,494.6 L1025.0,495.1 L1043.4,495.2 L1061.7,494.9 L1079.8,494.3 L1097.8,493.4 L1115.6,492.1 L1133.2,490.6 L1150.8,488.7 L1168.1,486.6 L1185.4,484.1 L1202.4,481.5 L1219.4,478.5 L1236.2,475.3 L1252.9,471.9 L1269.4,468.2 L1285.8,464.3 L1302.1,460.2 L1318.3,456.0 L1334.3,451.5 L1350.2,446.9 L1366.0,442.0 L1381.7,437.1 L1397.3,432.0 L1412.8,426.7 L1428.1,421.4 L1443.4,415.9 L1458.5,410.3 L1473.6,404.6 L1488.5,398.9 L1503.3,393.1 L1518.1,387.2 L1532.8,381.2 L1547.3,375.3 L1560,640 L-60,640 Z"
+              fill="url(#ihNavy)"
+            />
+            <path
+              d="M-40.0,-30.0 L-12.7,-3.9 L14.6,21.5 L41.9,46.1 L69.1,70.0 L96.4,93.2 L123.6,115.6 L150.8,137.4 L177.9,158.4 L205.1,178.7 L232.1,198.4 L259.2,217.3 L286.2,235.6 L313.1,253.1 L340.0,270.1 L366.8,286.3 L393.5,301.9 L420.2,316.9 L446.8,331.2 L473.3,344.8 L499.7,357.9 L526.0,370.3 L552.2,382.1 L578.4,393.2 L604.4,403.8 L630.3,413.8 L656.1,423.1 L681.8,431.9 L707.3,440.1 L732.8,447.8 L758.0,454.8 L783.2,461.3 L808.2,467.3 L833.1,472.7 L857.8,477.5 L882.3,481.9 L906.7,485.6 L931.0,488.9 L949.6,491.0 L968.7,492.6 L987.6,493.8 L1006.4,494.6 L1025.0,495.1 L1043.4,495.2 L1061.7,494.9 L1079.8,494.3 L1097.8,493.4 L1115.6,492.1 L1133.2,490.6 L1150.8,488.7 L1168.1,486.6 L1185.4,484.1 L1202.4,481.5 L1219.4,478.5 L1236.2,475.3 L1252.9,471.9 L1269.4,468.2 L1285.8,464.3 L1302.1,460.2 L1318.3,456.0 L1334.3,451.5 L1350.2,446.9 L1366.0,442.0 L1381.7,437.1 L1397.3,432.0 L1412.8,426.7 L1428.1,421.4 L1443.4,415.9 L1458.5,410.3 L1473.6,404.6 L1488.5,398.9 L1503.3,393.1 L1518.1,387.2 L1532.8,381.2 L1547.3,375.3"
+              fill="none"
+              stroke="#fff"
+              stroke-width="5"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M520,366.5 C 820,420 1140,385 1560,236 L1560,363.0 L1544.9,369.2 L1529.9,375.4 L1514.8,381.5 L1499.7,387.5 L1484.6,393.4 L1469.6,399.2 L1454.5,404.8 L1439.4,410.3 L1424.3,415.7 L1409.3,420.9 L1394.2,426.0 L1379.1,430.9 L1364.1,435.7 L1349.0,440.2 L1333.9,444.6 L1318.8,448.8 L1303.8,452.8 L1288.7,456.6 L1273.6,460.2 L1258.6,463.6 L1243.5,466.8 L1228.4,469.8 L1213.3,472.6 L1198.3,475.1 L1183.2,477.5 L1168.1,479.6 L1153.0,481.5 L1138.0,483.1 L1122.9,484.5 L1107.8,485.7 L1092.8,486.7 L1077.7,487.4 L1062.6,487.9 L1047.5,488.1 L1032.5,488.1 L1017.4,487.9 L1002.3,487.4 L987.2,486.7 L972.2,485.8 L957.1,484.6 L942.0,483.2 L927.0,481.4 L911.9,479.4 L896.8,477.2 L881.7,474.8 L866.7,472.2 L851.6,469.4 L836.5,466.4 L821.4,463.2 L806.4,459.9 L791.3,456.3 L776.2,452.6 L761.2,448.7 L746.1,444.6 L731.0,440.3 L715.9,435.8 L700.9,431.1 L685.8,426.3 L670.7,421.6 L655.7,417.1 L640.6,412.3 L625.5,407.4 L610.4,402.2 L595.4,396.9 L580.3,391.4 L565.2,385.7 L550.1,379.8 L535.1,373.7 L520.0,367.5 Z"
+              fill="url(#ihRibA)"
+            />
+            <g clip-path="url(#ihRibClip)">
+              <rect
+                class="ih-shine"
+                x="-260"
+                y="0"
+                width="260"
+                height="590"
+                fill="url(#ihShine)"
+                transform="skewX(-20)"
+              />
+            </g>
+          </svg>
+        </div>
         <div class="international-hero__inner">
-          <p class="international-hero__breadcrumb"><a href="index.html">Home</a><span>/</span><a href="index.html#services">B2B Data</a><span>/</span><span aria-current="page">International</span></p>
-          <h1 id="international-title">Business data that connects you to global markets.</h1>
+          <p class="international-hero__breadcrumb">
+            <a href="index.html">Home</a><span>/</span
+            ><a href="index.html#services">B2B Data</a><span>/</span
+            ><span aria-current="page">International</span>
+          </p>
+          <h1 id="international-title">
+            Business data that connects you to global markets.
+          </h1>
           <div class="international-hero__copy">
-            <p>Discover company and professional data across six world regions: Asia, Europe, Latin America, North America, Oceania and Africa. Reach detailed business information from a wide range of international markets, all in one place.</p>
-            <p>Shape your dataset around the countries, industries, company attributes and job roles that matter to you. From firmographic details to business contact information, every dataset is tailored to the fields and coverage you need.</p>
+            <p>
+              Discover company and professional data across six world regions:
+              Asia, Europe, Latin America, North America, Oceania and Africa.
+              Reach detailed business information from a wide range of
+              international markets, all in one place.
+            </p>
+            <p>
+              Shape your dataset around the countries, industries, company
+              attributes and job roles that matter to you. From firmographic
+              details to business contact information, every dataset is tailored
+              to the fields and coverage you need.
+            </p>
           </div>
           <div class="international-hero__actions">
-            <a class="button" href="https://www.esalesdata.com/contact-us/">Request a Consultation</a>
-            <a class="text-link" href="https://www.esalesdata.com/international/">Explore Global Coverage</a>
+            <a class="button" href="https://www.esalesdata.com/contact-us/"
+              >Request a Consultation</a
+            >
+            <a
+              class="text-link"
+              href="https://www.esalesdata.com/international/"
+              >Explore Global Coverage</a
+            >
           </div>
         </div>
       </section>
@@ -3936,8 +4213,8 @@
                     <div>
                       <h3 id="grt">Asia</h3>
                       <p id="grs">
-                      From South Asia to South-East and East Asia, scoped to
-                      the countries you choose.
+                        From South Asia to South-East and East Asia, scoped to
+                        the countries you choose.
                       </p>
                     </div>
                     <a
@@ -3972,34 +4249,59 @@
           </p>
         </div>
       </section>
-<section class="country-coverage" aria-labelledby="coverage-title">
-  <div class="country-coverage__head">
-    <h2 class="country-coverage__title" id="coverage-title">See what is available in each country</h2>
-    <p class="country-coverage__intro">Top countries in every region, with the number of companies and contacts we hold. Final counts depend on the filters you choose.</p>
-  </div>
+      <section class="country-coverage" aria-labelledby="coverage-title">
+        <div class="country-coverage__head">
+          <h2 class="country-coverage__title" id="coverage-title">
+            See what is available in each country
+          </h2>
+          <p class="country-coverage__intro">
+            Top countries in every region, with the number of companies and
+            contacts we hold. Final counts depend on the filters you choose.
+          </p>
+        </div>
 
-  <div>
-    <div class="coverage-tabs" role="tablist" aria-label="Regions" id="coverage-tabs"></div>
-    <div class="coverage-panel" role="tabpanel" id="coverage-panel" tabindex="0">
-      <div>
-        <h3 class="coverage-panel__name" id="coverage-panel-name"></h3>
-        <p class="coverage-panel__sub" id="coverage-panel-sub"></p>
-        <div class="coverage-panel__total" id="coverage-panel-total"></div>
-        <div class="coverage-panel__label">company records</div>
-        <a class="coverage-cta" id="coverage-panel-cta" href="#"></a>
-      </div>
-      <table>
-        <thead>
-          <tr><th><span class="coverage-sr-only">Rank</span></th><th scope="col">Country</th><th scope="col">Companies</th><th scope="col">Contacts</th></tr>
-        </thead>
-        <tbody id="coverage-rows"></tbody>
-      </table>
-    </div>
-  </div>
+        <div class="coverage-card">
+          <div
+            class="coverage-tabs"
+            role="tablist"
+            aria-label="Regions"
+            id="coverage-tabs"
+          ></div>
+          <div
+            class="coverage-panel"
+            role="tabpanel"
+            id="coverage-panel"
+            tabindex="0"
+          >
+            <div>
+              <h3 class="coverage-panel__name" id="coverage-panel-name"></h3>
+              <p class="coverage-panel__sub" id="coverage-panel-sub"></p>
+              <div
+                class="coverage-panel__total"
+                id="coverage-panel-total"
+              ></div>
+              <div class="coverage-panel__label">company records</div>
+              <a class="coverage-cta" id="coverage-panel-cta" href="#"></a>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th><span class="coverage-sr-only">Rank</span></th>
+                  <th scope="col">Country</th>
+                  <th scope="col">Companies</th>
+                  <th scope="col">Contacts</th>
+                </tr>
+              </thead>
+              <tbody id="coverage-rows"></tbody>
+            </table>
+          </div>
+        </div>
 
-  <p class="country-coverage__note">Figures are indicative. Country availability and counts are confirmed during project scoping.</p>
-</section>
-
+        <p class="country-coverage__note">
+          Figures are indicative. Country availability and counts are confirmed
+          during project scoping.
+        </p>
+      </section>
 <section class="fx" id="fields" aria-labelledby="fields-title">
       <div class="shell">
         <div class="fx-head fx-reveal">
@@ -4036,6 +4338,7 @@
         <p class="fx-note">Field availability varies by country and is confirmed during project scoping.</p>
       </div>
     </section>
+
     </main>
 
     <footer class="footer">
@@ -4060,8 +4363,11 @@
         </div>
         <div class="footer-column">
           <strong>Services</strong><a href="#services">B2B Data</a
-          ><a href="b2c.html">B2C Data</a><a href="data-management.html#top">Data management</a
-          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
+          ><a href="b2c.html">B2C Data</a
+          ><a href="data-management.html#top">Data management</a
+          ><a href="data-management.html#svc-reseller-supply"
+            >Data reseller services</a
+          >
         </div>
         <div class="footer-column">
           <strong>Company</strong
@@ -4399,153 +4705,160 @@
 
       const carouselTrack = document.querySelector("#testimonial-track");
       if (carouselTrack) {
-      const carouselSlides = [
-        ...carouselTrack.querySelectorAll(".testimonial-slide"),
-      ];
-      const previousButton = document.querySelector("[data-carousel-previous]");
-      const nextButton = document.querySelector("[data-carousel-next]");
-      const carouselStatus = document.querySelector("[data-carousel-status]");
-      let activeSlide = 0;
-
-      const visibleSlideCount = () => {
-        if (!carouselSlides.length) return 0;
-        const slideWidth = carouselSlides[0].getBoundingClientRect().width;
-        const gap = Number.parseFloat(
-          window.getComputedStyle(carouselTrack).columnGap,
+        const carouselSlides = [
+          ...carouselTrack.querySelectorAll(".testimonial-slide"),
+        ];
+        const previousButton = document.querySelector(
+          "[data-carousel-previous]",
         );
-        return Math.min(
-          carouselSlides.length,
-          Math.max(
-            1,
-            Math.round((carouselTrack.clientWidth + gap) / (slideWidth + gap)),
-          ),
-        );
-      };
+        const nextButton = document.querySelector("[data-carousel-next]");
+        const carouselStatus = document.querySelector("[data-carousel-status]");
+        let activeSlide = 0;
 
-      const updateCarousel = () => {
-        if (!carouselSlides.length) {
-          carouselStatus.textContent = "No testimonials";
-          previousButton.disabled = true;
-          nextButton.disabled = true;
-          return;
-        }
-        const visible = visibleSlideCount();
-        const firstVisible = Math.min(activeSlide + 1, carouselSlides.length);
-        const lastVisible = Math.min(
-          activeSlide + visible,
-          carouselSlides.length,
-        );
-        carouselStatus.textContent =
-          firstVisible === lastVisible
-            ? `${firstVisible} of ${carouselSlides.length}`
-            : `${firstVisible}–${lastVisible} of ${carouselSlides.length}`;
-        previousButton.disabled = carouselSlides.length <= visible;
-        nextButton.disabled = carouselSlides.length <= visible;
-      };
+        const visibleSlideCount = () => {
+          if (!carouselSlides.length) return 0;
+          const slideWidth = carouselSlides[0].getBoundingClientRect().width;
+          const gap = Number.parseFloat(
+            window.getComputedStyle(carouselTrack).columnGap,
+          );
+          return Math.min(
+            carouselSlides.length,
+            Math.max(
+              1,
+              Math.round(
+                (carouselTrack.clientWidth + gap) / (slideWidth + gap),
+              ),
+            ),
+          );
+        };
 
-      const moveCarousel = (nextIndex) => {
-        if (!carouselSlides.length) return;
-        activeSlide =
-          (nextIndex + carouselSlides.length) % carouselSlides.length;
-        const slide = carouselSlides[activeSlide];
-        const left =
-          carouselTrack.scrollLeft +
-          slide.getBoundingClientRect().left -
-          carouselTrack.getBoundingClientRect().left;
-        carouselTrack.scrollTo({
-          left,
-          behavior: reducedMotion.matches ? "auto" : "smooth",
+        const updateCarousel = () => {
+          if (!carouselSlides.length) {
+            carouselStatus.textContent = "No testimonials";
+            previousButton.disabled = true;
+            nextButton.disabled = true;
+            return;
+          }
+          const visible = visibleSlideCount();
+          const firstVisible = Math.min(activeSlide + 1, carouselSlides.length);
+          const lastVisible = Math.min(
+            activeSlide + visible,
+            carouselSlides.length,
+          );
+          carouselStatus.textContent =
+            firstVisible === lastVisible
+              ? `${firstVisible} of ${carouselSlides.length}`
+              : `${firstVisible}–${lastVisible} of ${carouselSlides.length}`;
+          previousButton.disabled = carouselSlides.length <= visible;
+          nextButton.disabled = carouselSlides.length <= visible;
+        };
+
+        const moveCarousel = (nextIndex) => {
+          if (!carouselSlides.length) return;
+          activeSlide =
+            (nextIndex + carouselSlides.length) % carouselSlides.length;
+          const slide = carouselSlides[activeSlide];
+          const left =
+            carouselTrack.scrollLeft +
+            slide.getBoundingClientRect().left -
+            carouselTrack.getBoundingClientRect().left;
+          carouselTrack.scrollTo({
+            left,
+            behavior: reducedMotion.matches ? "auto" : "smooth",
+          });
+          updateCarousel();
+        };
+
+        const moveCarouselPage = (direction) => {
+          if (carouselSlides.length <= visibleSlideCount()) return;
+          const visible = visibleSlideCount();
+          const lastStart = carouselSlides.length - visible;
+          const pageStarts = [];
+          for (let start = 0; start <= lastStart; start += visible) {
+            pageStarts.push(start);
+          }
+          if (pageStarts[pageStarts.length - 1] !== lastStart) {
+            pageStarts.push(lastStart);
+          }
+          const currentPage = pageStarts.reduce(
+            (closest, start, index) =>
+              Math.abs(start - activeSlide) <
+              Math.abs(pageStarts[closest] - activeSlide)
+                ? index
+                : closest,
+            0,
+          );
+          const nextPage =
+            (currentPage + direction + pageStarts.length) % pageStarts.length;
+          moveCarousel(pageStarts[nextPage]);
+        };
+
+        previousButton.addEventListener("click", () => moveCarouselPage(-1));
+        nextButton.addEventListener("click", () => moveCarouselPage(1));
+        carouselTrack.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowLeft") {
+            event.preventDefault();
+            moveCarouselPage(-1);
+          }
+          if (event.key === "ArrowRight") {
+            event.preventDefault();
+            moveCarouselPage(1);
+          }
         });
+        let carouselTimer;
+        carouselTrack.addEventListener(
+          "scroll",
+          () => {
+            clearTimeout(carouselTimer);
+            carouselTimer = setTimeout(() => {
+              const trackLeft = carouselTrack.getBoundingClientRect().left;
+              activeSlide = carouselSlides.reduce(
+                (closest, slide, index) =>
+                  Math.abs(slide.getBoundingClientRect().left - trackLeft) <
+                  Math.abs(
+                    carouselSlides[closest].getBoundingClientRect().left -
+                      trackLeft,
+                  )
+                    ? index
+                    : closest,
+                0,
+              );
+              updateCarousel();
+            }, 80);
+          },
+          { passive: true },
+        );
+        let carouselAutoTimer;
+        if (!reducedMotion.matches && carouselSlides.length > 1) {
+          carouselAutoTimer = window.setInterval(
+            () => moveCarouselPage(1),
+            5000,
+          );
+          [carouselTrack, previousButton, nextButton].forEach((element) => {
+            element.addEventListener("mouseenter", () =>
+              window.clearInterval(carouselAutoTimer),
+            );
+            element.addEventListener("mouseleave", () => {
+              window.clearInterval(carouselAutoTimer);
+              carouselAutoTimer = window.setInterval(
+                () => moveCarouselPage(1),
+                5000,
+              );
+            });
+            element.addEventListener("focusin", () =>
+              window.clearInterval(carouselAutoTimer),
+            );
+            element.addEventListener("focusout", () => {
+              window.clearInterval(carouselAutoTimer);
+              carouselAutoTimer = window.setInterval(
+                () => moveCarouselPage(1),
+                5000,
+              );
+            });
+          });
+        }
+        window.addEventListener("resize", updateCarousel);
         updateCarousel();
-      };
-
-      const moveCarouselPage = (direction) => {
-        if (carouselSlides.length <= visibleSlideCount()) return;
-        const visible = visibleSlideCount();
-        const lastStart = carouselSlides.length - visible;
-        const pageStarts = [];
-        for (let start = 0; start <= lastStart; start += visible) {
-          pageStarts.push(start);
-        }
-        if (pageStarts[pageStarts.length - 1] !== lastStart) {
-          pageStarts.push(lastStart);
-        }
-        const currentPage = pageStarts.reduce(
-          (closest, start, index) =>
-            Math.abs(start - activeSlide) <
-            Math.abs(pageStarts[closest] - activeSlide)
-              ? index
-              : closest,
-          0,
-        );
-        const nextPage =
-          (currentPage + direction + pageStarts.length) % pageStarts.length;
-        moveCarousel(pageStarts[nextPage]);
-      };
-
-      previousButton.addEventListener("click", () => moveCarouselPage(-1));
-      nextButton.addEventListener("click", () => moveCarouselPage(1));
-      carouselTrack.addEventListener("keydown", (event) => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault();
-          moveCarouselPage(-1);
-        }
-        if (event.key === "ArrowRight") {
-          event.preventDefault();
-          moveCarouselPage(1);
-        }
-      });
-      let carouselTimer;
-      carouselTrack.addEventListener(
-        "scroll",
-        () => {
-          clearTimeout(carouselTimer);
-          carouselTimer = setTimeout(() => {
-            const trackLeft = carouselTrack.getBoundingClientRect().left;
-            activeSlide = carouselSlides.reduce(
-              (closest, slide, index) =>
-                Math.abs(slide.getBoundingClientRect().left - trackLeft) <
-                Math.abs(
-                  carouselSlides[closest].getBoundingClientRect().left -
-                    trackLeft,
-                )
-                  ? index
-                  : closest,
-              0,
-            );
-            updateCarousel();
-          }, 80);
-        },
-        { passive: true },
-      );
-      let carouselAutoTimer;
-      if (!reducedMotion.matches && carouselSlides.length > 1) {
-        carouselAutoTimer = window.setInterval(() => moveCarouselPage(1), 5000);
-        [carouselTrack, previousButton, nextButton].forEach((element) => {
-          element.addEventListener("mouseenter", () =>
-            window.clearInterval(carouselAutoTimer),
-          );
-          element.addEventListener("mouseleave", () => {
-            window.clearInterval(carouselAutoTimer);
-            carouselAutoTimer = window.setInterval(
-              () => moveCarouselPage(1),
-              5000,
-            );
-          });
-          element.addEventListener("focusin", () =>
-            window.clearInterval(carouselAutoTimer),
-          );
-          element.addEventListener("focusout", () => {
-            window.clearInterval(carouselAutoTimer);
-            carouselAutoTimer = window.setInterval(
-              () => moveCarouselPage(1),
-              5000,
-            );
-          });
-        });
-      }
-      window.addEventListener("resize", updateCarousel);
-      updateCarousel();
       }
     </script>
     <script>
@@ -4867,292 +5180,272 @@
         });
       }
     </script>
-<script>
-(function () {
-/* Sample figures for layout only: replace with real counts before launch.
-   href is each region's own page; update the paths to match your site. */
-var COVERAGE_REGIONS = [
-  {
-    "id": "asia",
-    "name": "Asia",
-    "total": "5.2M",
-    "sub": "South Asia, South-East Asia, East Asia, Central Asia and the Middle East",
-    "href": "/b2b-data/international/asia/",
-    "countries": [
-      [
-        "India",
-        "1.0M",
-        "3.0M"
-      ],
-      [
-        "Japan",
-        "642K",
-        "2.0M"
-      ],
-      [
-        "Singapore",
-        "403K",
-        "1.1M"
-      ],
-      [
-        "South Korea",
-        "381K",
-        "1.3M"
-      ],
-      [
-        "United Arab Emirates",
-        "273K",
-        "682K"
-      ],
-      [
-        "Indonesia",
-        "244K",
-        "683K"
-      ]
-    ]
-  },
-  {
-    "id": "europe",
-    "name": "Europe",
-    "total": "8.5M",
-    "sub": "Western, Northern, Southern, and Central and Eastern Europe",
-    "href": "/b2b-data/international/europe/",
-    "countries": [
-      [
-        "United Kingdom",
-        "1.5M",
-        "4.5M"
-      ],
-      [
-        "Germany",
-        "1.3M",
-        "3.1M"
-      ],
-      [
-        "France",
-        "841K",
-        "2.8M"
-      ],
-      [
-        "Italy",
-        "794K",
-        "2.0M"
-      ],
-      [
-        "Spain",
-        "612K",
-        "1.5M"
-      ]
-    ]
-  },
-  {
-    "id": "latin-america",
-    "name": "Latin America",
-    "total": "3.6M",
-    "sub": "Mexico, Central America, the Caribbean and South America",
-    "href": "/b2b-data/international/latin-america/",
-    "countries": [
-      [
-        "Brazil",
-        "691K",
-        "1.8M"
-      ],
-      [
-        "Mexico",
-        "524K",
-        "1.5M"
-      ],
-      [
-        "Argentina",
-        "331K",
-        "861K"
-      ],
-      [
-        "Colombia",
-        "262K",
-        "812K"
-      ],
-      [
-        "Chile",
-        "193K",
-        "463K"
-      ]
-    ]
-  },
-  {
-    "id": "africa",
-    "name": "Africa",
-    "total": "1.9M",
-    "sub": "North, West, East, Central and Southern Africa",
-    "href": "/b2b-data/international/africa/",
-    "countries": [
-      [
-        "South Africa",
-        "411K",
-        "1.2M"
-      ],
-      [
-        "Nigeria",
-        "183K",
-        "494K"
-      ],
-      [
-        "Egypt",
-        "152K",
-        "502K"
-      ],
-      [
-        "Kenya",
-        "94K",
-        "235K"
-      ],
-      [
-        "Morocco",
-        "81K",
-        "227K"
-      ]
-    ]
-  },
-  {
-    "id": "north-america",
-    "name": "North America",
-    "total": "4.7M",
-    "sub": "The United States and Canada",
-    "href": "/b2b-data/international/north-america/",
-    "countries": [
-      [
-        "United States",
-        "3.2M",
-        "8.3M"
-      ],
-      [
-        "Canada",
-        "868K",
-        "2.3M"
-      ]
-    ]
-  },
-  {
-    "id": "oceania",
-    "name": "Oceania",
-    "total": "1.3M",
-    "sub": "Australia, New Zealand and the Pacific Islands",
-    "href": "/b2b-data/international/oceania/",
-    "countries": [
-      [
-        "Australia",
-        "733K",
-        "2.1M"
-      ],
-      [
-        "New Zealand",
-        "178K",
-        "463K"
-      ],
-      [
-        "Pacific Islands",
-        "42K",
-        "130K"
-      ]
-    ]
-  }
-];
-
-var tabsEl = document.getElementById("coverage-tabs");
-var panelEl = document.getElementById("coverage-panel");
-var nameEl = document.getElementById("coverage-panel-name");
-var subEl = document.getElementById("coverage-panel-sub");
-var totalEl = document.getElementById("coverage-panel-total");
-var ctaEl = document.getElementById("coverage-panel-cta");
-var rowsEl = document.getElementById("coverage-rows");
-var tabEls = [];
-var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-var cancelAnim = null;
-var contentTimer = null;
-
-function show(index, animate) {
-  var from = panelEl.offsetHeight;
-  if (cancelAnim) cancelAnim();
-  var r = COVERAGE_REGIONS[index];
-
-  tabEls.forEach(function (t, i) {
-    t.setAttribute("aria-selected", i === index ? "true" : "false");
-    t.tabIndex = i === index ? 0 : -1;
-  });
-  panelEl.setAttribute("aria-labelledby", "coverage-tab-" + r.id);
-  panelEl.setAttribute("data-edge", index === 0 ? "first" : index === COVERAGE_REGIONS.length - 1 ? "last" : "mid");
-  nameEl.textContent = r.name;
-  subEl.textContent = r.sub;
-  totalEl.textContent = r.total;
-  ctaEl.textContent = "Explore " + r.name + " data";
-  ctaEl.href = r.href;
-  rowsEl.innerHTML = r.countries.map(function (c, i) {
-    return '<tr><td class="rank">' + (i + 1) + '</td><td class="country">' + c[0] +
-           '</td><td class="num">' + c[1] + '</td><td class="num">' + c[2] + '</td></tr>';
-  }).join("");
-
-  panelEl.classList.remove("is-switching");
-  clearTimeout(contentTimer);
-  if (animate && !reduceMotion.matches) {
-    panelEl.offsetWidth;
-    panelEl.classList.add("is-switching");
-    contentTimer = setTimeout(function () {
-      panelEl.classList.remove("is-switching");
-    }, 520);
-  }
-
-  if (!animate || reduceMotion.matches) return;
-  var to = panelEl.offsetHeight;
-  if (from === to) return;
-
-  // Ease the panel from its old height to its new one
-  panelEl.style.overflow = "hidden";
-  panelEl.style.height = from + "px";
-  panelEl.offsetHeight; // force reflow so the start height applies
-  panelEl.style.transition = "height 320ms cubic-bezier(0.4, 0, 0.2, 1)";
-  panelEl.style.height = to + "px";
-
-  var timer;
-  var done = function () {
-    panelEl.style.transition = "";
-    panelEl.style.height = "";
-    panelEl.style.overflow = "";
-    panelEl.removeEventListener("transitionend", onEnd);
-    clearTimeout(timer);
-    cancelAnim = null;
-  };
-  var onEnd = function (e) { if (e.target === panelEl) done(); };
-  timer = setTimeout(done, 400);
-  cancelAnim = done;
-  panelEl.addEventListener("transitionend", onEnd);
-}
-
-COVERAGE_REGIONS.forEach(function (r, i) {
-  var b = document.createElement("button");
-  b.type = "button";
-  b.className = "coverage-tab";
-  b.id = "coverage-tab-" + r.id;
-  b.setAttribute("role", "tab");
-  b.setAttribute("aria-controls", "coverage-panel");
-  b.innerHTML = '<span class="coverage-tab__name">' + r.name + '</span>';
-  b.addEventListener("click", function () { show(i, true); });
-  b.addEventListener("keydown", function (e) {
-    var next = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = (i + 1) % COVERAGE_REGIONS.length;
-    if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = (i - 1 + COVERAGE_REGIONS.length) % COVERAGE_REGIONS.length;
-    if (e.key === "Home") next = 0;
-    if (e.key === "End") next = COVERAGE_REGIONS.length - 1;
-    if (next !== null) { e.preventDefault(); show(next, true); tabEls[next].focus(); }
-  });
-  tabsEl.appendChild(b);
-  tabEls.push(b);
-});
-
-show(0);
-})();
-</script>
-      <script src="assets/international-globe.js" defer></script>
     <script>
+      (function () {
+        /* Sample figures for layout only: replace with real counts before launch.
+   href is each region's own page; update the paths to match your site. */
+        var COVERAGE_REGIONS = [
+          {
+            id: "asia",
+            name: "Asia",
+            total: "5.2M",
+            sub: "South Asia, South-East Asia, East Asia, Central Asia and the Middle East",
+            href: "/b2b-data/international/asia/",
+            countries: [
+              ["India", "1.0M", "3.0M"],
+              ["Japan", "642K", "2.0M"],
+              ["Singapore", "403K", "1.1M"],
+              ["South Korea", "381K", "1.3M"],
+              ["United Arab Emirates", "273K", "682K"],
+              ["Indonesia", "244K", "683K"],
+            ],
+          },
+          {
+            id: "europe",
+            name: "Europe",
+            total: "8.5M",
+            sub: "Western, Northern, Southern, and Central and Eastern Europe",
+            href: "/b2b-data/international/europe/",
+            countries: [
+              ["United Kingdom", "1.5M", "4.5M"],
+              ["Germany", "1.3M", "3.1M"],
+              ["France", "841K", "2.8M"],
+              ["Italy", "794K", "2.0M"],
+              ["Spain", "612K", "1.5M"],
+            ],
+          },
+          {
+            id: "latin-america",
+            name: "Latin America",
+            total: "3.6M",
+            sub: "Mexico, Central America, the Caribbean and South America",
+            href: "/b2b-data/international/latin-america/",
+            countries: [
+              ["Brazil", "691K", "1.8M"],
+              ["Mexico", "524K", "1.5M"],
+              ["Argentina", "331K", "861K"],
+              ["Colombia", "262K", "812K"],
+              ["Chile", "193K", "463K"],
+            ],
+          },
+          {
+            id: "africa",
+            name: "Africa",
+            total: "1.9M",
+            sub: "North, West, East, Central and Southern Africa",
+            href: "/b2b-data/international/africa/",
+            countries: [
+              ["South Africa", "411K", "1.2M"],
+              ["Nigeria", "183K", "494K"],
+              ["Egypt", "152K", "502K"],
+              ["Kenya", "94K", "235K"],
+              ["Morocco", "81K", "227K"],
+            ],
+          },
+          {
+            id: "north-america",
+            name: "North America",
+            total: "4.7M",
+            sub: "The United States and Canada",
+            href: "/b2b-data/international/north-america/",
+            countries: [
+              ["United States", "3.2M", "8.3M"],
+              ["Canada", "868K", "2.3M"],
+            ],
+          },
+          {
+            id: "oceania",
+            name: "Oceania",
+            total: "1.3M",
+            sub: "Australia, New Zealand and the Pacific Islands",
+            href: "/b2b-data/international/oceania/",
+            countries: [
+              ["Australia", "733K", "2.1M"],
+              ["New Zealand", "178K", "463K"],
+              ["Pacific Islands", "42K", "130K"],
+            ],
+          },
+        ];
+
+        var tabsEl = document.getElementById("coverage-tabs");
+        var panelEl = document.getElementById("coverage-panel");
+        var nameEl = document.getElementById("coverage-panel-name");
+        var subEl = document.getElementById("coverage-panel-sub");
+        var totalEl = document.getElementById("coverage-panel-total");
+        var ctaEl = document.getElementById("coverage-panel-cta");
+        var rowsEl = document.getElementById("coverage-rows");
+        var tabEls = [];
+        var reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+        var cancelAnim = null;
+        var contentTimer = null;
+        var metricFrame = null;
+        var coverageVisible = false;
+
+        function metricZero(value) {
+          return String(value).indexOf(".") > -1
+            ? "0.0" + String(value).replace(/[\d.]/g, "")
+            : "0" + String(value).replace(/[\d.]/g, "");
+        }
+
+        function animateMetric(value) {
+          cancelAnimationFrame(metricFrame);
+          var match = String(value).match(/^([\d.]+)(.*)$/);
+          if (!match || reduceMotion.matches) {
+            totalEl.textContent = value;
+            return;
+          }
+
+          var target = Number(match[1]);
+          var suffix = match[2];
+          var decimals = match[1].indexOf(".") > -1 ? 1 : 0;
+          var started = performance.now();
+          var duration = 950;
+
+          function tick(now) {
+            var progress = Math.min((now - started) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            totalEl.textContent = (target * eased).toFixed(decimals) + suffix;
+            if (progress < 1) metricFrame = requestAnimationFrame(tick);
+          }
+
+          metricFrame = requestAnimationFrame(tick);
+        }
+
+        function show(index, animate) {
+          var from = panelEl.offsetHeight;
+          if (cancelAnim) cancelAnim();
+          var r = COVERAGE_REGIONS[index];
+
+          tabEls.forEach(function (t, i) {
+            t.setAttribute("aria-selected", i === index ? "true" : "false");
+            t.tabIndex = i === index ? 0 : -1;
+          });
+          panelEl.setAttribute("aria-labelledby", "coverage-tab-" + r.id);
+          panelEl.setAttribute(
+            "data-edge",
+            index === 0
+              ? "first"
+              : index === COVERAGE_REGIONS.length - 1
+                ? "last"
+                : "mid",
+          );
+          nameEl.textContent = r.name;
+          subEl.textContent = r.sub;
+          totalEl.dataset.value = r.total;
+          totalEl.setAttribute("aria-label", r.total + " company records");
+          if (coverageVisible) animateMetric(r.total);
+          else totalEl.textContent = metricZero(r.total);
+          ctaEl.textContent = "Explore " + r.name + " data";
+          ctaEl.href = r.href;
+          rowsEl.innerHTML = r.countries
+            .map(function (c, i) {
+              return (
+                '<tr><td class="rank">' +
+                (i + 1) +
+                '</td><td class="country">' +
+                c[0] +
+                '</td><td class="num">' +
+                c[1] +
+                '</td><td class="num">' +
+                c[2] +
+                "</td></tr>"
+              );
+            })
+            .join("");
+
+          panelEl.classList.remove("is-switching");
+          clearTimeout(contentTimer);
+          if (animate && !reduceMotion.matches) {
+            panelEl.offsetWidth;
+            panelEl.classList.add("is-switching");
+            contentTimer = setTimeout(function () {
+              panelEl.classList.remove("is-switching");
+            }, 520);
+          }
+
+          if (!animate || reduceMotion.matches) return;
+          var to = panelEl.offsetHeight;
+          if (from === to) return;
+
+          // Ease the panel from its old height to its new one
+          panelEl.style.overflow = "hidden";
+          panelEl.style.height = from + "px";
+          panelEl.offsetHeight; // force reflow so the start height applies
+          panelEl.style.transition =
+            "height 320ms cubic-bezier(0.4, 0, 0.2, 1)";
+          panelEl.style.height = to + "px";
+
+          var timer;
+          var done = function () {
+            panelEl.style.transition = "";
+            panelEl.style.height = "";
+            panelEl.style.overflow = "";
+            panelEl.removeEventListener("transitionend", onEnd);
+            clearTimeout(timer);
+            cancelAnim = null;
+          };
+          var onEnd = function (e) {
+            if (e.target === panelEl) done();
+          };
+          timer = setTimeout(done, 400);
+          cancelAnim = done;
+          panelEl.addEventListener("transitionend", onEnd);
+        }
+
+        COVERAGE_REGIONS.forEach(function (r, i) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "coverage-tab";
+          b.id = "coverage-tab-" + r.id;
+          b.setAttribute("role", "tab");
+          b.setAttribute("aria-controls", "coverage-panel");
+          b.innerHTML =
+            '<span class="coverage-tab__name">' + r.name + "</span>";
+          b.addEventListener("click", function () {
+            show(i, true);
+          });
+          b.addEventListener("keydown", function (e) {
+            var next = null;
+            if (e.key === "ArrowRight" || e.key === "ArrowDown")
+              next = (i + 1) % COVERAGE_REGIONS.length;
+            if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+              next =
+                (i - 1 + COVERAGE_REGIONS.length) % COVERAGE_REGIONS.length;
+            if (e.key === "Home") next = 0;
+            if (e.key === "End") next = COVERAGE_REGIONS.length - 1;
+            if (next !== null) {
+              e.preventDefault();
+              show(next, true);
+              tabEls[next].focus();
+            }
+          });
+          tabsEl.appendChild(b);
+          tabEls.push(b);
+        });
+
+        show(0);
+
+        if ("IntersectionObserver" in window) {
+          var metricObserver = new IntersectionObserver(
+            function (entries, observer) {
+              if (!entries[0].isIntersecting) return;
+              coverageVisible = true;
+              animateMetric(totalEl.dataset.value);
+              observer.disconnect();
+            },
+            { threshold: 0.35 },
+          );
+          metricObserver.observe(document.querySelector(".coverage-card"));
+        } else {
+          coverageVisible = true;
+          animateMetric(totalEl.dataset.value);
+        }
+      })();
+    </script>
+    <script src="assets/international-globe.js" defer></script>
+  <script>
 (function () {
         var items = [].slice.call(document.querySelectorAll(".fx-reveal"));
         if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) { items.forEach(function (e) { e.classList.add("in"); }); return; }
@@ -5160,5 +5453,5 @@ show(0);
         items.forEach(function (e, i) { e.style.transitionDelay = (e.classList.contains("fx-card") ? (i - 1) * 70 : 0) + "ms"; io.observe(e); });
       })();
     </script>
-  </body>
+</body>
 </html>
