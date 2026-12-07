@@ -4645,9 +4645,166 @@
       }
       .faq-section > .shell {
         display: grid;
-        grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1.32fr);
-        gap: clamp(48px, 7vw, 96px);
-        align-items: start;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(40px, 6vw, 88px);
+        align-items: stretch;
+      }
+      .faq-form {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 24px;
+        padding: 30px;
+        background: #7a1230;
+        color: #fff;
+        box-shadow: 0 30px 60px -30px rgba(95, 20, 41, 0.7);
+      }
+      .faq-form h3 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+      .faq-form-sub {
+        margin: 6px 0 22px;
+        color: #f1d3da;
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .faq-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px 14px;
+      }
+      .faq-field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+      }
+      .faq-field label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .faq-field label span {
+        color: #f1d3da;
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+      .faq-control {
+        position: relative;
+        display: flex;
+        flex: 1;
+        align-items: stretch;
+      }
+      .faq-control:not(.is-textarea) {
+        align-items: center;
+      }
+      .faq-control > svg {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 16px;
+        width: 18px;
+        height: 18px;
+        color: #8b7f84;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition: color 180ms;
+      }
+      .faq-control.is-textarea > svg {
+        top: 17px;
+        transform: none;
+      }
+      .faq-control:focus-within > svg {
+        color: #7a1230;
+      }
+      .faq-field input,
+      .faq-field textarea {
+        width: 100%;
+        border: 2px solid transparent;
+        border-radius: 14px;
+        background: #fff;
+        color: #0b1a2b;
+        font: inherit;
+        font-size: 15px;
+        transition: border-color 180ms, box-shadow 180ms;
+      }
+      .faq-field input {
+        height: 52px;
+        padding: 0 18px 0 46px;
+      }
+      .faq-field textarea {
+        min-height: 112px;
+        padding: 14px 18px 14px 46px;
+        line-height: 1.5;
+        resize: vertical;
+      }
+      .faq-field input::placeholder,
+      .faq-field textarea::placeholder {
+        color: #8b8f98;
+      }
+      .faq-field input:focus,
+      .faq-field textarea:focus {
+        border-color: #ffb3bd;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255, 179, 189, 0.35);
+      }
+      .faq-submit {
+        display: flex;
+        width: 100%;
+        height: 52px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 22px;
+        border: 1px solid #fff;
+        border-radius: 14px;
+        background: #fff;
+        color: #0b1a2b;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background-color 180ms,
+          box-shadow 180ms,
+          transform 180ms;
+      }
+      .faq-submit:hover {
+        background: #fff7f8;
+        box-shadow: 0 14px 26px -12px rgba(0, 0, 0, 0.5);
+        transform: translateY(-2px);
+      }
+      .faq-submit:focus-visible {
+        outline: 3px solid #ffb3bd;
+        outline-offset: 2px;
+      }
+      .faq-submit svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 180ms;
+      }
+      .faq-submit:hover svg {
+        transform: translateX(3px);
+      }
+      .faq-status {
+        margin: 14px 0 0;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
       }
       .faq-section .section-head {
         display: flex;
@@ -4658,14 +4815,18 @@
       }
       .faq-section .section-head h2,
       .faq-section .section-head p {
-        font-size: clamp(1.25rem, 2vw, 1.5rem);
-        line-height: 1.35;
+        line-height: 1.05;
       }
       .faq-section .section-head h2 {
         margin-bottom: 0;
+        font-size: clamp(30px, 3vw, 42px);
+        font-weight: 600;
+        letter-spacing: -0.045em;
       }
       .faq-section .section-head p {
         max-width: 760px;
+        margin: 0;
+        color: #5b2635;
         font-size: 0.95rem;
         line-height: 1.55;
       }
@@ -4744,6 +4905,35 @@
       }
       .faq-answer p {
         padding: 0 24px 24px;
+      }
+      @media (min-width: 621px) {
+        .faq-fields {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .faq-field.is-wide {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (min-width: 900px) {
+        .faq-fields {
+          flex: 1;
+          grid-template-rows: auto auto minmax(0, 1fr);
+        }
+        .faq-field.is-wide .faq-control,
+        .faq-field.is-wide textarea {
+          flex: 1;
+        }
+      }
+      @media (max-width: 620px) {
+        .faq-form {
+          padding: 22px;
+        }
+        .faq-item summary {
+          padding: 18px 8px;
+        }
+        .faq-answer p {
+          padding: 0 8px 20px;
+        }
       }
       @supports (interpolate-size: allow-keywords) and
         selector(details::details-content) {
@@ -4826,13 +5016,17 @@
         .faq-item summary,
         .faq-toggle-icon,
         .faq-toggle-icon svg,
-        .faq-item::details-content {
+        .faq-item::details-content,
+        .faq-submit,
+        .faq-submit svg,
+        .faq-control > svg {
           transition: none;
         }
         .faq-item summary:hover,
         .faq-item[open] summary,
         .faq-item summary:hover .faq-toggle-icon,
-        .faq-item[open] .faq-toggle-icon {
+        .faq-item[open] .faq-toggle-icon,
+        .faq-submit:hover {
           transform: none;
         }
       }
@@ -4845,7 +5039,7 @@
       }
       .wc-v3-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 440px;
+        grid-template-columns: minmax(0, 1fr);
         gap: 28px;
         align-items: stretch;
       }
@@ -4855,6 +5049,10 @@
         flex-direction: column;
       }
       .wc-v3-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        align-items: end;
         margin-bottom: 24px;
       }
       .wc-v3-head h2 {
@@ -4866,15 +5064,16 @@
         line-height: 1.08;
       }
       .wc-v3-head p {
-        margin: 12px 0 0;
+        margin: 0;
         color: #5b4a4f;
         font-size: 15px;
+        line-height: 1.55;
       }
       .wc-v3-cards {
         display: grid;
         min-height: 430px;
         flex: 1;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-template-rows: 1fr 1fr;
         overflow: hidden;
         border-radius: 22px;
@@ -4966,6 +5165,17 @@
         border-color: rgba(255, 179, 189, 0.4);
         background: rgba(255, 255, 255, 0.06);
         color: #ffb3bd;
+      }
+      @media (min-width: 1021px) {
+        .wc-v3-head {
+          grid-template-columns: minmax(0, 1fr) 400px;
+          gap: 40px;
+        }
+        .wc-v3-head p {
+          justify-self: end;
+          width: 100%;
+          padding-bottom: 4px;
+        }
       }
       .wc-v3-form {
         display: flex;
@@ -5140,6 +5350,8 @@
           grid-template-columns: 1fr;
         }
         .wc-v3-cards {
+          min-height: 0;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
           grid-template-rows: auto;
         }
         .wc-v3-form {
@@ -7191,7 +7403,7 @@
             </ul>
           </div>
         </div>
-        <a class="button" href="#contact" style="border-radius: 8px"
+        <a class="button" href="index.html#contact" style="border-radius: 8px"
           >Request a Consultation</a
         >
       </nav>
@@ -7215,7 +7427,7 @@
               dataset structured for your CRM.
             </p>
             <div class="ind-actions">
-              <a class="button" href="#contact">Request a Consultation</a
+              <a class="button" href="index.html#contact">Request a Consultation</a
               ><a class="text-link" href="#sample">Review the sample</a>
             </div>
             <div class="it-metrics" role="region" aria-label="Company metrics">
@@ -7396,7 +7608,7 @@
                   <span>CRM-ready structure</span>
                 </div>
               </div>
-              <a class="fb-schema-cta" href="#contact"
+              <a class="fb-schema-cta" href="index.html#contact"
                 >Request a free sample file</a
               >
             </aside>
@@ -7412,7 +7624,7 @@
       <div class="sx-tbox" id="sx-panel" role="tabpanel" aria-labelledby="sx-t-contact"><div class="sx-tw" id="sx-tw" tabindex="0" aria-label="Example records, scrollable"><table><caption class="sx-vh" id="sx-cap">Example records</caption><thead><tr id="sx-th"></tr></thead><tbody id="sx-tb"></tbody></table></div><div class="sx-fade" id="sx-fd" aria-hidden="true"><span class="sx-hint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Scroll to explore</span></div></div>
       <div class="sx-band"><div class="sx-bh"><span class="sx-bic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div class="sx-bt"><h3>Need more than the standard fields?</h3><p>Every file is built to your brief. Add exactly what your campaign needs.</p></div><span class="sx-pill">On request</span></div>
       <div class="sx-tiles" id="sx-tiles"><div class="sx-tile on"><span class="sx-tic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7m0-18H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7m0-18v18"/><path d="M7 12h3M8.5 10.5v3"/></svg></span><div><b>Custom fields</b><span class="d">Extra data points added as new columns</span></div></div><div class="sx-tile"><span class="sx-tic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><div><b>Specialist criteria</b><span class="d">Niche targeting rules beyond standard filters</span></div></div><div class="sx-tile"><span class="sx-tic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><div><b>Tailored attributes</b><span class="d">Researched to your requirements</span></div></div></div></div>
-      <div class="sx-foot"><div class="sx-fl"><span><b>Delivery:</b> XLSX, CSV or TXT, ready to load into your CRM.</span><span>Final field set and order are agreed during project scoping.</span></div><a class="sx-cta" href="#contact">Request a free sample file →</a></div>
+      <div class="sx-foot"><div class="sx-fl"><span><b>Delivery:</b> XLSX, CSV or TXT, ready to load into your CRM.</span><span>Final field set and order are agreed during project scoping.</span></div><a class="sx-cta" href="index.html#contact">Request a free sample file →</a></div>
       </div></div></section>
       <section
         class="section proc-section pflow-section"
@@ -7599,25 +7811,29 @@
         </div>
         <p class="pflow-board-end shell">
           Not sure what to ask for?
-          <a class="text-link" href="#contact">Request a Consultation</a>
+          <a class="text-link" href="index.html#contact">Request a Consultation</a>
         </p>
       </section>
       <section class="section why-contact wc-v3" id="why">
-        <div class="wc-v3-grid shell" id="contact">
+        <div class="wc-v3-grid shell">
           <div class="wc-v3-left">
             <div class="wc-v3-head">
               <h2>Why choose eSalesData for industry email lists?</h2>
-              <p>A list that fits one industry rarely fits another.</p>
+              <p>
+                A list that fits one industry rarely fits another. Each one is
+                built around your criteria and reviewed before delivery.
+              </p>
             </div>
             <div class="wc-v3-cards">
               <article class="wc-v3-card is-light">
-                <span class="wc-v3-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
+                <span class="wc-v3-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
                     <path d="M5 6h14M5 12h14M5 18h14" />
                     <circle cx="9" cy="6" r="1.8" />
                     <circle cx="15" cy="12" r="1.8" />
-                    <circle cx="8" cy="18" r="1.8" /></svg
-                ></span>
+                    <circle cx="8" cy="18" r="1.8" />
+                  </svg>
+                </span>
                 <h3>Customized lists</h3>
                 <p>
                   Each list is built from your own criteria, with fields,
@@ -7625,13 +7841,14 @@
                 </p>
               </article>
               <article class="wc-v3-card is-dark">
-                <span class="wc-v3-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
+                <span class="wc-v3-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
                     <ellipse cx="12" cy="6" rx="7" ry="3" />
                     <path
                       d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"
-                    /></svg
-                ></span>
+                    />
+                  </svg>
+                </span>
                 <h3>75M+ record database</h3>
                 <p>
                   Verified B2B records across industries and regions form the
@@ -7639,13 +7856,23 @@
                 </p>
               </article>
               <article class="wc-v3-card is-pink">
-                <span class="wc-v3-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
+                <span class="wc-v3-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M3 12h4l2.2-5.5 4.2 11 2.4-5.5H21" />
+                  </svg>
+                </span>
+                <h3>Human and automated review</h3>
+                <p>Software checks and analyst review cover every agreed field.</p>
+              </article>
+              <article class="wc-v3-card is-pink">
+                <span class="wc-v3-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
                     <circle cx="9" cy="8" r="3.2" />
                     <path
                       d="M3.5 19c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5M15.5 5.2a3 3 0 0 1 0 5.6M17 14.3c2 .6 3.2 2.2 3.5 4.7"
-                    /></svg
-                ></span>
+                    />
+                  </svg>
+                </span>
                 <h3>Dedicated personnel</h3>
                 <p>
                   One assigned specialist supports your project from scoping
@@ -7653,271 +7880,178 @@
                 </p>
               </article>
               <article class="wc-v3-card is-wine">
-                <span class="wc-v3-icon" aria-hidden="true"
-                  ><svg viewBox="0 0 24 24">
+                <span class="wc-v3-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
                     <rect x="5" y="3.5" width="14" height="17" rx="2.2" />
-                    <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" /></svg
-                ></span>
+                    <path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" />
+                  </svg>
+                </span>
                 <h3>Criteria agreed upfront</h3>
                 <p>
                   Fields, selects and verification rules are set before research
                   begins. A free sample lets you check them before you commit.
                 </p>
               </article>
+              <article class="wc-v3-card is-dark">
+                <span class="wc-v3-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="8.5" />
+                    <path d="m8.5 12.3 2.4 2.4 4.6-5" />
+                  </svg>
+                </span>
+                <h3>List-level quality check</h3>
+                <p>
+                  The full list is reviewed against your criteria and
+                  de-duplicated before it is delivered.
+                </p>
+              </article>
             </div>
           </div>
+      </section>
+      <section class="section faq-section" id="contact">
+        <div class="shell">
           <form
-            class="wc-v3-form"
-            id="sample-form"
-            novalidate
-            aria-labelledby="contact-heading"
+            class="faq-form"
+            id="faq-form"
+            action="mailto:sales@esalesdata.com"
+            method="post"
+            enctype="text/plain"
+            aria-labelledby="faq-form-title"
           >
-            <h3 id="contact-heading">Discuss your industry brief</h3>
-            <p class="wc-v3-form-sub">
+            <h3 id="faq-form-title">Discuss your industry brief</h3>
+            <p class="faq-form-sub">
               Tell us the market you want to reach. We reply with a scoped plan.
             </p>
-            <div class="wc-v3-fields">
-              <div class="wc-v3-field">
-                <label for="full-name">Full name</label>
-                <div class="wc-v3-control">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    aria-hidden="true"
-                  >
+            <div class="faq-fields">
+              <div class="faq-field">
+                <label for="fq-name">Full name</label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <circle cx="12" cy="8" r="3.6" />
-                    <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" /></svg
-                  ><input
-                    id="full-name"
-                    name="full_name"
-                    autocomplete="name"
-                    placeholder="Full name"
-                    required
-                  />
+                    <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" />
+                  </svg>
+                  <input id="fq-name" name="full_name" autocomplete="name" placeholder="Full name" required />
                 </div>
-                <p class="field-error" id="full-name-error"></p>
               </div>
-              <div class="wc-v3-field">
-                <label for="company">Company name</label>
-                <div class="wc-v3-control">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    aria-hidden="true"
-                  >
+              <div class="faq-field">
+                <label for="fq-company">Company name</label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <rect x="5" y="3.5" width="10" height="17" rx="1.5" />
-                    <path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3" /></svg
-                  ><input
-                    id="company"
-                    name="company"
-                    autocomplete="organization"
-                    placeholder="Company name"
-                    required
-                  />
-                </div>
-                <p class="field-error" id="company-error"></p>
-              </div>
-              <div class="wc-v3-field">
-                <label for="phone">Phone number <span>Optional</span></label>
-                <div class="wc-v3-control">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"
-                    /></svg
-                  ><input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    autocomplete="tel"
-                    placeholder="Phone number"
-                  />
+                    <path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3" />
+                  </svg>
+                  <input id="fq-company" name="company" autocomplete="organization" placeholder="Company name" required />
                 </div>
               </div>
-              <div class="wc-v3-field">
-                <label for="work-email">Work email</label>
-                <div class="wc-v3-control">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    aria-hidden="true"
-                  >
+              <div class="faq-field">
+                <label for="fq-phone">Phone number <span>Optional</span></label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                  </svg>
+                  <input id="fq-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number" />
+                </div>
+              </div>
+              <div class="faq-field">
+                <label for="fq-email">Work email</label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2.2" />
-                    <path d="M3.5 7 12 13.2 20.5 7" /></svg
-                  ><input
-                    id="work-email"
-                    name="work_email"
-                    type="email"
-                    autocomplete="email"
-                    placeholder="Work email"
-                    required
-                  />
+                    <path d="M3.5 7 12 13.2 20.5 7" />
+                  </svg>
+                  <input id="fq-email" name="work_email" type="email" autocomplete="email" placeholder="Work email" required />
                 </div>
-                <p class="field-error" id="work-email-error"></p>
               </div>
-              <div class="wc-v3-field is-wide">
-                <label for="project-requirements">Requirements</label>
-                <div class="wc-v3-control is-textarea">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    aria-hidden="true"
-                  >
-                    <path d="M4 5h16v11H9l-5 4z" /></svg
-                  ><textarea
-                    id="project-requirements"
-                    name="requirements"
-                    placeholder="Describe your market, job roles, countries and data fields."
-                  ></textarea>
+              <div class="faq-field is-wide">
+                <label for="fq-req">Requirements</label>
+                <div class="faq-control is-textarea">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M5 5h14v10H10l-5 4z" />
+                  </svg>
+                  <textarea id="fq-req" name="requirements" placeholder="Describe your market, job roles, countries and data fields."></textarea>
                 </div>
               </div>
             </div>
-            <button class="wc-v3-submit" type="submit">
-              <span>Send enquiry</span
-              ><svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
+            <button class="faq-submit" type="submit">
+              <span>Send enquiry</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </button>
+            <p class="faq-status" id="fq-status" role="status" aria-live="polite"></p>
           </form>
-        </div>
-      </section>
-      <section class="section faq-section">
-        <div class="shell">
-          <div class="section-head reveal">
-            <h2>Frequently asked questions</h2>
-            <p>Answers about IT role and segment data.</p>
-          </div>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>
-                Which IT roles can be included?<span
-                  class="faq-toggle-icon"
-                  aria-hidden="true"
-                  ><svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" /></svg
-                  ><svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" /></svg
-                ></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  CIOs, CTOs, CISOs, IT directors, IT managers and technology
-                  procurement contacts, plus engineering and data leaders. Roles
-                  are agreed during scoping.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Can I target a specific IT segment?<span
-                  class="faq-toggle-icon"
-                  aria-hidden="true"
-                  ><svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" /></svg
-                  ><svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" /></svg
-                ></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Yes. Segments include software, cloud and infrastructure,
-                  cybersecurity, data and analytics, and IT services. Related
-                  segments can be scoped as a custom list.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Can I select by technology used?<span
-                  class="faq-toggle-icon"
-                  aria-hidden="true"
-                  ><svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" /></svg
-                  ><svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" /></svg
-                ></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Technology used can be included as a selection criterion where
-                  it is available for the account. Availability is confirmed in
-                  the scoped reply.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                How is the data verified?<span
-                  class="faq-toggle-icon"
-                  aria-hidden="true"
-                  ><svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" /></svg
-                  ><svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" /></svg
-                ></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Records are prepared against the agreed criteria and reviewed
-                  with software checks and human analyst review.
-                </p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                What file formats are delivered?<span
-                  class="faq-toggle-icon"
-                  aria-hidden="true"
-                  ><svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" /></svg
-                  ><svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" /></svg
-                ></span>
-              </summary>
-              <div class="faq-answer">
-                <p>XLSX, CSV or TXT, structured to suit your CRM.</p>
-              </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                Is a free sample provided?<span
-                  class="faq-toggle-icon"
-                  aria-hidden="true"
-                  ><svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" /></svg
-                  ><svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" /></svg
-                ></span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Yes. Request a sample and we will share fields and selection
-                  criteria for review before you commit.
-                </p>
-              </div>
-            </details>
+          <div class="faq-col">
+            <div class="section-head">
+              <h2>Frequently Asked Questions</h2>
+              <p>How coverage, selection, verification and delivery work.</p>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>
+                  <span>Can multiple industries be targeted within a single dataset?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Yes. Any number of industries can be combined, and a single dataset is built around that combination.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Can specific companies or competitors be excluded from the dataset?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Yes. Companies, domains or lists to exclude can be shared, and matching records are removed before delivery.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>How are companies classified when they operate across multiple industries?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>The classification rule is agreed during scoping, based either on a company’s primary activity or on any industry that matches the criteria.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Can the number of available contacts be confirmed before engagement?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Yes. Once the criteria are shared, the number of matching contacts is confirmed before the project begins.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </section>
+      <script>
+        document.getElementById("faq-form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const formData = new FormData(form);
+          const body = Array.from(formData.entries())
+            .map(([name, value]) => `${name}: ${value}`)
+            .join("\n");
+          const subject = "Industry enquiry";
+          document.getElementById("fq-status").textContent =
+            "Your email app should open with the enquiry. Send the message there to complete your request.";
+          window.location.href = `mailto:sales@esalesdata.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+      </script>
     </main>
     <footer class="footer">
       <div class="footer-grid shell">
@@ -7979,50 +8113,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which IT roles can be included?",
+            "name": "Can multiple industries be targeted within a single dataset?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "CIOs, CTOs, CISOs, IT directors, IT managers and technology procurement contacts, plus engineering and data leaders. Roles are agreed during scoping."
+              "text": "Yes. Any number of industries can be combined, and a single dataset is built around that combination."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I target a specific IT segment?",
+            "name": "Can specific companies or competitors be excluded from the dataset?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Segments include software, cloud and infrastructure, cybersecurity, data and analytics, and IT services. Related segments can be scoped as a custom list."
+              "text": "Yes. Companies, domains or lists to exclude can be shared, and matching records are removed before delivery."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I select by technology used?",
+            "name": "How are companies classified when they operate across multiple industries?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Technology used can be included as a selection criterion where it is available for the account. Availability is confirmed in the scoped reply."
+              "text": "The classification rule is agreed during scoping, based either on a company’s primary activity or on any industry that matches the criteria."
             }
           },
           {
             "@type": "Question",
-            "name": "How is the data verified?",
+            "name": "Can the number of available contacts be confirmed before engagement?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Records are prepared against the agreed criteria and reviewed with software checks and human analyst review."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What file formats are delivered?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "XLSX, CSV or TXT, structured to suit your CRM."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is a free sample provided?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. Request a sample and we will share fields and selection criteria for review before you commit."
+              "text": "Yes. Once the criteria are shared, the number of matching contacts is confirmed before the project begins."
             }
           }
         ]
@@ -8528,32 +8646,6 @@
                 });
             }),
         );
-        const form = document.querySelector("#sample-form");
-        form.onsubmit = (e) => {
-          e.preventDefault();
-          let ok = true;
-          [
-            ["full-name", "Enter your full name."],
-            ["company", "Enter your company name."],
-            ["work-email", "Enter a valid work email."],
-          ].forEach(([id, msg]) => {
-            const x = document.querySelector("#" + id),
-              er = document.querySelector("#" + id + "-error"),
-              good =
-                id === "work-email"
-                  ? x.validity.valid && x.value.trim()
-                  : x.value.trim();
-            x.setAttribute("aria-invalid", String(!good));
-            er.textContent = good ? "" : msg;
-            if (!good) ok = false;
-          });
-          if (!ok) {
-            form.querySelector('[aria-invalid="true"]').focus();
-            return;
-          }
-          form.innerHTML =
-            '<div class="form-success" role="status"><strong>Thank you.</strong><p>Your enquiry has been recorded on this page. Connect the form to the production endpoint to send submissions.</p></div>';
-        };
         const ro = new IntersectionObserver(
           (es) =>
             es.forEach((e) => {

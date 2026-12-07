@@ -4645,9 +4645,166 @@
       }
       .faq-section > .shell {
         display: grid;
-        grid-template-columns: minmax(260px, 0.68fr) minmax(0, 1.32fr);
-        gap: clamp(48px, 7vw, 96px);
-        align-items: start;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(40px, 6vw, 88px);
+        align-items: stretch;
+      }
+      .faq-form {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 24px;
+        padding: 30px;
+        background: #7a1230;
+        color: #fff;
+        box-shadow: 0 30px 60px -30px rgba(95, 20, 41, 0.7);
+      }
+      .faq-form h3 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.15;
+      }
+      .faq-form-sub {
+        margin: 6px 0 22px;
+        color: #f1d3da;
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .faq-fields {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px 14px;
+      }
+      .faq-field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+      }
+      .faq-field label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .faq-field label span {
+        color: #f1d3da;
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+      .faq-control {
+        position: relative;
+        display: flex;
+        flex: 1;
+        align-items: stretch;
+      }
+      .faq-control:not(.is-textarea) {
+        align-items: center;
+      }
+      .faq-control > svg {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 16px;
+        width: 18px;
+        height: 18px;
+        color: #8b7f84;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition: color 180ms;
+      }
+      .faq-control.is-textarea > svg {
+        top: 17px;
+        transform: none;
+      }
+      .faq-control:focus-within > svg {
+        color: #7a1230;
+      }
+      .faq-field input,
+      .faq-field textarea {
+        width: 100%;
+        border: 2px solid transparent;
+        border-radius: 14px;
+        background: #fff;
+        color: #0b1a2b;
+        font: inherit;
+        font-size: 15px;
+        transition: border-color 180ms, box-shadow 180ms;
+      }
+      .faq-field input {
+        height: 52px;
+        padding: 0 18px 0 46px;
+      }
+      .faq-field textarea {
+        min-height: 112px;
+        padding: 14px 18px 14px 46px;
+        line-height: 1.5;
+        resize: vertical;
+      }
+      .faq-field input::placeholder,
+      .faq-field textarea::placeholder {
+        color: #8b8f98;
+      }
+      .faq-field input:focus,
+      .faq-field textarea:focus {
+        border-color: #ffb3bd;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255, 179, 189, 0.35);
+      }
+      .faq-submit {
+        display: flex;
+        width: 100%;
+        height: 52px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 22px;
+        border: 1px solid #fff;
+        border-radius: 14px;
+        background: #fff;
+        color: #0b1a2b;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          background-color 180ms,
+          box-shadow 180ms,
+          transform 180ms;
+      }
+      .faq-submit:hover {
+        background: #fff7f8;
+        box-shadow: 0 14px 26px -12px rgba(0, 0, 0, 0.5);
+        transform: translateY(-2px);
+      }
+      .faq-submit:focus-visible {
+        outline: 3px solid #ffb3bd;
+        outline-offset: 2px;
+      }
+      .faq-submit svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 180ms;
+      }
+      .faq-submit:hover svg {
+        transform: translateX(3px);
+      }
+      .faq-status {
+        margin: 14px 0 0;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
       }
       .faq-section .section-head {
         display: flex;
@@ -4658,14 +4815,18 @@
       }
       .faq-section .section-head h2,
       .faq-section .section-head p {
-        font-size: clamp(1.25rem, 2vw, 1.5rem);
-        line-height: 1.35;
+        line-height: 1.05;
       }
       .faq-section .section-head h2 {
         margin-bottom: 0;
+        font-size: clamp(30px, 3vw, 42px);
+        font-weight: 600;
+        letter-spacing: -0.045em;
       }
       .faq-section .section-head p {
         max-width: 760px;
+        margin: 0;
+        color: #5b2635;
         font-size: 0.95rem;
         line-height: 1.55;
       }
@@ -4744,6 +4905,35 @@
       }
       .faq-answer p {
         padding: 0 24px 24px;
+      }
+      @media (min-width: 621px) {
+        .faq-fields {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .faq-field.is-wide {
+          grid-column: 1 / -1;
+        }
+      }
+      @media (min-width: 900px) {
+        .faq-fields {
+          flex: 1;
+          grid-template-rows: auto auto minmax(0, 1fr);
+        }
+        .faq-field.is-wide .faq-control,
+        .faq-field.is-wide textarea {
+          flex: 1;
+        }
+      }
+      @media (max-width: 620px) {
+        .faq-form {
+          padding: 22px;
+        }
+        .faq-item summary {
+          padding: 18px 8px;
+        }
+        .faq-answer p {
+          padding: 0 8px 20px;
+        }
       }
       @supports (interpolate-size: allow-keywords) and
         selector(details::details-content) {
@@ -4826,13 +5016,17 @@
         .faq-item summary,
         .faq-toggle-icon,
         .faq-toggle-icon svg,
-        .faq-item::details-content {
+        .faq-item::details-content,
+        .faq-submit,
+        .faq-submit svg,
+        .faq-control > svg {
           transition: none;
         }
         .faq-item summary:hover,
         .faq-item[open] summary,
         .faq-item summary:hover .faq-toggle-icon,
-        .faq-item[open] .faq-toggle-icon {
+        .faq-item[open] .faq-toggle-icon,
+        .faq-submit:hover {
           transform: none;
         }
       }
@@ -7863,107 +8057,150 @@
             </div>
           </div>
       </section>
-      <section class="section faq-section">
+      <section class="section faq-section" id="contact">
         <div class="shell">
-          <div class="section-head">
-            <h2 style="font-size: clamp(30px, 3vw, 42px)">
-              Frequently Asked Questions
-            </h2>
-            <p>How coverage, selection, verification and delivery work.</p>
-          </div>
-          <div class="faq-list">
-            <details class="faq-item">
-              <summary>
-                <span
-                  >Can multiple industries be targeted within a single
-                  dataset?</span
-                >
-                <span class="faq-toggle-icon" aria-hidden="true">
-                  <svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" />
+          <form
+            class="faq-form"
+            id="faq-form"
+            action="mailto:sales@esalesdata.com"
+            method="post"
+            enctype="text/plain"
+            aria-labelledby="faq-form-title"
+          >
+            <h3 id="faq-form-title">Discuss your industry brief</h3>
+            <p class="faq-form-sub">
+              Tell us the market you want to reach. We reply with a scoped plan.
+            </p>
+            <div class="faq-fields">
+              <div class="faq-field">
+                <label for="fq-name">Full name</label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <circle cx="12" cy="8" r="3.6" />
+                    <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" />
                   </svg>
-                  <svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" />
-                  </svg>
-                </span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Yes. Any number of industries can be combined, and a single
-                  dataset is built around that combination.
-                </p>
+                  <input id="fq-name" name="full_name" autocomplete="name" placeholder="Full name" required />
+                </div>
               </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                <span
-                  >Can specific companies or competitors be excluded from the
-                  dataset?</span
-                >
-                <span class="faq-toggle-icon" aria-hidden="true">
-                  <svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" />
+              <div class="faq-field">
+                <label for="fq-company">Company name</label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="5" y="3.5" width="10" height="17" rx="1.5" />
+                    <path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3" />
                   </svg>
-                  <svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" />
-                  </svg>
-                </span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Yes. Companies, domains or lists to exclude can be shared, and
-                  matching records are removed before delivery.
-                </p>
+                  <input id="fq-company" name="company" autocomplete="organization" placeholder="Company name" required />
+                </div>
               </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                <span
-                  >How are companies classified when they operate across
-                  multiple industries?</span
-                >
-                <span class="faq-toggle-icon" aria-hidden="true">
-                  <svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" />
+              <div class="faq-field">
+                <label for="fq-phone">Phone number <span>Optional</span></label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z" />
                   </svg>
-                  <svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" />
-                  </svg>
-                </span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  The classification rule is agreed during scoping, based either
-                  on a company’s primary activity or on any industry that
-                  matches the criteria.
-                </p>
+                  <input id="fq-phone" name="phone" type="tel" autocomplete="tel" placeholder="Phone number" />
+                </div>
               </div>
-            </details>
-            <details class="faq-item">
-              <summary>
-                <span
-                  >Can the number of available contacts be confirmed before
-                  engagement?</span
-                >
-                <span class="faq-toggle-icon" aria-hidden="true">
-                  <svg class="faq-icon-open" viewBox="0 0 24 24">
-                    <path d="M12 5v14M5 12h14" />
+              <div class="faq-field">
+                <label for="fq-email">Work email</label>
+                <div class="faq-control">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.2" />
+                    <path d="M3.5 7 12 13.2 20.5 7" />
                   </svg>
-                  <svg class="faq-icon-close" viewBox="0 0 24 24">
-                    <path d="M5 12h14" />
-                  </svg>
-                </span>
-              </summary>
-              <div class="faq-answer">
-                <p>
-                  Yes. Once the criteria are shared, the number of matching
-                  contacts is confirmed before the project begins.
-                </p>
+                  <input id="fq-email" name="work_email" type="email" autocomplete="email" placeholder="Work email" required />
+                </div>
               </div>
-            </details>
+              <div class="faq-field is-wide">
+                <label for="fq-req">Requirements</label>
+                <div class="faq-control is-textarea">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M5 5h14v10H10l-5 4z" />
+                  </svg>
+                  <textarea id="fq-req" name="requirements" placeholder="Describe your market, job roles, countries and data fields."></textarea>
+                </div>
+              </div>
+            </div>
+            <button class="faq-submit" type="submit">
+              <span>Send enquiry</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <p class="faq-status" id="fq-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="faq-col">
+            <div class="section-head">
+              <h2>Frequently Asked Questions</h2>
+              <p>How coverage, selection, verification and delivery work.</p>
+            </div>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>
+                  <span>Can multiple industries be targeted within a single dataset?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Yes. Any number of industries can be combined, and a single dataset is built around that combination.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Can specific companies or competitors be excluded from the dataset?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Yes. Companies, domains or lists to exclude can be shared, and matching records are removed before delivery.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>How are companies classified when they operate across multiple industries?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>The classification rule is agreed during scoping, based either on a company’s primary activity or on any industry that matches the criteria.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>
+                  <span>Can the number of available contacts be confirmed before engagement?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true">
+                    <svg class="faq-icon-open" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                    <svg class="faq-icon-close" viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+                  </span>
+                </summary>
+                <div class="faq-answer">
+                  <p>Yes. Once the criteria are shared, the number of matching contacts is confirmed before the project begins.</p>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
       </section>
+      <script>
+        document.getElementById("faq-form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const formData = new FormData(form);
+          const body = Array.from(formData.entries())
+            .map(([name, value]) => `${name}: ${value}`)
+            .join("\n");
+          const subject = "Industry enquiry";
+          document.getElementById("fq-status").textContent =
+            "Your email app should open with the enquiry. Send the message there to complete your request.";
+          window.location.href = `mailto:sales@esalesdata.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+      </script>
     </main>
 
     <footer class="footer">
@@ -8585,50 +8822,34 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Which industries are covered?",
+            "name": "Can multiple industries be targeted within a single dataset?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Twelve core B2B industries are covered, with related segments available by scope."
+              "text": "Yes. Any number of industries can be combined, and a single dataset is built around that combination."
             }
           },
           {
             "@type": "Question",
-            "name": "Can industries be combined in one list?",
+            "name": "Can specific companies or competitors be excluded from the dataset?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, industries, roles and geographies can be combined using agreed criteria."
+              "text": "Yes. Companies, domains or lists to exclude can be shared, and matching records are removed before delivery."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I choose company size and revenue?",
+            "name": "How are companies classified when they operate across multiple industries?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Company size and revenue range can be included among the agreed selection criteria."
+              "text": "The classification rule is agreed during scoping, based either on a company’s primary activity or on any industry that matches the criteria."
             }
           },
           {
             "@type": "Question",
-            "name": "How is the data verified?",
+            "name": "Can the number of available contacts be confirmed before engagement?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Records are checked with software and human analyst review."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What file formats are delivered?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "XLSX, CSV and TXT formats are available."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is a free sample provided?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes, a free sample can be requested."
+              "text": "Yes. Once the criteria are shared, the number of matching contacts is confirmed before the project begins."
             }
           }
         ]
