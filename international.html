@@ -2678,28 +2678,28 @@
       }
       .gr-grid {
         display: grid;
-        grid-template-columns: 440px minmax(0, 1fr);
+        grid-template-columns: 340px minmax(0, 1fr);
         gap: 20px;
         align-items: stretch;
       }
       .gr-list {
         display: grid;
         grid-auto-rows: 1fr;
-        gap: 8px;
+        gap: 6px;
         border: 1px solid #d8dee7;
         border-radius: 28px;
-        padding: 14px;
+        padding: 10px;
         background: #fff;
         box-shadow: 0 18px 44px rgba(6, 20, 38, 0.07);
       }
       .gr-row {
         display: grid;
-        grid-template-columns: 56px minmax(0, 1fr);
+        grid-template-columns: 44px minmax(0, 1fr);
         align-items: center;
-        gap: 16px;
+        gap: 12px;
         border: 0;
         border-radius: 18px;
-        padding: 12px 18px 12px 14px;
+        padding: 8px 14px 8px 10px;
         background: transparent;
         color: #061426;
         text-align: left;
@@ -2714,8 +2714,8 @@
       }
       .gr-ic {
         display: grid;
-        width: 56px;
-        height: 56px;
+        width: 44px;
+        height: 44px;
         place-items: center;
         border-radius: 50%;
         background: #fff;
@@ -2728,8 +2728,8 @@
       }
       .gr-ic img {
         display: block;
-        width: 48px;
-        height: 48px;
+        width: 38px;
+        height: 38px;
         border-radius: 50%;
       }
       .gr-row:hover .gr-ic {
@@ -2738,12 +2738,12 @@
       .gr-body {
         display: grid;
         min-width: 0;
-        gap: 9px;
+        gap: 5px;
         align-content: center;
       }
       .gr-nm {
         font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif;
-        font-size: 1.32rem;
+        font-size: 1.12rem;
         font-weight: 600;
         letter-spacing: -0.02em;
         line-height: 1.1;
@@ -2751,15 +2751,15 @@
       .gr-pl {
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 4px;
       }
       .gr-pl i {
         border: 1px solid #e3e8ef;
         border-radius: 999px;
-        padding: 6px 9px;
+        padding: 5px 7px;
         background: #f1f3f7;
         color: #4d5d70;
-        font-size: 11.5px;
+        font-size: 10.5px;
         font-style: normal;
         font-weight: 600;
         line-height: 1;
@@ -2944,10 +2944,10 @@
       }
       .gr-info {
         position: relative;
-        margin: 0 22px 22px;
+        margin: 0 18px 18px;
         border: 1px solid rgba(245, 219, 226, 0.18);
         border-radius: 20px;
-        padding: 24px 26px;
+        padding: 16px 18px;
         background: rgba(255, 255, 255, 0.07);
       }
       .gr-info.sw .gr-txt {
@@ -3001,39 +3001,71 @@
         grid-template-columns: 1fr auto;
         gap: 14px 28px;
         align-items: center;
-        margin-bottom: 18px;
+        margin-bottom: 12px;
       }
       .gr-ms {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 12px;
+        gap: 8px;
       }
       .gr-m {
-        min-height: 92px;
+        min-height: 66px;
         border: 1px solid rgba(245, 219, 226, 0.14);
         border-radius: 14px;
-        padding: 16px 18px;
+        padding: 10px 12px;
         background: rgba(255, 255, 255, 0.06);
       }
       .gr-m b {
         display: block;
         color: #fff;
         font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif;
-        font-size: 2rem;
+        font-size: 1.5rem;
         font-weight: 600;
         letter-spacing: -0.03em;
         line-height: 1.05;
       }
       .gr-m span {
         display: block;
-        margin-top: 5px;
+        margin-top: 3px;
         color: #f5dbe2;
-        font-size: 13px;
+        font-size: 11.5px;
       }
       .gr-note {
         margin: 18px 0 0;
         color: #5b2635;
         font-size: 13px;
+      }
+      @media (min-width: 1021px) {
+        .gr-stage {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) 220px;
+        }
+        .gr-globe {
+          min-width: 0;
+        }
+        .gr-info {
+          align-self: stretch;
+          margin: 18px 18px 18px 0;
+        }
+        .gr-info .gr-txt {
+          display: flex;
+          height: 100%;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .gr-top,
+        .gr-ms {
+          grid-template-columns: 1fr;
+        }
+        .gr-top {
+          align-items: start;
+        }
+        .gr-btn {
+          width: 100%;
+          padding-inline: 12px;
+          white-space: normal;
+          text-align: center;
+        }
       }
       @media (max-width: 1020px) {
         .gr {
@@ -5265,10 +5297,10 @@
                 <span class="gr-body">
                   <span class="gr-nm">Europe</span>
                   <span class="gr-pl">
-                    <i>Western Europe</i>
-                    <i>Northern Europe</i>
-                    <i>Southern Europe</i>
-                    <i>Central &amp; Eastern Europe</i>
+                    <i>Western</i>
+                    <i>Northern</i>
+                    <i>Southern</i>
+                    <i>Central &amp; Eastern</i>
                   </span>
                 </span>
               </button>
@@ -6114,8 +6146,7 @@
         const showFieldState = (field) => {
           const error = document.querySelector(`#${field.id}-error`);
           if (!error) return field.checkValidity();
-          if (field.validity.valueMissing)
-            error.textContent = `${field.previousElementSibling.textContent} is required.`;
+          if (field.validity.valueMissing) error.textContent = "";
           else if (field.validity.typeMismatch)
             error.textContent = "Enter a valid work email.";
           else error.textContent = "";

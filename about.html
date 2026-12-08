@@ -6788,8 +6788,7 @@
       const showFieldState = (field) => {
         const error = document.querySelector(`#${field.id}-error`);
         if (!error) return field.checkValidity();
-        if (field.validity.valueMissing)
-          error.textContent = `${field.previousElementSibling.textContent} is required.`;
+        if (field.validity.valueMissing) error.textContent = "";
         else if (field.validity.typeMismatch)
           error.textContent = "Enter a valid work email.";
         else error.textContent = "";
