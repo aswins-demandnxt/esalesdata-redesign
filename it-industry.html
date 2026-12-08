@@ -4809,9 +4809,11 @@
       .faq-section .section-head {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 10px;
         max-width: none;
         margin-bottom: 0;
+        text-align: left;
       }
       .faq-section .section-head h2,
       .faq-section .section-head p {
@@ -5084,14 +5086,6 @@
         flex-direction: column;
         justify-content: center;
         padding: 28px 30px;
-        transition:
-          transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          box-shadow 300ms;
-      }
-      .wc-v3-card:hover {
-        z-index: 2;
-        box-shadow: 0 22px 40px -20px rgba(30, 20, 23, 0.45);
-        transform: translateY(-4px);
       }
       .wc-v3-card h3 {
         margin: 0;
@@ -5114,10 +5108,6 @@
         margin-bottom: 18px;
         border: 1px solid;
         border-radius: 50%;
-        transition: transform 300ms;
-      }
-      .wc-v3-card:hover .wc-v3-icon {
-        transform: scale(1.08);
       }
       .wc-v3-icon svg {
         width: 22px;
@@ -5379,14 +5369,10 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .wc-v3-card,
-        .wc-v3-icon,
         .wc-v3-submit,
         .wc-v3-submit svg {
           transition: none;
         }
-        .wc-v3-card:hover,
-        .wc-v3-card:hover .wc-v3-icon,
         .wc-v3-submit:hover {
           transform: none;
         }
