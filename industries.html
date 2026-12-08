@@ -1211,7 +1211,7 @@
       .footer {
         isolation: isolate;
         overflow: hidden;
-        padding-block: 62px 30px;
+        padding-block: 62px 18px;
         background: var(--paper);
       }
       .footer-grid {
@@ -1222,8 +1222,14 @@
         max-width: 330px;
         margin: 14px 0 0;
       }
+      .footer-address {
+        max-width: 330px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-style: normal;
+        line-height: 1.55;
+      }
       .footer-contact {
-        margin-top: 24px;
         font-style: normal;
       }
       .footer-contact strong {
@@ -1236,6 +1242,47 @@
         width: fit-content;
         margin-block: 7px;
       }
+      .footer-subgroup {
+        margin-top: 26px;
+      }
+      .footer-subgroup strong {
+        display: block;
+        margin-bottom: 11px;
+      }
+      .footer-link-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .footer-link-row a {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.5);
+        transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+      }
+      .footer-link-row a:hover,
+      .footer-link-row a:focus-visible {
+        border-color: var(--green);
+        outline: none;
+        background: #fff;
+        transform: translateY(-2px);
+      }
+      .footer-link-row img {
+        display: block;
+        width: 21px;
+        height: 21px;
+        opacity: 1;
+        transition: opacity 160ms ease;
+      }
+      .footer-link-row a:hover img,
+      .footer-link-row a:focus-visible img {
+        opacity: 1;
+      }
       .footer-column strong {
         display: block;
         margin-bottom: 13px;
@@ -1244,6 +1291,10 @@
       .footer-column span {
         display: block;
         margin-block: 8px;
+      }
+      .footer-column .footer-link-row a {
+        display: grid;
+        margin: 0;
       }
       .brand-e {
         color: var(--green);
@@ -1264,8 +1315,7 @@
         justify-content: space-between;
         gap: 14px;
         margin-top: 48px;
-        padding-top: 22px;
-        border-top: 1px solid var(--line);
+        padding-top: 10px;
         font-size: 14px;
       }
       .footer-legal {
@@ -1376,13 +1426,16 @@
           justify-self: stretch;
         }
         .footer-grid {
-          grid-template-columns: 2fr repeat(3, 1fr);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
       @media (min-width: 1020px) {
         html {
           scroll-padding-top: 78px;
+        }
+        .footer-grid {
+          grid-template-columns: minmax(240px, 2fr) repeat(4, minmax(0, 1fr));
         }
         .hero-stage {
           height: clamp(620px, calc(100svh - 124px), 740px);
@@ -4269,7 +4322,7 @@
       /* Industries hero: interactive sector orbit */
       .ind-coverage:has(.iv-visual) {
         min-height: 520px;
-        padding: 18px 22px;
+        padding: 18px 22px 18px 0;
       }
       .iv-visual {
         --iv-wine: #7a1230;
@@ -4327,8 +4380,9 @@
       .iv-stage {
         position: relative;
         overflow: hidden;
+        width: 100%;
         min-height: 300px;
-        margin-left: -22px;
+        margin-left: 0;
       }
       .iv-svg {
         position: absolute;
@@ -4464,14 +4518,6 @@
         transform: translateY(8px);
         filter: blur(4px);
       }
-      .iv-kicker {
-        margin: 0 0 8px;
-        color: rgba(245, 219, 226, 0.72);
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
       .iv-info h3 {
         margin: 0;
         color: #fff;
@@ -4519,16 +4565,6 @@
         background: rgba(245, 219, 226, 0.1);
         color: #f5dbe2;
       }
-      .iv-detail-link {
-        display: inline-flex;
-        align-items: center;
-        margin-top: 2px;
-        color: #fff;
-        font-size: 13px;
-        font-weight: 700;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-      }
       .iv-foot {
         position: relative;
         z-index: 3;
@@ -4557,7 +4593,7 @@
       }
       @media (max-width: 700px) {
         .ind-coverage:has(.iv-visual) {
-          padding: 22px;
+          padding: 22px 22px 22px 0;
           min-height: 0;
         }
         .iv-visual {
@@ -4570,7 +4606,7 @@
         .iv-stage {
           height: 210px;
           min-height: 210px;
-          margin-left: -22px;
+          margin-left: 0;
         }
         .iv-info {
           padding: 0 2px 12px;
@@ -4809,9 +4845,11 @@
       .faq-section .section-head {
         display: flex;
         flex-direction: column;
+        align-items: flex-start;
         gap: 10px;
         max-width: none;
         margin-bottom: 0;
+        text-align: left;
       }
       .faq-section .section-head h2,
       .faq-section .section-head p {
@@ -4971,16 +5009,17 @@
         pointer-events: none;
       }
       @media (min-width: 720px) {
+        .footer-bottom {
+          margin-top: clamp(155px, 13.5vw, 198px);
+        }
         .footer-mark {
           position: absolute;
           z-index: -1;
-          bottom: -35px;
+          bottom: calc(100% + 8px);
           left: 50%;
           transform: translateX(-50%);
           display: block;
-          -webkit-mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 100%);
-          mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 100%);
-          font-size: min(14.5vw, 12rem);
+          font-size: min(13vw, 10.75rem);
           font-weight: 700;
           letter-spacing: -0.045em;
           line-height: 1;
@@ -5084,14 +5123,6 @@
         flex-direction: column;
         justify-content: center;
         padding: 28px 30px;
-        transition:
-          transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          box-shadow 300ms;
-      }
-      .wc-v3-card:hover {
-        z-index: 2;
-        box-shadow: 0 22px 40px -20px rgba(30, 20, 23, 0.45);
-        transform: translateY(-4px);
       }
       .wc-v3-card h3 {
         margin: 0;
@@ -5114,10 +5145,6 @@
         margin-bottom: 18px;
         border: 1px solid;
         border-radius: 50%;
-        transition: transform 300ms;
-      }
-      .wc-v3-card:hover .wc-v3-icon {
-        transform: scale(1.08);
       }
       .wc-v3-icon svg {
         width: 22px;
@@ -5379,14 +5406,10 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .wc-v3-card,
-        .wc-v3-icon,
         .wc-v3-submit,
         .wc-v3-submit svg {
           transition: none;
         }
-        .wc-v3-card:hover,
-        .wc-v3-card:hover .wc-v3-icon,
         .wc-v3-submit:hover {
           transform: none;
         }
@@ -6220,6 +6243,8 @@
       .ind-section .ind-query {
         width: 100%;
         height: 58px;
+        -webkit-appearance: none;
+        appearance: none;
         border: 1px solid var(--line);
         border-radius: 16px;
         padding: 0 48px 0 50px;
@@ -6229,6 +6254,12 @@
         font-size: 16px;
         box-shadow: 0 8px 22px rgba(6, 20, 38, 0.04);
         transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+      .ind-section .ind-query::-webkit-search-cancel-button,
+      .ind-section .ind-query::-webkit-search-decoration {
+        display: none;
+        -webkit-appearance: none;
+        appearance: none;
       }
       .ind-section .ind-query::placeholder {
         color: #566073;
@@ -7592,8 +7623,8 @@
         <div class="ind-hero-layout shell">
           <div class="ind-hero-copy">
             <p class="ind-breadcrumb">
-              <a href="esalesdata-landing.html">Home</a><span>/</span
-              ><a href="esalesdata-landing.html#services">B2B Data</a
+              <a href="index.html">Home</a><span>/</span
+              ><span>B2B Data</span
               ><span>/</span><span aria-current="page">Industries</span>
             </p>
             <h1>Data That Understands Your Industry</h1>
@@ -7727,10 +7758,9 @@
               <p>Search by industry, buyer role or market segment, then open the closest match to review available selects.</p>
             </div>
             <div class="ind-search-area" role="search">
-              <label class="sr-only" for="ind-q">Search industries, roles and segments</label>
               <div class="ind-field">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-                <input class="ind-query" id="ind-q" type="search" autocomplete="off" placeholder="Search industries, roles and segments" />
+                <input class="ind-query" id="ind-q" type="search" autocomplete="off" aria-label="Search industries, roles and segments" placeholder="Search industries, roles and segments" />
                 <button class="ind-clear" id="ind-clear" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               </div>
               <div class="ind-meta"><span id="ind-hint">All categories</span><b id="ind-count" aria-live="polite">76 industries shown</b></div>
@@ -8211,12 +8241,15 @@
             ><span class="brand-data">Data</span></a
           >
           <p>B2B contact data and data appending since 2008.</p>
-          <address class="footer-contact">
-            <strong>Contact</strong>
-            <span>5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</span>
-            <a href="tel:+18777289624">1-877-728-9624</a>
-            <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
-          </address>
+          <address class="footer-address">5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</address>
+          <div class="footer-subgroup">
+            <strong>Ask AI about eSalesData</strong>
+            <div class="footer-link-row">
+              <a href="https://chatgpt.com/?q=Tell%20me%20about%20eSalesData" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about eSalesData"><img src="https://api.iconify.design/simple-icons/openai.svg?color=%2310A37F" alt="" /></a>
+              <a href="https://claude.ai/new?q=Tell%20me%20about%20eSalesData" target="_blank" rel="noopener noreferrer" aria-label="Ask Claude about eSalesData"><img src="https://api.iconify.design/simple-icons/claude.svg?color=%23D97757" alt="" /></a>
+              <a href="https://www.perplexity.ai/search?q=Tell%20me%20about%20eSalesData" target="_blank" rel="noopener noreferrer" aria-label="Ask Perplexity about eSalesData"><img src="https://api.iconify.design/simple-icons/perplexity.svg?color=%2320808D" alt="" /></a>
+            </div>
+          </div>
         </div>
         <div class="footer-column">
           <strong>B2B Data</strong
@@ -8228,7 +8261,7 @@
         </div>
         <div class="footer-column">
           <strong>Services</strong
-          ><a href="esalesdata-landing.html#services">B2B Data</a
+          ><a href="index.html#services">B2B Data</a
           ><a href="b2c.html">B2C Data</a
           ><a href="data-management.html#top">Data management</a
           ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
@@ -8236,10 +8269,24 @@
         <div class="footer-column">
           <strong>Company</strong
           ><a href="https://www.esalesdata.com/about-us/">About us</a
-          ><a href="esalesdata-landing.html#process">Process</a
-          ><a href="esalesdata-landing.html#why">Why eSalesData</a
+          ><a href="index.html#process">Process</a
+          ><a href="index.html#why">Why eSalesData</a
           ><a href="https://www.esalesdata.com/contact-us/">Contact us</a>
         </div>
+        <address class="footer-column footer-contact">
+          <strong>Contact</strong>
+          <a href="tel:+18777289624">1-877-728-9624</a>
+          <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
+          <div class="footer-subgroup">
+            <strong>Follow us</strong>
+            <div class="footer-link-row">
+              <a href="https://www.linkedin.com/company/esalesdata/" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on LinkedIn"><img src="https://api.iconify.design/bi/linkedin.svg?color=%230A66C2" alt="" /></a>
+              <a href="https://www.facebook.com/Company.eSalesData" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on Facebook"><img src="https://api.iconify.design/bi/facebook.svg?color=%231877F2" alt="" /></a>
+              <a href="https://x.com/esalesdata" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on X"><img src="https://api.iconify.design/bi/twitter-x.svg?color=%23000000" alt="" /></a>
+              <a href="https://www.pinterest.com/eSalesDataLLC/" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on Pinterest"><img src="https://api.iconify.design/bi/pinterest.svg?color=%23BD081C" alt="" /></a>
+            </div>
+          </div>
+        </address>
       </div>
       <div class="footer-bottom shell">
         <span>© 2026 eSalesData LLC</span>
@@ -9003,7 +9050,7 @@
             button.className = "iv-node";
             button.setAttribute(
               "aria-label",
-              "Show " + item[1] + " industry profile",
+              "Show " + item[1],
             );
             button.innerHTML =
               '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
@@ -9035,19 +9082,14 @@
           function fill(i) {
             const item = data[i];
             info.innerHTML =
-              '<p class="iv-kicker">Industry profile</p><h3>' +
+              '<h3>' +
               item[1] +
               '</h3><p class="iv-desc">' +
               item[2] +
               '</p><div class="iv-rule"></div><h4>Decision-makers</h4>' +
               chips(item[3].split("|")) +
               "<h4>Market segments</h4>" +
-              chips(item[4].split("|"), "is-segments") +
-              '<a class="iv-detail-link" href="#' +
-              item[0] +
-              '">View ' +
-              item[1] +
-              ' details <svg class="ind-cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></a>';
+              chips(item[4].split("|"), "is-segments");
           }
           function show(i) {
             if (i === current) return;
