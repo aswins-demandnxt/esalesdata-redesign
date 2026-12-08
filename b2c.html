@@ -4754,7 +4754,7 @@
           display: block;
           -webkit-mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 100%);
           mask-image: linear-gradient(to bottom, var(--ink) 45%, transparent 100%);
-          font-size: min(14.5vw, 12rem);
+          font-size: min(13vw, 10.75rem);
           font-weight: 700;
           letter-spacing: -0.045em;
           line-height: 1;
@@ -9387,7 +9387,60 @@
         }
       }
     </style>
-  </head>
+
+    <style id="shared-footer-parity">
+      .footer { isolation: isolate; overflow: hidden; padding-block: 62px 18px; background: var(--paper); }
+      .footer-grid { display: grid; gap: 38px; }
+      .footer-brand p { max-width: 330px; margin: 14px 0 0; }
+      .footer-address { max-width: 330px; margin: 18px 0 0; color: var(--muted); font-style: normal; line-height: 1.55; }
+      .footer-contact { margin-top: 0; font-style: normal; }
+      .footer-contact strong, .footer-column strong { display: block; margin-bottom: 13px; }
+      .footer-contact > a, .footer-column > a { display: block; width: fit-content; margin-block: 8px; }
+      .footer-subgroup { margin-top: 26px; }
+      .footer-subgroup strong { display: block; margin-bottom: 11px; }
+      .footer-link-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .footer-link-row a, .footer-column .footer-link-row a {
+        display: grid; width: 54px; height: 54px; place-items: center; margin: 0;
+        border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, 0.5);
+        transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+      }
+      .footer-link-row a:hover, .footer-link-row a:focus-visible {
+        border-color: var(--green); outline: none; background: #fff; transform: translateY(-2px);
+      }
+      .footer-link-row img { display: block; width: 21px; height: 21px; opacity: 1; transition: opacity 160ms ease; }
+      .footer-link-row a:hover img, .footer-link-row a:focus-visible img { opacity: 1; }
+      .footer-bottom {
+        position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+        gap: 14px; margin-top: 48px; padding-top: 10px; border-top: 0; font-size: 14px;
+      }
+      .footer-bottom > span { grid-column: 1; }
+      .footer-legal { grid-column: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .footer-legal a + a::before { content: "|"; margin-right: 10px; color: #9ca9bb; pointer-events: none; }
+      .footer-mark { display: none; }
+      @media (min-width: 720px) {
+        .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .footer-bottom { margin-top: clamp(155px, 13.5vw, 198px); }
+        .footer-mark {
+          position: absolute; z-index: -1; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
+          -webkit-mask-image: none; mask-image: none;
+          display: block; font-size: min(13vw, 10.75rem); font-weight: 700; letter-spacing: -0.045em;
+          line-height: 1; white-space: nowrap; user-select: none; pointer-events: none;
+        }
+        .footer-mark .brand-e, .footer-mark .brand-sales, .footer-mark .brand-data { opacity: 0.58; }
+      }
+      @media (min-width: 1020px) {
+        .footer-grid { grid-template-columns: minmax(240px, 2fr) repeat(4, minmax(0, 1fr)); }
+      }
+      @media (max-width: 820px) {
+        .footer-bottom { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+        .footer-bottom > span, .footer-legal { grid-column: 1; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .footer-link-row a, .footer-link-row img { transition: none; }
+        .footer-link-row a:hover { transform: none; }
+      }
+    </style>
+</head>
   <body>
     <header class="site-header">
       <nav class="nav nav-shell" aria-label="Main navigation">
@@ -10219,10 +10272,9 @@
                 ><span class="ln w"><i>your criteria</i></span>
               </h1>
               <p>
-                Choose households by demographics, geography, lifestyle and
-                life moments. We agree the criteria and fields with you, then
-                our data specialists prepare a consumer file to that
-                specification.
+                Choose households by demographics, geography, lifestyle and life
+                moments. We agree the criteria and fields with you, then our
+                data specialists prepare a consumer file to that specification.
               </p>
               <div class="acts">
                 <a class="btn" href="#consult">Request a Consultation</a
@@ -10343,8 +10395,8 @@
                 <span class="vb">
                   <h3>Automotive</h3>
                   <p>
-                    Vehicle owners and in-market households, by make, model year,
-                    ownership cycle and purchase intent.
+                    Vehicle owners and in-market households, by make, model
+                    year, ownership cycle and purchase intent.
                   </p>
                 </span>
               </li>
@@ -10423,9 +10475,7 @@
         <div class="shell">
           <div class="how-head rv">
             <h2>From your goal to a delivered consumer file</h2>
-            <p>
-              Four steps take your brief to a finished file.
-            </p>
+            <p>Four steps take your brief to a finished file.</p>
           </div>
           <div class="infog" id="infog">
             <svg class="lines" id="lines" aria-hidden="true"></svg>
@@ -10529,8 +10579,8 @@
                 <div class="hr">
                   <h3>Define the scope</h3>
                   <p>
-                    We turn your brief into consumer criteria, geography,
-                    fields and delivery format.
+                    We turn your brief into consumer criteria, geography, fields
+                    and delivery format.
                   </p>
                 </div>
               </li>
@@ -10811,8 +10861,8 @@
                 ></span>
                 <h3>Reviewed before delivery</h3>
                 <p>
-                  Our data specialists prepare to the agreed specification,
-                  then review for structure, consistency and completeness.
+                  Our data specialists prepare to the agreed specification, then
+                  review for structure, consistency and completeness.
                 </p>
               </div>
             </div>
@@ -10897,8 +10947,7 @@
                   id="fq0"
                   aria-controls="fa0"
                 >
-                  <span
-                    >Can I build a file around a specific goal?</span
+                  <span>Can I build a file around a specific goal?</span
                   ><i class="fq-ic" aria-hidden="true"></i>
                 </button>
                 <div class="fq-a" id="fa0" role="region" aria-labelledby="fq0">
@@ -10971,8 +11020,7 @@
                   id="fq4"
                   aria-controls="fa4"
                 >
-                  <span
-                    >Can the file size be confirmed before I engage?</span
+                  <span>Can the file size be confirmed before I engage?</span
                   ><i class="fq-ic" aria-hidden="true"></i>
                 </button>
                 <div class="fq-a" id="fa4" role="region" aria-labelledby="fq4">
@@ -11053,12 +11101,15 @@
             ><span class="brand-data">Data</span></a
           >
           <p>B2B contact data and data appending since 2008.</p>
-          <address class="footer-contact">
-            <strong>Contact</strong>
-            <span>5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</span>
-            <a href="tel:+18777289624">1-877-728-9624</a>
-            <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
-          </address>
+          <address class="footer-address">5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</address>
+          <div class="footer-subgroup">
+            <strong>Ask AI about eSalesData</strong>
+            <div class="footer-link-row">
+              <a href="https://chatgpt.com/?q=Tell%20me%20about%20eSalesData" target="_blank" rel="noopener noreferrer" aria-label="Ask ChatGPT about eSalesData"><img src="https://api.iconify.design/simple-icons/openai.svg?color=%2310A37F" alt="" /></a>
+              <a href="https://claude.ai/new?q=Tell%20me%20about%20eSalesData" target="_blank" rel="noopener noreferrer" aria-label="Ask Claude about eSalesData"><img src="https://api.iconify.design/simple-icons/claude.svg?color=%23D97757" alt="" /></a>
+              <a href="https://www.perplexity.ai/search?q=Tell%20me%20about%20eSalesData" target="_blank" rel="noopener noreferrer" aria-label="Ask Perplexity about eSalesData"><img src="https://api.iconify.design/simple-icons/perplexity.svg?color=%2320808D" alt="" /></a>
+            </div>
+          </div>
         </div>
         <div class="footer-column">
           <strong>B2B Data</strong
@@ -11077,12 +11128,26 @@
           >
         </div>
         <div class="footer-column">
-          <strong>Company</strong>
-          ><a href="https://www.esalesdata.com/about-us/">About us</a
+          <strong>Company</strong
+          ><a href="about.html">About us</a
           ><a href="index.html#process">Process</a
           ><a href="index.html#why">Why eSalesData</a
           ><a href="contact.html">Contact us</a>
         </div>
+        <address class="footer-column footer-contact">
+          <strong>Contact</strong>
+          <a href="tel:+18777289624">1-877-728-9624</a>
+          <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
+          <div class="footer-subgroup">
+            <strong>Follow us</strong>
+            <div class="footer-link-row">
+              <a href="https://www.linkedin.com/company/esalesdata/" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on LinkedIn"><img src="https://api.iconify.design/bi/linkedin.svg?color=%230A66C2" alt="" /></a>
+              <a href="https://www.facebook.com/Company.eSalesData" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on Facebook"><img src="https://api.iconify.design/bi/facebook.svg?color=%231877F2" alt="" /></a>
+              <a href="https://x.com/esalesdata" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on X"><img src="https://api.iconify.design/bi/twitter-x.svg?color=%23000000" alt="" /></a>
+              <a href="https://www.pinterest.com/eSalesDataLLC/" target="_blank" rel="noopener noreferrer" aria-label="eSalesData on Pinterest"><img src="https://api.iconify.design/bi/pinterest.svg?color=%23BD081C" alt="" /></a>
+            </div>
+          </div>
+        </address>
       </div>
       <div class="footer-bottom shell">
         <span>© 2026 eSalesData LLC</span>
