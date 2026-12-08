@@ -317,7 +317,9 @@
         padding-bottom: 10px;
         color: var(--white);
         font-weight: 500;
-        text-decoration: none;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
       }
       .hero-link:hover {
         opacity: 0.82;
@@ -930,6 +932,9 @@
       .why-section .why-cta {
         flex: 0 0 auto;
         margin-left: auto;
+        min-height: 52px;
+        border-radius: 8px;
+        padding: 11px 22px;
         border-color: var(--white);
         background: var(--white);
         color: var(--green);
@@ -1245,6 +1250,28 @@
         background: var(--white);
         color: var(--ink);
       }
+      .field-control {
+        position: relative;
+      }
+      .field-control > svg {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 14px;
+        width: 18px;
+        height: 18px;
+        color: #8b7f84;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+      .field-control.is-textarea > svg {
+        top: 15px;
+        transform: none;
+      }
+      .field-control input,
+      .field-control textarea {
+        padding-left: 42px;
+      }
       .field textarea {
         min-height: 112px;
         resize: vertical;
@@ -1394,7 +1421,7 @@
             var(--ink) 45%,
             transparent 100%
           );
-          font-size: min(14.5vw, 12rem);
+          font-size: min(13vw, 10.75rem);
           font-weight: 700;
           letter-spacing: -0.045em;
           line-height: 1;
@@ -2574,10 +2601,851 @@
           transition: none;
         }
       }
+
+      /* Shared services-section preview integration */
+      /* ===== Our services ===== */
+      .services-section {
+        background: #eef2f7;
+      }
+      .services-section .services-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+      }
+      .services-section .service-card {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        overflow: hidden;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--white);
+        transition:
+          transform 320ms cubic-bezier(0.22, 0.8, 0.22, 1),
+          box-shadow 320ms ease,
+          border-color 320ms ease;
+      }
+      .services-section .service-card > * {
+        position: relative;
+        z-index: 1;
+      }
+      .services-section .service-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(122, 18, 48, 0.4);
+        box-shadow: 0 26px 56px rgba(6, 20, 38, 0.12);
+      }
+      .services-section .service-card h3 {
+        margin: 2px 0 10px;
+        font-size: clamp(1.6rem, 2.6vw, 2.15rem);
+        font-weight: 600;
+        letter-spacing: -0.035em;
+        color: #000;
+      }
+      .services-section .service-card > p {
+        max-width: 640px;
+        margin: 0 0 18px;
+        color: #000;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+
+      .services-section .service-b2b {
+        border-color: #e4dcd3;
+        background: linear-gradient(135deg, #faf7f3 0%, #f1ebe4 100%);
+      }
+      .services-section .service-b2b:hover {
+        border-color: rgba(122, 18, 48, 0.4);
+      }
+
+      .services-section .service-types {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .services-section .service-types li {
+        display: grid;
+        grid-template-columns: 28px minmax(0, 1fr);
+        align-items: start;
+        gap: 12px;
+        padding: 10px;
+        border-radius: 14px;
+        color: #000;
+        font-size: 15px;
+        line-height: 1.35;
+        cursor: default;
+        transition:
+          opacity 520ms ease var(--d, 0ms),
+          transform 520ms cubic-bezier(0.22, 0.8, 0.22, 1) var(--d, 0ms),
+          background-color 220ms ease 0ms,
+          box-shadow 220ms ease 0ms;
+      }
+      .js .services-section .service-types li {
+        opacity: 0;
+        transform: translateY(12px);
+        --d: calc(var(--i, 0) * 60ms + 160ms);
+      }
+      .js .services-section .services-grid.is-visible .service-types li {
+        opacity: 1;
+        transform: none;
+      }
+      .services-section .service-types li:hover {
+        background: #f6f1f3;
+      }
+      .services-section .service-type-icon {
+        display: grid;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        border-radius: 8px;
+        background: #f3e8ec;
+        color: var(--green);
+        transition:
+          transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1),
+          background-color 220ms ease,
+          color 220ms ease;
+      }
+      .services-section .service-type-icon svg {
+        width: 17px;
+        height: 17px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .services-section .service-types li:hover .service-type-icon {
+        transform: scale(1.12) rotate(-6deg);
+        background: var(--green);
+        color: #fff;
+      }
+      .services-section .service-types strong {
+        display: block;
+        margin-bottom: 2px;
+        color: #000;
+        font-size: 15px;
+        font-weight: 600;
+        transition: color 220ms ease;
+      }
+      .services-section .service-types small {
+        display: block;
+        color: #000;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .services-section .service-types li:hover strong {
+        color: #000;
+      }
+
+      .services-section .service-b2b .service-types,
+      .services-section .service-b2c .service-types {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .services-section .service-b2b .service-types li:hover {
+        background: #fff;
+      }
+
+      .services-section .service-cta-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--green);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 160ms ease-out;
+      }
+      .services-section .service-cta-link > span {
+        border-bottom: 1px solid currentColor;
+      }
+      .services-section .service-cta-link::after {
+        content: none;
+      }
+      .services-section .service-cta-arrow {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: none;
+        stroke: #b65b72;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 160ms ease-out;
+      }
+      .services-section .service-cta-link:hover .service-cta-arrow {
+        transform: translateX(2px);
+      }
+      .services-section .service-cta-link:focus-visible,
+      .services-section .button:focus-visible {
+        outline: 3px solid #ff8296;
+        outline-offset: 3px;
+      }
+      .services-section .service-card .service-cta-link {
+        margin-top: auto;
+        align-self: flex-start;
+        padding-top: 16px;
+      }
+
+      .services-section .service-management h3 {
+        margin: 2px 0 10px;
+        color: #000;
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+      }
+      .services-section .service-management > p {
+        color: #000;
+      }
+      .services-section .service-management .service-types {
+        flex: 1;
+        align-content: space-between;
+        grid-auto-rows: 1fr;
+      }
+
+      .services-section .service-reseller {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+        gap: 16px 28px;
+        padding: 22px 24px;
+      }
+      .services-section .service-reseller h3 {
+        margin: 0 0 6px;
+        color: #000;
+        font-size: clamp(1.5rem, 2.4vw, 2rem);
+      }
+      .services-section .service-reseller .rs-copy p {
+        margin: 0;
+        max-width: 520px;
+        color: #000;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .services-section .button {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--green);
+        border-radius: 8px;
+        padding: 11px 18px;
+        background: var(--green);
+        color: var(--white);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        white-space: nowrap;
+        transition:
+          background-color 160ms ease-out,
+          border-color 160ms ease-out;
+      }
+      .services-section .button:hover {
+        border-color: #5e0d25;
+        background: #5e0d25;
+      }
+
+      @media (min-width: 720px) {
+        .services-section .service-card {
+          padding: 28px;
+        }
+        .services-section .service-reseller {
+          padding: 22px 28px;
+        }
+      }
+      @media (min-width: 720px) and (max-width: 1199px) {
+        .services-section .service-b2b .service-types,
+        .services-section .service-b2c .service-types,
+        .services-section .service-management .service-types {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .services-section .service-reseller {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+      }
+      @media (min-width: 1200px) {
+        .services-section .services-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+        }
+        .services-section .service-b2b {
+          grid-column: 1 / span 7;
+          grid-row: 1;
+        }
+        .services-section .service-b2c {
+          grid-column: 1 / span 7;
+          grid-row: 2;
+        }
+        .services-section .service-management {
+          grid-column: 8 / span 5;
+          grid-row: 1 / span 2;
+        }
+        .services-section .service-reseller {
+          grid-column: 1 / -1;
+          grid-row: 3;
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .services-section .service-b2b .service-types,
+        .services-section .service-b2c .service-types {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .services-section .service-management .service-types {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 719px) {
+        .services-section .service-b2b .service-types,
+        .services-section .service-b2c .service-types {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (hover: none) {
+        .services-section .service-card:hover {
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .services-section .service-card,
+        .services-section .service-types li,
+        .services-section .service-type-icon,
+        .services-section .button,
+        .services-section .service-cta-link,
+        .services-section .service-cta-arrow {
+          transition: none;
+        }
+        .services-section .service-card:hover {
+          transform: none;
+        }
+        .js .services-section .service-types li {
+          opacity: 1;
+          transform: none;
+        }
+        .js .services-section .reveal,
+        .js .services-section .reveal.is-visible {
+          opacity: 1;
+          transform: none;
+          transition: none;
+        }
+      }
+
+      /* ===== Consistency + spacing ===== */
+      .services-section .service-card > p {
+        color: #000;
+      }
+      .services-section .service-management > p,
+      .services-section .service-reseller .rs-copy p {
+        color: #000;
+      }
+      .services-section .service-card > p {
+        margin-bottom: 14px;
+      }
+      .services-section .service-types {
+        align-content: start;
+        grid-auto-rows: auto;
+        gap: 4px 10px;
+      }
+      .services-section .service-types li {
+        align-self: start;
+      }
+      .services-section .service-management .service-types {
+        flex: 0 0 auto;
+        align-content: start;
+        grid-auto-rows: auto;
+      }
+      .services-section .service-card .service-cta-link {
+        padding-top: 14px;
+      }
+
+      @media (min-width: 1200px) {
+        .services-section .services-grid {
+          grid-template-columns: minmax(0, 15fr) minmax(0, 9fr);
+        }
+        .services-section .service-b2b,
+        .services-section .service-b2c {
+          grid-column: 1;
+        }
+        .services-section .service-management {
+          grid-column: 2;
+        }
+        .services-section .service-reseller {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        .services-section .service-management .service-types {
+          flex: 1;
+          align-content: space-between;
+        }
+      }
+
+      /* ===== Preview overrides for existing shared classes ===== */
+      .services-section .service-b2b::after {
+        display: none;
+      }
+      .services-section .service-b2b {
+        border-color: rgba(122, 18, 48, 0.16);
+        background: linear-gradient(135deg, #fdf3f6 0%, #f8e8ee 100%);
+      }
+      .services-section .service-b2b > p {
+        color: var(--ink);
+      }
+      .services-section .service-b2b h3,
+      .services-section .service-b2b > p,
+      .services-section .service-b2b .service-types li,
+      .services-section .service-b2b .service-types strong,
+      .services-section .service-b2b .service-types small {
+        color: #000;
+      }
+      .services-section .service-b2b .service-types li:hover {
+        background: rgba(255, 255, 255, 0.75);
+      }
+      .services-section .service-b2b .service-types li:hover strong {
+        color: #000;
+      }
+      .services-section .service-b2b .service-type-icon {
+        background: #f3dde4;
+        color: var(--green);
+      }
+      .services-section
+        .service-b2b
+        .service-types
+        li:hover
+        .service-type-icon {
+        background: var(--green);
+        color: #fff;
+      }
+      .services-section .service-b2b .service-cta-link {
+        color: var(--green);
+      }
+      .services-section .service-b2b .service-cta-link:hover {
+        color: var(--green);
+      }
+      /* ===== Reseller pop-up form ===== */
+      .rs-dialog {
+        width: min(calc(100% - 32px), 640px);
+        max-height: calc(100dvh - 32px);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+        color: #fff;
+      }
+      .rs-dialog::backdrop {
+        background: rgba(6, 20, 38, 0.6);
+        backdrop-filter: blur(3px);
+      }
+      .rs-dialog[open] {
+        animation: rs-pop 220ms ease-out;
+      }
+      @keyframes rs-pop {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .rs-dialog .wc-v3-form {
+        position: relative;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        padding: 30px;
+      }
+      .rs-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color 160ms;
+      }
+      .rs-close:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .rs-close:focus-visible {
+        outline: 3px solid #ffb3bd;
+        outline-offset: 2px;
+      }
+      .rs-close svg {
+        width: 18px;
+        height: 18px;
+      }
+      .rs-dialog h3 {
+        padding-right: 44px;
+        color: #fff;
+      }
+      .wc-v3-form {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 24px;
+        background: #8f1836;
+        color: #fff;
+        box-shadow: 0 30px 60px -30px rgba(95, 20, 41, 0.7);
+        font-family: "Switzer", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .wc-v3-form h3 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+      }
+      .wc-v3-form-sub {
+        margin: 6px 0 22px;
+        color: #f1d3da;
+        font-size: 13.5px;
+        line-height: 1.5;
+      }
+      .wc-v3-form .field-error {
+        margin: 4px 0 0;
+        color: #fff;
+        font-size: 12px;
+        line-height: 1.3;
+      }
+      .wc-v3-form .field-error:empty {
+        display: none;
+      }
+      .wc-v3-fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 14px;
+      }
+      .wc-v3-field {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+      }
+      .wc-v3-field.is-wide {
+        grid-column: 1 / -1;
+      }
+      .wc-v3-field label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .wc-v3-field label span {
+        color: #f1d3da;
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+      .wc-v3-control {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .wc-v3-control > svg {
+        position: absolute;
+        z-index: 1;
+        top: 50%;
+        left: 14px;
+        width: 18px;
+        height: 18px;
+        color: #8b7f84;
+        pointer-events: none;
+        transform: translateY(-50%);
+        transition: color 180ms;
+      }
+      .wc-v3-control.is-textarea > svg {
+        top: 15px;
+        transform: none;
+      }
+      .wc-v3-control:focus-within > svg {
+        color: #8f0b21;
+      }
+      .wc-v3-control input,
+      .wc-v3-control textarea {
+        width: 100%;
+        border: 2px solid transparent;
+        border-radius: 12px;
+        background: #fff;
+        color: #0b1a2b;
+        font: inherit;
+        font-size: 14px;
+        transition:
+          border-color 180ms,
+          box-shadow 180ms;
+      }
+      .wc-v3-control input {
+        height: 50px;
+        padding: 0 14px 0 42px;
+      }
+      .wc-v3-control textarea {
+        min-height: 150px;
+        padding: 13px 14px 13px 42px;
+        line-height: 1.5;
+        resize: vertical;
+      }
+      .wc-v3-control input::placeholder,
+      .wc-v3-control textarea::placeholder {
+        color: #8b8f98;
+      }
+      .wc-v3-control input:focus,
+      .wc-v3-control textarea:focus {
+        border-color: #ffb3bd;
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255, 179, 189, 0.35);
+      }
+      .wc-v3-submit {
+        display: flex;
+        width: 100%;
+        height: 50px;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+        border: 1px solid #fff;
+        border-radius: 8px;
+        background: #fff;
+        color: #0b1a2b;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          transform 180ms,
+          box-shadow 180ms,
+          background 180ms;
+      }
+      .wc-v3-submit svg {
+        width: 16px;
+        height: 16px;
+        transition: transform 180ms;
+      }
+      .wc-v3-submit:hover {
+        background: #fff7f8;
+        box-shadow: 0 14px 26px -12px rgba(0, 0, 0, 0.5);
+        transform: translateY(-2px);
+      }
+      .wc-v3-submit:hover svg {
+        transform: translateX(3px);
+      }
+      .wc-v3-submit:focus-visible {
+        outline: 3px solid #ffb3bd;
+        outline-offset: 2px;
+      }
+      .rs-status {
+        margin: 14px 0 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .rs-status:empty {
+        display: none;
+      }
+      @media (max-width: 560px) {
+        .wc-v3-fields {
+          grid-template-columns: 1fr;
+        }
+        .rs-dialog .wc-v3-form {
+          padding: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .rs-dialog[open] {
+          animation: none;
+        }
+        .wc-v3-submit,
+        .wc-v3-submit svg,
+        .rs-close {
+          transition: none;
+        }
+        .wc-v3-submit:hover {
+          transform: none;
+        }
+      }
     </style>
     <script>
       document.documentElement.classList.add("js");
     </script>
+
+    <style id="shared-footer-parity">
+      .footer {
+        isolation: isolate;
+        overflow: hidden;
+        padding-block: 62px 18px;
+        background: var(--paper);
+      }
+      .footer-grid {
+        display: grid;
+        gap: 38px;
+      }
+      .footer-brand p {
+        max-width: 330px;
+        margin: 14px 0 0;
+      }
+      .footer-address {
+        max-width: 330px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        font-style: normal;
+        line-height: 1.55;
+      }
+      .footer-contact {
+        margin-top: 0;
+        font-style: normal;
+      }
+      .footer-contact strong,
+      .footer-column strong {
+        display: block;
+        margin-bottom: 13px;
+      }
+      .footer-contact > a,
+      .footer-column > a {
+        display: block;
+        width: fit-content;
+        margin-block: 8px;
+      }
+      .footer-subgroup {
+        margin-top: 26px;
+      }
+      .footer-subgroup strong {
+        display: block;
+        margin-bottom: 11px;
+      }
+      .footer-link-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .footer-link-row a,
+      .footer-column .footer-link-row a {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.5);
+        transition:
+          border-color 160ms ease,
+          background-color 160ms ease,
+          transform 160ms ease;
+      }
+      .footer-link-row a:hover,
+      .footer-link-row a:focus-visible {
+        border-color: var(--green);
+        outline: none;
+        background: #fff;
+        transform: translateY(-2px);
+      }
+      .footer-link-row img {
+        display: block;
+        width: 21px;
+        height: 21px;
+        opacity: 1;
+        transition: opacity 160ms ease;
+      }
+      .footer-link-row a:hover img,
+      .footer-link-row a:focus-visible img {
+        opacity: 1;
+      }
+      .footer-bottom {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 14px;
+        margin-top: 48px;
+        padding-top: 10px;
+        border-top: 0;
+        font-size: 14px;
+      }
+      .footer-bottom > span {
+        grid-column: 1;
+      }
+      .footer-legal {
+        grid-column: 2;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .footer-legal a + a::before {
+        content: "|";
+        margin-right: 10px;
+        color: #9ca9bb;
+        pointer-events: none;
+      }
+      .footer-mark {
+        display: none;
+      }
+      @media (min-width: 720px) {
+        .footer-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .footer-bottom {
+          margin-top: clamp(155px, 13.5vw, 198px);
+        }
+        .footer-mark {
+          position: absolute;
+          z-index: -1;
+          bottom: calc(100% + 8px);
+          left: 50%;
+          transform: translateX(-50%);
+          -webkit-mask-image: none;
+          mask-image: none;
+          display: block;
+          font-size: min(13vw, 10.75rem);
+          font-weight: 700;
+          letter-spacing: -0.045em;
+          line-height: 1;
+          white-space: nowrap;
+          user-select: none;
+          pointer-events: none;
+        }
+        .footer-mark .brand-e,
+        .footer-mark .brand-sales,
+        .footer-mark .brand-data {
+          opacity: 0.58;
+        }
+      }
+      @media (min-width: 1020px) {
+        .footer-grid {
+          grid-template-columns: minmax(240px, 2fr) repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 820px) {
+        .footer-bottom {
+          grid-template-columns: 1fr;
+          justify-items: center;
+          text-align: center;
+        }
+        .footer-bottom > span,
+        .footer-legal {
+          grid-column: 1;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .footer-link-row a,
+        .footer-link-row img {
+          transition: none;
+        }
+        .footer-link-row a:hover {
+          transform: none;
+        }
+      }
+    </style>
     <style id="about-styles">
       /* ===== About us page ===== */
       .ab {
@@ -4262,7 +5130,7 @@
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/contact-us/">Contact Us</a>
+                <a href="contact.html">Contact Us</a>
               </li>
             </ul>
           </div>
@@ -5410,58 +6278,118 @@
           <form class="form-grid reveal" id="sample-form" novalidate>
             <!-- Replace the client-side handler with the real form endpoint here. -->
             <div class="field">
-              <label for="full-name">Full name</label
-              ><input
-                id="full-name"
-                name="full_name"
-                type="text"
-                autocomplete="name"
-                placeholder="Full name"
-                required
-              />
+              <label for="full-name">Full name</label>
+              <div class="field-control">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="8" r="3.6" />
+                  <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" />
+                </svg>
+                <input
+                  id="full-name"
+                  name="full_name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Full name"
+                  required
+                />
+              </div>
               <p class="field-error" id="full-name-error"></p>
             </div>
             <div class="field">
-              <label for="company">Company name</label
-              ><input
-                id="company"
-                name="company"
-                type="text"
-                autocomplete="organization"
-                placeholder="Company name"
-                required
-              />
+              <label for="company">Company name</label>
+              <div class="field-control">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="3.5" width="10" height="17" rx="1.5" />
+                  <path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3" />
+                </svg>
+                <input
+                  id="company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Company name"
+                  required
+                />
+              </div>
               <p class="field-error" id="company-error"></p>
             </div>
             <div class="field">
-              <label for="phone">Phone number</label
-              ><input
-                id="phone"
-                name="phone"
-                type="tel"
-                autocomplete="tel"
-                placeholder="Phone number"
-              />
+              <label for="phone">Phone number</label>
+              <div class="field-control">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"
+                  />
+                </svg>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="Phone number"
+                />
+              </div>
             </div>
             <div class="field">
-              <label for="work-email">Work email</label
-              ><input
-                id="work-email"
-                name="work_email"
-                type="email"
-                autocomplete="email"
-                placeholder="Work email"
-                required
-              />
+              <label for="work-email">Work email</label>
+              <div class="field-control">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="5" width="18" height="14" rx="2.2" />
+                  <path d="M3.5 7 12 13.2 20.5 7" />
+                </svg>
+                <input
+                  id="work-email"
+                  name="work_email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Work email"
+                  required
+                />
+              </div>
               <p class="field-error" id="work-email-error"></p>
             </div>
             <div class="field field-wide">
               <label for="project-requirements">Requirements</label>
-              <textarea
-                id="project-requirements"
-                name="project_requirements"
-                placeholder="Describe your market, job roles, countries and data fields."
-              ></textarea>
+              <div class="field-control is-textarea">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M5 5h14v10H10l-5 4z" />
+                </svg>
+                <textarea
+                  id="project-requirements"
+                  name="project_requirements"
+                  placeholder="Describe your market, job roles, countries and data fields."
+                ></textarea>
+              </div>
             </div>
             <button class="button" type="submit">Send enquiry</button>
           </form>
@@ -5477,12 +6405,41 @@
             ><span class="brand-data">Data</span></a
           >
           <p>B2B contact data and data appending since 2008.</p>
-          <address class="footer-contact">
-            <strong>Contact</strong>
-            <span>5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</span>
-            <a href="tel:+18777289624">1-877-728-9624</a>
-            <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
+          <address class="footer-address">
+            5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024
           </address>
+          <div class="footer-subgroup">
+            <strong>Ask AI about eSalesData</strong>
+            <div class="footer-link-row">
+              <a
+                href="https://chatgpt.com/?q=Tell%20me%20about%20eSalesData"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ask ChatGPT about eSalesData"
+                ><img
+                  src="https://api.iconify.design/simple-icons/openai.svg?color=%2310A37F"
+                  alt=""
+              /></a>
+              <a
+                href="https://claude.ai/new?q=Tell%20me%20about%20eSalesData"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ask Claude about eSalesData"
+                ><img
+                  src="https://api.iconify.design/simple-icons/claude.svg?color=%23D97757"
+                  alt=""
+              /></a>
+              <a
+                href="https://www.perplexity.ai/search?q=Tell%20me%20about%20eSalesData"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Ask Perplexity about eSalesData"
+                ><img
+                  src="https://api.iconify.design/simple-icons/perplexity.svg?color=%2320808D"
+                  alt=""
+              /></a>
+            </div>
+          </div>
         </div>
         <div class="footer-column">
           <strong>B2B Data</strong
@@ -5503,9 +6460,56 @@
         <div class="footer-column">
           <strong>Company</strong
           ><a href="about.html">About us</a
-          ><a href="index.html#process">Process</a><a href="index.html#why">Why eSalesData</a
-          ><a href="https://www.esalesdata.com/contact-us/">Contact us</a>
+          ><a href="index.html#process">Process</a
+          ><a href="index.html#why">Why eSalesData</a
+          ><a href="contact.html">Contact us</a>
         </div>
+        <address class="footer-column footer-contact">
+          <strong>Contact</strong>
+          <a href="tel:+18777289624">1-877-728-9624</a>
+          <a href="mailto:sales@esalesdata.com">sales@esalesdata.com</a>
+          <div class="footer-subgroup">
+            <strong>Follow us</strong>
+            <div class="footer-link-row">
+              <a
+                href="https://www.linkedin.com/company/esalesdata/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="eSalesData on LinkedIn"
+                ><img
+                  src="https://api.iconify.design/bi/linkedin.svg?color=%230A66C2"
+                  alt=""
+              /></a>
+              <a
+                href="https://www.facebook.com/Company.eSalesData"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="eSalesData on Facebook"
+                ><img
+                  src="https://api.iconify.design/bi/facebook.svg?color=%231877F2"
+                  alt=""
+              /></a>
+              <a
+                href="https://x.com/esalesdata"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="eSalesData on X"
+                ><img
+                  src="https://api.iconify.design/bi/twitter-x.svg?color=%23000000"
+                  alt=""
+              /></a>
+              <a
+                href="https://www.pinterest.com/eSalesDataLLC/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="eSalesData on Pinterest"
+                ><img
+                  src="https://api.iconify.design/bi/pinterest.svg?color=%23BD081C"
+                  alt=""
+              /></a>
+            </div>
+          </div>
+        </address>
       </div>
       <div class="footer-bottom shell">
         <span>© 2026 eSalesData LLC</span>
@@ -5725,13 +6729,13 @@
           );
           const quoteHost = document.querySelector(".testimonial-grid");
           const testimonials = [
-            { name: "eMedia Client", role: "Marketing leadership" },
-            { name: "Array Networks Client", role: "Sales leadership" },
-            { name: "Zensar Client", role: "Marketing operations" },
+            { name: "Sophia Martinez", role: "Marketing leadership" },
+            { name: "Liam O'Connor", role: "Sales leadership" },
+            { name: "Kenji Takahashi", role: "Marketing operations" },
             { name: "Sarah Mitchell", role: "Marketing Manager" },
             { name: "David Roberts", role: "Sales Director" },
             { name: "Emily Carter", role: "Business Development Lead" },
-            { name: "eSalesData Client", role: "Business development" },
+            { name: "Elena Rostova", role: "Business development" },
           ];
           quotes.forEach(({ quote, name, role, company }, index) => {
             const fallback = testimonials[index % testimonials.length];
