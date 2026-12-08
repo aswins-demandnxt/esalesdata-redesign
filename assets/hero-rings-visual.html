@@ -48,9 +48,7 @@ body{margin:0;background:var(--ink);font-family:Manrope,Arial,sans-serif;display
 @keyframes rvwave{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
 .rv-t.sw .rv-l{animation:rvout .22s ease-in both calc(var(--i,0)*14ms)}
 @keyframes rvout{to{opacity:0;transform:translateY(-10px) scale(.8);filter:blur(3px)}}
-.rv-u{fill:var(--hc,#f5dbe2);transform-box:fill-box;transform-origin:center;animation:rvu .7s .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes rvu{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.9}}
-@media (prefers-reduced-motion:reduce){.rv-l,.rv-u,.rv-pulse,.rv-spin{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.rv-l,.rv-pulse,.rv-spin{animation:none!important}}
 .rv-card{opacity:0;pointer-events:none;transition:opacity .18s;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
 .in .rv-card.v{opacity:1}
 .rv-ct{font:700 14px Manrope,Arial,sans-serif;letter-spacing:-.02em;fill:#061423}
@@ -66,7 +64,7 @@ body{margin:0;background:var(--ink);font-family:Manrope,Arial,sans-serif;display
     </defs>
     <g id="rvRings"></g>
     <circle class="rv-spin" cx="410" cy="400" r="82"/><circle class="rv-hub" cx="410" cy="400" r="72"/><circle class="rv-pulse" id="hP" cx="410" cy="400" r="72"/>
-    <g id="rvHub" class="rv-t"><g id="rvHubT"></g><rect class="rv-u" id="hU" x="396" y="431" width="28" height="2" rx="1"/></g><g id="rvCard" class="rv-card"><rect id="cR" width="172" height="60" rx="14" fill="#fff"/><text class="rv-ct" id="cT" x="14" y="25"></text><text class="rv-cg" id="cG" x="14" y="43"></text></g>
+    <g id="rvHub" class="rv-t"><g id="rvHubT"></g></g><g id="rvCard" class="rv-card"><rect id="cR" width="172" height="60" rx="14" fill="#fff"/><text class="rv-ct" id="cT" x="14" y="25"></text><text class="rv-cg" id="cG" x="14" y="43"></text></g>
   </svg>
 </div>
 <!-- ===== VISUAL END ===== -->
@@ -131,7 +129,7 @@ function renderHub(a,b,g){var T=document.getElementById('rvHubT'),n=0;
   var tot=m.getComputedTextLength(),xs=[],i;for(i=0;i<t.length;i++)xs.push(m.getStartPositionOfChar(i).x);T.removeChild(m);
   for(i=0;i<t.length;i++){if(t[i]===' ')continue;var e=document.createElementNS(NS,'text');e.setAttribute('class','rv-l');e.setAttribute('x',(410-tot/2+xs[i]).toFixed(1));e.setAttribute('y',L[1]);e.style.setProperty('--i',n+i);e.textContent=t[i];T.appendChild(e)}
   n+=t.length});
- ['hU','hP'].forEach(function(id){var el=document.getElementById(id);el.style.animation='none';void el.getBoundingClientRect();el.style.animation=''})}
+ ['hP'].forEach(function(id){var el=document.getElementById(id);el.style.animation='none';void el.getBoundingClientRect();el.style.animation=''})}
 function setHub(f){
  var g=R[f.k],nm=g.n,w=nm.split(' '),a=nm,b='';
  if(nm.length>12&&w.length>1){var m=Math.ceil(w.length/2);a=w.slice(0,m).join(' ');b=w.slice(m).join(' ')}
