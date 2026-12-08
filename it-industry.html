@@ -6870,6 +6870,369 @@
           transition: none !important;
         }
       }
+      .fb-section .fb-head {
+        margin-bottom: 32px;
+      }
+      .fb-section .ff-grid {
+        display: grid;
+        grid-template-columns: 288px minmax(0, 1fr);
+        gap: 24px;
+        align-items: stretch;
+      }
+      .fb-section .ff-side {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        border-radius: 24px;
+        padding: 12px;
+        background: #061426;
+        box-shadow: 0 16px 40px -10px rgba(6, 20, 38, 0.2);
+      }
+      .fb-section .ff-tab {
+        display: flex;
+        width: 100%;
+        gap: 14px;
+        align-items: center;
+        border: 0;
+        border-radius: 18px;
+        padding: 16px;
+        background: transparent;
+        color: #cfd5e1;
+        text-align: left;
+        cursor: pointer;
+        transition: background 180ms ease, color 180ms ease;
+      }
+      .fb-section .ff-tab:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: #fff;
+      }
+      .fb-section .ff-tab:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+      .fb-section .ff-tab[aria-selected="true"] {
+        background: #fff;
+        color: #4b5563;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+      .fb-section .ff-tab-copy {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+      }
+      .fb-section .ff-tab-copy strong {
+        color: #fff;
+        font-size: 15px;
+        line-height: 1.25;
+      }
+      .fb-section .ff-tab[aria-selected="true"] .ff-tab-copy strong {
+        color: #061426;
+      }
+      .fb-section .ff-tab-copy small {
+        margin-top: 3px;
+        color: currentColor;
+        font-size: 12px;
+        opacity: 0.72;
+      }
+      .fb-section .ff-icon {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        flex: 0 0 40px;
+        place-items: center;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+        transition: background 180ms ease, color 180ms ease;
+      }
+      .fb-section .ff-tab[aria-selected="true"] .ff-icon {
+        background: #f7e9ee;
+        color: #7a1230;
+      }
+      .fb-section .ff-icon svg,
+      .fb-section .ff-card-icon svg,
+      .fb-section .ff-chip-icon svg,
+      .fb-section .ff-note-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fb-section .ff-main,
+      .fb-section .ff-pane {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .fb-section .ff-pane {
+        animation: ff-in 280ms ease;
+      }
+      @keyframes ff-in {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .fb-section .ff-panel-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .fb-section .ff-panel-head h3 {
+        margin: 0;
+        color: #061426;
+        font-size: 26px;
+        letter-spacing: -0.02em;
+      }
+      .fb-section .ff-panel-head p {
+        margin: 4px 0 0;
+        color: #5b2635;
+        font-size: 14px;
+      }
+      .fb-section .ff-industry-label {
+        flex: none;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        padding: 7px 11px;
+        background: #fff;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .fb-section .ff-cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .fb-section .ff-card {
+        min-width: 0;
+        border: 1px solid #ece7e2;
+        border-radius: 24px;
+        padding: 24px;
+        background: #fff;
+        box-shadow: 0 10px 30px rgba(6, 20, 38, 0.05);
+      }
+      .fb-section .ff-card-head {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .fb-section .ff-card-icon {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+        place-items: center;
+        border-radius: 14px;
+        background: #f7e9ee;
+        color: #7a1230;
+      }
+      .fb-section .ff-card-head h4 {
+        margin: 0;
+        color: #061426;
+        font-size: 18px;
+      }
+      .fb-section .ff-card-head p {
+        margin: 2px 0 0;
+        color: #5b2635;
+        font-size: 13px;
+      }
+      .fb-section .ff-chips {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .fb-section .ff-empty {
+        grid-column: 1 / -1;
+        margin: 0;
+        border-radius: 12px;
+        padding: 14px;
+        background: #fcfbfa;
+        color: #5b2635;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .fb-section .ff-chip {
+        display: flex;
+        min-width: 0;
+        min-height: 52px;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid #ece7e2;
+        border-radius: 13px;
+        padding: 9px 10px;
+        background: #fcfbfa;
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.35;
+      }
+      .fb-section .ff-chip-icon {
+        display: grid;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+        place-items: center;
+        border-radius: 9px;
+        background: #f7e9ee;
+        color: #7a1230;
+      }
+      .fb-section .ff-chip-icon svg {
+        width: 17px;
+        height: 17px;
+      }
+      .fb-section .ff-note {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 20px 24px;
+        background: #fff;
+        box-shadow: 0 3px 12px rgba(6, 20, 38, 0.03);
+      }
+      .fb-section .ff-note-icon {
+        display: grid;
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+        place-items: center;
+        border-radius: 14px;
+        background: #061426;
+        color: #fff;
+      }
+      .fb-section .ff-note-icon svg {
+        width: 24px;
+        height: 24px;
+      }
+      .fb-section .ff-note-copy {
+        min-width: 0;
+      }
+      .fb-section .ff-note-copy h4 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 0;
+        color: #061426;
+        font-size: 14px;
+      }
+      .fb-section .ff-note-copy p {
+        margin: 4px 0 0;
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .fb-section .ff-badge {
+        border-radius: 999px;
+        padding: 4px 9px;
+        background: #e4f6ee;
+        color: #0a8a5a;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .fb-section .ff-cta {
+        flex: none;
+        margin-left: auto;
+        border-radius: 12px;
+        padding: 13px 18px;
+        background: #7a1230;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+      .fb-section .ff-cta:hover {
+        background: #5e0d25;
+        color: #fff;
+        text-decoration: none;
+        transform: translateY(-1px);
+      }
+      @media (max-width: 1000px) {
+        .fb-section .ff-grid {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 18px;
+        }
+        .fb-section .ff-side {
+          flex-direction: row;
+          overflow-x: auto;
+          border-radius: 18px;
+        }
+        .fb-section .ff-tab {
+          width: auto;
+          min-width: 220px;
+          flex: 0 0 auto;
+        }
+      }
+      @media (max-width: 720px) {
+        .fb-section .fb-head {
+          margin-bottom: 24px;
+        }
+        .fb-section .ff-side {
+          gap: 6px;
+          padding: 9px;
+        }
+        .fb-section .ff-tab {
+          min-width: 190px;
+          gap: 10px;
+          padding: 12px;
+        }
+        .fb-section .ff-icon {
+          width: 34px;
+          height: 34px;
+          flex-basis: 34px;
+        }
+        .fb-section .ff-tab-copy small {
+          display: none;
+        }
+        .fb-section .ff-main,
+        .fb-section .ff-pane {
+          gap: 16px;
+        }
+        .fb-section .ff-panel-head h3 {
+          font-size: 22px;
+        }
+        .fb-section .ff-cards,
+        .fb-section .ff-chips {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .fb-section .ff-card {
+          border-radius: 18px;
+          padding: 20px;
+        }
+        .fb-section .ff-card-head {
+          margin-bottom: 16px;
+        }
+        .fb-section .ff-note {
+          align-items: flex-start;
+          flex-direction: column;
+          border-radius: 18px;
+          padding: 18px;
+        }
+        .fb-section .ff-cta {
+          margin-left: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .fb-section .ff-tab,
+        .fb-section .ff-pane,
+        .fb-section .ff-cta {
+          animation: none;
+          transition: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -7712,50 +8075,21 @@
               be included in each custom dataset.
             </p>
           </div>
-          <div class="fb-builder">
+          <div class="ff-grid">
             <nav
-              class="fb-family-rail"
+              class="ff-side"
               id="fb-family-rail"
               role="tablist"
               aria-orientation="vertical"
               aria-label="Data families"
             ></nav>
             <section
-              class="fb-panel"
+              class="ff-main"
               id="fb-panel"
               role="tabpanel"
               tabindex="0"
               aria-live="polite"
             ></section>
-            <aside class="fb-schema" aria-labelledby="fb-schema-heading">
-              <div class="fb-schema-head">
-                <h3 id="fb-schema-heading">Deliverable file schema</h3>
-                <span class="fb-schema-format">CSV / XLSX / TXT</span>
-              </div>
-              <div class="fb-schema-monitor">
-                <div class="fb-schema-status">
-                  <span id="fb-schema-category">Category preview</span>
-                  <span>Preview only</span>
-                </div>
-                <div
-                  class="fb-schema-rows"
-                  id="fb-schema-rows"
-                  aria-label="Example available fields"
-                ></div>
-                <div class="fb-schema-footer">
-                  <span class="fb-schema-verified">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m5 12 4 4L19 6" />
-                    </svg>
-                    Field preview
-                  </span>
-                  <span>CRM-ready structure</span>
-                </div>
-              </div>
-              <a class="fb-schema-cta" href="index.html#contact"
-                >Request a free sample file</a
-              >
-            </aside>
           </div>
         </div>
       </section>
@@ -8701,11 +9035,10 @@
             industry:
               '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/>',
           };
-        let fbSchemaTimer;
         function renderFbRail() {
           const rail = document.querySelector("#fb-family-rail");
           if (rail.childElementCount) {
-            rail.querySelectorAll(".fb-family").forEach((button) => {
+            rail.querySelectorAll(".ff-tab").forEach((button) => {
               const selected = button.dataset.family === fbState.family;
               button.setAttribute("aria-selected", String(selected));
               button.tabIndex = selected ? 0 : -1;
@@ -8715,7 +9048,7 @@
           rail.innerHTML = FB_FAMILIES.map((f) => {
             const selected = f.id === fbState.family;
             return (
-              '<button class="fb-family" type="button" role="tab" aria-selected="' +
+              '<button class="ff-tab" type="button" role="tab" aria-selected="' +
               String(selected) +
               '" tabindex="' +
               (selected ? "0" : "-1") +
@@ -8723,9 +9056,9 @@
               f.id +
               '" aria-controls="fb-panel" data-family="' +
               f.id +
-              '"><span class="fb-family-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' +
+              '"><span class="ff-icon" aria-hidden="true"><svg viewBox="0 0 24 24">' +
               fbFamilyIcons[f.id] +
-              '</svg></span><span class="fb-family-copy"><strong>' +
+              '</svg></span><span class="ff-tab-copy"><strong>' +
               f.title +
               "</strong><small>" +
               f.sub +
@@ -8736,56 +9069,13 @@
         function fbOptions(kind, items) {
           return items
             .map((label) =>
-              kind === "filter"
-                ? '<span class="fb-option is-static"><span class="fb-item-icon" aria-hidden="true">' +
-                  fbFilterIcon +
-                  "</span>" +
-                  label +
-                  "</span>"
-                : '<span class="fb-option is-static"><span class="fb-item-icon" aria-hidden="true">' +
-                  fbFieldIcon +
-                  "</span>" +
-                  label +
-                  "</span>",
+              '<div class="ff-chip"><span class="ff-chip-icon" aria-hidden="true">' +
+                (kind === "filter" ? fbFilterIcon : fbFieldIcon) +
+                "</span>" +
+                label +
+                "</div>",
             )
             .join("");
-        }
-        function startFbSchemaSweep() {
-          window.clearInterval(fbSchemaTimer);
-          const rows = [...document.querySelectorAll(".fb-schema-row")];
-          rows.forEach((row) => row.classList.remove("is-active"));
-          if (reduced.matches || document.hidden || rows.length < 2) return;
-          let activeIndex = 0;
-          rows[activeIndex].classList.add("is-active");
-          fbSchemaTimer = window.setInterval(() => {
-            rows[activeIndex].classList.remove("is-active");
-            activeIndex = (activeIndex + 1) % rows.length;
-            rows[activeIndex].classList.add("is-active");
-          }, 1200);
-        }
-        function renderFbSchema(family, industry) {
-          const rows = document.querySelector("#fb-schema-rows");
-          rows.replaceChildren();
-          family.fields.slice(0, 5).forEach((field) => {
-            const row = document.createElement("div");
-            row.className = "fb-schema-row";
-            const name = document.createElement("div");
-            name.className = "fb-schema-row-name";
-            const key = document.createElement("span");
-            key.className = "fb-schema-key";
-            key.textContent = "#";
-            const label = document.createElement("span");
-            label.textContent = field;
-            name.append(key, label);
-            const type = document.createElement("span");
-            type.className = "fb-schema-type";
-            type.textContent = "Included";
-            row.append(name, type);
-            rows.append(row);
-          });
-          document.querySelector("#fb-schema-category").textContent =
-            "Category: " + (family.id === "industry" ? industry : family.title);
-          startFbSchemaSweep();
         }
         function renderFbPanel() {
           const family = FB_FAMILIES.find((f) => f.id === fbState.family),
@@ -8796,33 +9086,30 @@
             .querySelector("#fb-panel")
             .setAttribute("aria-labelledby", "fb-family-" + family.id);
           document.querySelector("#fb-panel").innerHTML =
-            '<div class="fb-swap"><div class="fb-panel-head"><div><h3>' +
+            '<div class="ff-pane is-active"><div class="ff-panel-head"><div><h3>' +
             family.title +
             "</h3><p>" +
             family.sub +
             "</p></div>" +
             (family.id === "industry"
-              ? '<span class="fb-industry-label">' + industry + "</span>"
+              ? '<span class="ff-industry-label">' + industry + "</span>"
               : "") +
-            '</div><div class="fb-zone"><div class="fb-zone-head"><span class="fb-zone-icon">' +
+            '</div><div class="ff-cards"><article class="ff-card"><div class="ff-card-head"><span class="ff-card-icon">' +
             fbFilterIcon +
-            '</span><h4>Filter by</h4></div><p class="fb-zone-desc">Available criteria used to scope who is included in your list.</p>' +
+            '</span><div><h4>Filter by</h4><p>Criteria used to scope who is included.</p></div></div><div class="ff-chips">' +
             (family.filters.length
-              ? '<div class="fb-options">' +
-                fbOptions("filter", family.filters) +
-                "</div>"
-              : '<div class="fb-panel-note">Contact details are included as delivered fields rather than market filters.</div>') +
-            '</div><div class="fb-zone is-fields"><div class="fb-zone-head"><span class="fb-zone-icon">' +
+              ? fbOptions("filter", family.filters)
+              : '<p class="ff-empty">Contact details are included as delivered fields rather than audience filters.</p>') +
+            '</div></article><article class="ff-card"><div class="ff-card-head"><span class="ff-card-icon">' +
             fbFieldIcon +
-            '</span><h4>Available fields</h4></div><p class="fb-zone-desc">Information that can be included in each delivered record.</p><div class="fb-options">' +
+            '</span><div><h4>Available fields</h4><p>Information included in each record.</p></div></div><div class="ff-chips">' +
             fbOptions("field", family.fields) +
-            '</div></div><div class="fb-custom-banner"><span class="fb-custom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div class="fb-custom-copy"><h4><span>Custom fields &amp; specialist criteria supported</span><span class="fb-custom-badge">Tailored on Demand</span></h4><p>We research bespoke firmographics, proprietary taxonomies, and custom verification rules to match your specific requirement.</p></div></div></div>';
-          renderFbSchema(family, industry);
+            '</div></article></div><aside class="ff-note"><span class="ff-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div class="ff-note-copy"><h4><span>Custom fields &amp; specialist criteria supported</span><span class="ff-badge">Tailored on Demand</span></h4><p>We research bespoke firmographics, proprietary taxonomies, and custom verification rules to match your specific requirement.</p></div><a class="ff-cta" href="index.html#contact">Request a free sample file</a></aside></div>';
         }
         document
           .querySelector("#fb-family-rail")
           .addEventListener("click", (event) => {
-            const button = event.target.closest(".fb-family");
+            const button = event.target.closest(".ff-tab");
             if (!button) return;
             fbState.family = button.dataset.family;
             renderFbRail();
@@ -8842,7 +9129,7 @@
               ].includes(event.key)
             )
               return;
-            const buttons = [...document.querySelectorAll(".fb-family")],
+            const buttons = [...document.querySelectorAll(".ff-tab")],
               current = buttons.indexOf(document.activeElement);
             if (current < 0) return;
             event.preventDefault();
@@ -8860,7 +9147,6 @@
             buttons[next].click();
             buttons[next].focus();
           });
-        document.addEventListener("visibilitychange", startFbSchemaSweep);
         renderFbRail();
         renderFbPanel();
         const pflowBoard = document.querySelector("#pflow-board"),
