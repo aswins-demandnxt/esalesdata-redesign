@@ -3133,6 +3133,164 @@
           transition: none;
         }
       }
+
+      .gr-top {
+        display: contents;
+      }
+      .gr-txt {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .gr-txt .gr-top > div {
+        order: 1;
+      }
+      .gr-txt .gr-ms {
+        order: 2;
+      }
+      .gr-txt .gr-btn {
+        order: 3;
+        margin-top: 4px;
+      }
+      .gr-info h3 {
+        margin: 0 0 8px;
+        font-size: 1.85rem;
+        line-height: 1.05;
+      }
+      .gr-info p {
+        min-height: 4.5em;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+      .gr-ms {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+        gap: 10px;
+      }
+      .gr-m {
+        display: flex;
+        height: 68px;
+        min-height: 0;
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-radius: 14px;
+        padding: 0 16px;
+      }
+      .gr-m b {
+        font-size: 1.6rem;
+        line-height: 1;
+      }
+      .gr-m span {
+        margin: 0;
+        font-size: 13px;
+        line-height: 1.25;
+      }
+      .gr-btn {
+        width: 100%;
+        min-height: 50px;
+        gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 11px 18px;
+        background-color: #7a1230;
+        background-image: linear-gradient(#941b3e, #7a1230);
+        font-family: "Switzer", Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.012em;
+        line-height: 1.2;
+      }
+      .gr-btn:hover {
+        transform: none;
+        border-color: rgba(255, 255, 255, 0.5);
+        background-color: #6b102b;
+        background-image: linear-gradient(#a3264b, #6b102b);
+      }
+      .gr-btn:focus-visible {
+        outline: 3px solid #ff8296;
+        outline-offset: 2px;
+      }
+      .gr-btn svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.2s;
+      }
+      .gr-btn:hover svg {
+        transform: translateX(3px);
+      }
+      .gr-info.sw .gr-txt {
+        animation: none;
+      }
+      .gr-info.sw .gr-top > div,
+      .gr-info.sw .gr-ms {
+        animation: grsw 0.5s ease both;
+      }
+      .gr-head p,
+      .gr-note {
+        color: #061426;
+      }
+      .gr-pl i {
+        color: #061426;
+      }
+      .gr-row[aria-selected="true"] .gr-pl i {
+        color: #fff;
+      }
+      @media (min-width: 1021px) {
+        .gr-stage {
+          grid-template-columns: minmax(0, 1fr) 300px;
+        }
+        .gr-globe {
+          padding: 0 0 0 12px;
+        }
+        .gr-wrap {
+          --gw: clamp(340px, 31vw, 420px);
+          margin: 0;
+        }
+        .gr-info {
+          align-self: center;
+          margin: 16px 16px 16px 0;
+          padding: 28px 18px 20px;
+        }
+        .gr-info .gr-txt {
+          height: auto;
+          justify-content: flex-start;
+        }
+        .gr-top,
+        .gr-ms {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 1020px) {
+        .gr-info {
+          padding: 20px 18px;
+        }
+        .gr-wrap {
+          margin: 44px 0;
+        }
+        .gr-info p {
+          min-height: 3em;
+        }
+      }
+      @media (max-width: 620px) {
+        .gr-info p {
+          min-height: 4.5em;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gr-btn svg,
+        .gr-info.sw .gr-top > div,
+        .gr-info.sw .gr-ms {
+          transition: none;
+          animation: none;
+        }
+      }
     </style>
     <style>
       /* International hero: site spacing system (shell 1240, 64px/32px gutters) */
@@ -5452,8 +5610,16 @@
                         the countries you choose.
                       </p>
                     </div>
-                    <a class="gr-btn" id="grb" href="contact.html">
-                      Request Asia data
+                    <a
+                      class="gr-btn"
+                      id="grb"
+                      href="contact.html"
+                      aria-label="Request Asia data"
+                    >
+                      <span>Request regional data</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
                     </a>
                   </div>
                   <div class="gr-ms" id="grm">
