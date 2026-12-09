@@ -3211,20 +3211,6 @@
         outline: 3px solid #ff8296;
         outline-offset: 2px;
       }
-      .gr-btn svg {
-        width: 18px;
-        height: 18px;
-        flex: none;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        transition: transform 0.2s;
-      }
-      .gr-btn:hover svg {
-        transform: translateX(3px);
-      }
       .gr-info.sw .gr-txt {
         animation: none;
       }
@@ -3284,7 +3270,6 @@
         }
       }
       @media (prefers-reduced-motion: reduce) {
-        .gr-btn svg,
         .gr-info.sw .gr-top > div,
         .gr-info.sw .gr-ms {
           transition: none;
@@ -5617,9 +5602,6 @@
                       aria-label="Request Asia data"
                     >
                       <span>Request regional data</span>
-                      <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" />
-                      </svg>
                     </a>
                   </div>
                   <div class="gr-ms" id="grm">
