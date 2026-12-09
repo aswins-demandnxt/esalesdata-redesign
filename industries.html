@@ -6848,7 +6848,7 @@
           transition: none;
         }
       }
-
+    
 #fields-filters.fld-section { background: #f5f2ed; }
 #fields-filters .fld-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
 #fields-filters .fld-head h2 { margin: 0; color: #061426; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: clamp(1.75rem, 3.2vw, 2.375rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
@@ -9337,8 +9337,13 @@
                 match?.[0] ||
                 defaultIndustryByGroup[link.closest(".ind-group").dataset.group] ||
                 "healthcare";
-              renderFbRail();
-              renderFbPanel();
+              if (
+                document.querySelector("#fb-family-rail") &&
+                document.querySelector("#fb-panel")
+              ) {
+                renderFbRail();
+                renderFbPanel();
+              }
               document.querySelector("#fields-filters").scrollIntoView({
                 behavior: reduced.matches ? "auto" : "smooth",
               });
@@ -9572,7 +9577,6 @@
           };
         function renderFbRail() {
           const rail = document.querySelector("#fb-family-rail");
-          if (!rail) return;
           const industryFamilies = active === "it" ? IT_FAMILIES : FB_FAMILIES;
           const mode = active === "it" ? "it" : "standard";
           if (!industryFamilies.some((f) => f.id === fbState.family)) {
@@ -9626,7 +9630,6 @@
             .join("");
         }
         function renderFbPanel() {
-          if (!document.querySelector("#fb-panel")) return;
           const families = active === "it" ? IT_FAMILIES : FB_FAMILIES;
           const family = families.find((item) => item.id === fbState.family);
           const industry =
@@ -9656,18 +9659,16 @@
             fbOptions("field", family.fields) +
             '</div></article></div><aside class="ff-note"><span class="ff-note-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div class="ff-note-copy"><h4><span>Custom fields &amp; specialist criteria supported</span><span class="ff-badge">Tailored on Demand</span></h4><p>We research bespoke firmographics, proprietary taxonomies, and custom verification rules to match your specific requirement.</p></div><a class="ff-cta" href="index.html#contact">Request a free sample file</a></aside></div>';
         }
-        document
-          .querySelector("#fb-family-rail")
-          ?.addEventListener("click", (event) => {
+        const fbFamilyRail = document.querySelector("#fb-family-rail");
+        if (fbFamilyRail && document.querySelector("#fb-panel")) {
+          fbFamilyRail.addEventListener("click", (event) => {
             const button = event.target.closest(".ff-tab");
             if (!button) return;
             fbState.family = button.dataset.family;
             renderFbRail();
             renderFbPanel();
           });
-        document
-          .querySelector("#fb-family-rail")
-          ?.addEventListener("keydown", (event) => {
+          fbFamilyRail.addEventListener("keydown", (event) => {
             if (
               ![
                 "ArrowLeft",
@@ -9697,8 +9698,9 @@
             buttons[next].click();
             buttons[next].focus();
           });
-        renderFbRail();
-        renderFbPanel();
+          renderFbRail();
+          renderFbPanel();
+        }
         const pflowBoard = document.querySelector("#pflow-board"),
           pflowSteps = [...document.querySelectorAll(".pflow-step")];
         let pflowPaused = false,

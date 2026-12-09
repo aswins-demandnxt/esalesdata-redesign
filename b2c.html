@@ -8302,6 +8302,93 @@
       .b2c .smp-cta .btn:hover {
         background: #f5dbe2;
       }
+      .b2c #sample .smp-tw {
+        overflow: visible;
+        max-height: none;
+      }
+      .b2c #sample table {
+        min-width: 0;
+        table-layout: auto;
+      }
+      .b2c #sample th {
+        position: static;
+      }
+      .b2c #sample tbody tr:last-child td {
+        border-bottom: 0;
+      }
+      .b2c #sample .smp-cta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px 32px;
+      }
+      .b2c #sample .smp-cta > div {
+        position: relative;
+        z-index: 1;
+        min-width: 0;
+      }
+      .b2c #sample .smp-cta .btn {
+        flex: none;
+        margin-left: auto;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+      .b2c #sample .smp-cta .btn:hover,
+      .b2c #sample .smp-cta .btn:focus-visible {
+        text-decoration: none;
+      }
+      @media (max-width: 760px) {
+        .b2c #sample table,
+        .b2c #sample tbody,
+        .b2c #sample tr,
+        .b2c #sample td {
+          display: block;
+          width: 100%;
+        }
+        .b2c #sample thead {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+          clip: rect(0 0 0 0);
+        }
+        .b2c #sample tr {
+          padding: 10px 0;
+          border-bottom: 1px solid #d8dee7;
+        }
+        .b2c #sample tbody tr:last-child {
+          border-bottom: 0;
+        }
+        .b2c #sample td {
+          display: flex;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 6px 14px;
+          border: 0;
+          text-align: right;
+          white-space: normal;
+        }
+        .b2c #sample td::before {
+          content: attr(data-label);
+          flex: none;
+          color: #5b2635;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          text-align: left;
+          text-transform: uppercase;
+        }
+      }
+      @media (max-width: 700px) {
+        .b2c #sample .smp-cta {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .b2c #sample .smp-cta .btn {
+          width: 100%;
+          margin-left: 0;
+        }
+      }
       .b2c .wy {
         background: #f7f4f1;
         padding: 84px 0;
@@ -9052,6 +9139,37 @@
       }
       .b2c .fq-card {
         border-radius: calc(var(--edge) - 8px);
+      }
+/* ===== Why eSalesData: curved divider (follows the hero band: navy, white edge, gradient ribbon) ===== */
+      .b2c .wy-s {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: calc(56% + 60px);
+        pointer-events: none;
+        clip-path: none;
+        transform: translateX(-40px);
+        opacity: 0;
+        animation: b2c-wyin 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s forwards;
+      }
+      .b2c .wy-curve { display: block; width: 100%; height: 100%; }
+      .b2c .wy-s .tri {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: calc((100% - 60px) * 0.82);
+        height: 290px;
+        background: linear-gradient(135deg, #c91839, #7a1230 70%);
+        clip-path: polygon(0 0, 100% 0, 46% 100%, 0 70%);
+      }
+      .b2c .wy-r { padding-left: 84px; }
+      @media (max-width: 1020px) {
+        .b2c .wy-s { display: none; }
+        .b2c .wy-r { padding-left: 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .b2c .wy-s { animation: none; transform: none; opacity: 1; }
       }
     </style>
     <style>
@@ -10852,53 +10970,46 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td><span class="mk">A•••• M••••</span></td>
-                    <td>Metro area A</td>
-                    <td>Homeowner · 2 adults</td>
-                    <td>Recent mover</td>
-                    <td>Home renovation</td>
+                    <td data-label="Consumer"><span class="mk">A•••• M••••</span></td>
+                    <td data-label="Location">Austin, Texas</td>
+                    <td data-label="Household">Homeowner · 2 adults</td>
+                    <td data-label="Life moment">Recent mover</td>
+                    <td data-label="Interest">Home renovation</td>
                   </tr>
                   <tr>
-                    <td><span class="mk">J•••• R••••</span></td>
-                    <td>Metro area B</td>
-                    <td>Homeowner · family</td>
-                    <td>Recent mover</td>
-                    <td>Home renovation</td>
+                    <td data-label="Consumer"><span class="mk">J•••• R••••</span></td>
+                    <td data-label="Location">Charlotte, North Carolina</td>
+                    <td data-label="Household">Homeowner · family</td>
+                    <td data-label="Life moment">Recent mover</td>
+                    <td data-label="Interest">Kitchen remodeling</td>
                   </tr>
                   <tr>
-                    <td><span class="mk">S•••• K••••</span></td>
-                    <td>Metro area A</td>
-                    <td>Homeowner · single adult</td>
-                    <td>Recent mover · first-time homeowner</td>
-                    <td>Home renovation</td>
+                    <td data-label="Consumer"><span class="mk">S•••• K••••</span></td>
+                    <td data-label="Location">Denver, Colorado</td>
+                    <td data-label="Household">Homeowner · single adult</td>
+                    <td data-label="Life moment">Recent mover · first-time homeowner</td>
+                    <td data-label="Interest">Home renovation</td>
                   </tr>
                   <tr>
-                    <td><span class="mk">D•••• P••••</span></td>
-                    <td>Metro area C</td>
-                    <td>Homeowner · 2 adults</td>
-                    <td>Recent mover</td>
-                    <td>Home renovation</td>
+                    <td data-label="Consumer"><span class="mk">D•••• P••••</span></td>
+                    <td data-label="Location">Phoenix, Arizona</td>
+                    <td data-label="Household">Homeowner · 2 adults</td>
+                    <td data-label="Life moment">Recent mover</td>
+                    <td data-label="Interest">Landscaping</td>
                   </tr>
                   <tr>
-                    <td><span class="mk">L•••• T••••</span></td>
-                    <td>Metro area B</td>
-                    <td>Homeowner · family</td>
-                    <td>Recent mover · first-time homeowner</td>
-                    <td>Home renovation</td>
+                    <td data-label="Consumer"><span class="mk">L•••• T••••</span></td>
+                    <td data-label="Location">Atlanta, Georgia</td>
+                    <td data-label="Household">Homeowner · family</td>
+                    <td data-label="Life moment">Recent mover · first-time homeowner</td>
+                    <td data-label="Interest">Flooring</td>
                   </tr>
                   <tr>
-                    <td><span class="mk">M•••• C••••</span></td>
-                    <td>Metro area D</td>
-                    <td>Homeowner · single adult</td>
-                    <td>Recent mover</td>
-                    <td>Home renovation</td>
-                  </tr>
-                  <tr>
-                    <td><span class="mk">R•••• N••••</span></td>
-                    <td>Metro area C</td>
-                    <td>Homeowner · 2 adults</td>
-                    <td>Recent mover</td>
-                    <td>Home renovation</td>
+                    <td data-label="Consumer"><span class="mk">M•••• C••••</span></td>
+                    <td data-label="Location">Columbus, Ohio</td>
+                    <td data-label="Household">Homeowner · single adult</td>
+                    <td data-label="Life moment">Recent mover</td>
+                    <td data-label="Interest">Home renovation</td>
                   </tr>
                 </tbody>
               </table>
@@ -10924,9 +11035,27 @@
       </section>
       <section class="wy" id="consult">
         <div class="wy-box">
-          <div class="wy-s s3"></div>
-          <div class="wy-s s2"></div>
-          <div class="wy-s s1"><i class="tri"></i></div>
+          <div class="wy-s" aria-hidden="true">
+          <svg class="wy-curve" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false">
+            <defs>
+              <linearGradient id="wyRib" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#7a1230" />
+                <stop offset=".55" stop-color="#c91839" />
+                <stop offset="1" stop-color="#ff8296" />
+              </linearGradient>
+              <linearGradient id="wyShade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset=".55" stop-color="#7a1230" stop-opacity="0" />
+                <stop offset="1" stop-color="#7a1230" stop-opacity=".3" />
+              </linearGradient>
+              <clipPath id="wyNavyClip"><path d="M0 0H88.3C94.8 30 94.8 70 88.3 100H0Z" /></clipPath>
+            </defs>
+            <path d="M88.3 0C101.0 30 101.0 70 88.3 100C94.8 70 94.8 30 88.3 0Z" fill="url(#wyRib)" />
+            <path d="M0 0H88.3C94.8 30 94.8 70 88.3 100H0Z" fill="#061426" />
+            <rect width="100" height="100" fill="url(#wyShade)" clip-path="url(#wyNavyClip)" />
+            <path d="M88.3 0C94.8 30 94.8 70 88.3 100" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+          </svg>
+          <i class="tri"></i>
+        </div>
           <div class="wy-l">
             <div class="wy-h rv">
               <h2>Why eSalesData for consumer data</h2>
@@ -10985,8 +11114,8 @@
                 ></span>
                 <h3>Reviewed before delivery</h3>
                 <p>
-                  Our data specialists prepare to the agreed specification, then
-                  review for structure, consistency and completeness.
+                  Our data specialists prepare to the agreed specification,
+                  then review for structure, consistency and completeness.
                 </p>
               </div>
             </div>
