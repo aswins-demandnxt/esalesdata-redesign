@@ -323,6 +323,9 @@
       }
       .hero-link:hover {
         opacity: 0.82;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
       }
       .hero-link svg {
         width: 13px;
@@ -4456,14 +4459,8 @@
                 </li>
               </ul>
               <a class="service-cta-link" href="#contact"
-                ><span>Build B2B list</span
-                ><svg
-                  class="service-cta-arrow"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14m-5-5 5 5-5 5" /></svg
-              ></a>
+                ><span>Build B2B list</span></a
+              >
             </article>
             <article class="service-card service-b2c">
               <h3>B2C Data</h3>
@@ -4554,14 +4551,8 @@
                 </li>
               </ul>
               <a class="service-cta-link" href="b2c.html"
-                ><span>Explore B2C data</span
-                ><svg
-                  class="service-cta-arrow"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14m-5-5 5 5-5 5" /></svg
-              ></a>
+                ><span>Explore B2C data</span></a
+              >
             </article>
             <article class="service-card service-management">
               <h3>Data management services</h3>
@@ -4686,14 +4677,8 @@
                 </li>
               </ul>
               <a class="service-cta-link" href="data-management.html"
-                ><span>Explore data management</span
-                ><svg
-                  class="service-cta-arrow"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path d="M5 12h14m-5-5 5 5-5 5" /></svg
-              ></a>
+                ><span>Explore data management</span></a
+              >
             </article>
             <article class="service-card service-reseller">
               <div class="rs-copy">
@@ -5013,7 +4998,7 @@
           <form class="form-grid reveal" id="sample-form" novalidate>
             <!-- Replace the client-side handler with the real form endpoint here. -->
             <div class="field">
-              <label for="full-name">Full name</label>
+              <label for="full-name">Name</label>
               <div class="field-control">
                 <svg
                   viewBox="0 0 24 24"
@@ -5037,7 +5022,7 @@
               <p class="field-error" id="full-name-error"></p>
             </div>
             <div class="field">
-              <label for="company">Company name</label>
+              <label for="company">Company</label>
               <div class="field-control">
                 <svg
                   viewBox="0 0 24 24"
@@ -5061,7 +5046,7 @@
               <p class="field-error" id="company-error"></p>
             </div>
             <div class="field">
-              <label for="phone">Phone number</label>
+              <label for="phone">Phone</label>
               <div class="field-control">
                 <svg
                   viewBox="0 0 24 24"
@@ -5084,7 +5069,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="work-email">Work email</label>
+              <label for="work-email">Email</label>
               <div class="field-control">
                 <svg
                   viewBox="0 0 24 24"
@@ -5194,11 +5179,8 @@
         </div>
         <div class="footer-column">
           <strong>Company</strong><a href="about.html">About us</a
-          ><a href="index.html#process">Process</a
-          ><a href="index.html#why">Why eSalesData</a
-          ><a href="about.html">About us</a
-          ><a href="index.html#process">Process</a
-          ><a href="index.html#why">Why eSalesData</a
+          ><a href="index.html">GDPR & CCPA</a
+          ><a href="index.html">Press release</a
           ><a href="contact.html">Contact us</a>
         </div>
         <address class="footer-column footer-contact">
@@ -5968,7 +5950,7 @@
         </p>
         <div class="wc-v3-fields">
           <div class="wc-v3-field">
-            <label for="rs-name">Full name</label>
+            <label for="rs-name">Name</label>
             <div class="wc-v3-control">
               <svg
                 viewBox="0 0 24 24"
@@ -5991,7 +5973,7 @@
             <p class="field-error" id="rs-name-error"></p>
           </div>
           <div class="wc-v3-field">
-            <label for="rs-company">Company name</label>
+            <label for="rs-company">Company</label>
             <div class="wc-v3-control">
               <svg
                 viewBox="0 0 24 24"
@@ -6014,7 +5996,7 @@
             <p class="field-error" id="rs-company-error"></p>
           </div>
           <div class="wc-v3-field">
-            <label for="rs-phone">Phone number<span>Optional</span></label>
+            <label for="rs-phone">Phone<span>Optional</span></label>
             <div class="wc-v3-control">
               <svg
                 viewBox="0 0 24 24"
@@ -6036,7 +6018,7 @@
             </div>
           </div>
           <div class="wc-v3-field">
-            <label for="rs-email">Work email</label>
+            <label for="rs-email">Email</label>
             <div class="wc-v3-control">
               <svg
                 viewBox="0 0 24 24"
@@ -6078,16 +6060,7 @@
           </div>
         </div>
         <button class="wc-v3-submit" type="submit">
-          <span>Send enquiry</span
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            aria-hidden="true"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <span>Send enquiry</span>
         </button>
         <p
           class="rs-status"
