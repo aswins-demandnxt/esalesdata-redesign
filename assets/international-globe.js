@@ -116,14 +116,14 @@ function render(k){
   if(!k){
     tt.textContent='Explore global markets';
     ts.textContent='Choose a region on the globe or in the list to focus on its coverage.';
-    tb.textContent='Request a consultation';
+    tb.setAttribute('aria-label','Request regional data');
     mt.replaceChildren(tile('6','Regions'),tile('Flexible','Country selection'),tile('Scoped','Fields and delivery'));
     return;
   }
   const d=DATA[k];
   tt.textContent=d.name;
   ts.textContent=d.sum;
-  tb.textContent='Request '+d.name+' data';
+  tb.setAttribute('aria-label','Request '+d.name+' data');
   mt.replaceChildren(
     metricTile(d.metrics.countries,'Countries covered'),
     metricTile(d.metrics.companies,'Company records',1,'M'),
