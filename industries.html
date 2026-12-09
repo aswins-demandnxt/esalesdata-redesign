@@ -4848,7 +4848,7 @@
         align-items: flex-start;
         gap: 10px;
         max-width: none;
-        margin-bottom: 0;
+        margin-bottom: clamp(20px, 3vw, 32px);
         padding-inline: 24px;
         text-align: left;
       }
@@ -7824,7 +7824,7 @@
                 <input class="ind-query" id="ind-q" type="search" autocomplete="off" aria-label="Search industries, roles and segments" placeholder="Search industries, roles and segments" />
                 <button class="ind-clear" id="ind-clear" type="button" aria-label="Clear search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
               </div>
-              <div class="ind-meta"><span id="ind-hint">All categories</span><b id="ind-count" aria-live="polite">76 industries shown</b></div>
+              <div class="ind-meta" id="ind-hint" aria-live="polite" hidden></div>
             </div>
           </div>
           <div class="ind-panel reveal" id="ind-panel">
@@ -8184,7 +8184,7 @@
             </p>
             <div class="faq-fields">
               <div class="faq-field">
-                <label for="fq-name">Full name</label>
+                <label for="fq-name">Name</label>
                 <div class="faq-control">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <circle cx="12" cy="8" r="3.6" />
@@ -8194,7 +8194,7 @@
                 </div>
               </div>
               <div class="faq-field">
-                <label for="fq-company">Company name</label>
+                <label for="fq-company">Company</label>
                 <div class="faq-control">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <rect x="5" y="3.5" width="10" height="17" rx="1.5" />
@@ -8204,7 +8204,7 @@
                 </div>
               </div>
               <div class="faq-field">
-                <label for="fq-phone">Phone number <span>Optional</span></label>
+                <label for="fq-phone">Phone <span>Optional</span></label>
                 <div class="faq-control">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <path d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z" />
@@ -8213,7 +8213,7 @@
                 </div>
               </div>
               <div class="faq-field">
-                <label for="fq-email">Work email</label>
+                <label for="fq-email">Email</label>
                 <div class="faq-control">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2.2" />
@@ -8234,16 +8234,12 @@
             </div>
             <button class="faq-submit" type="submit">
               <span>Send enquiry</span>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
             </button>
             <p class="faq-status" id="fq-status" role="status" aria-live="polite"></p>
           </form>
           <div class="faq-col">
             <div class="section-head">
               <h2>Frequently Asked Questions</h2>
-              <p>How coverage, selection, verification and delivery work.</p>
             </div>
             <div class="faq-list">
               <details class="faq-item">
@@ -8350,11 +8346,8 @@
         <div class="footer-column">
           <strong>Company</strong
           ><a href="about.html">About us</a
-          ><a href="index.html#process">Process</a
-          ><a href="index.html#why">Why eSalesData</a
-          ><a href="about.html">About us</a
-          ><a href="esalesdata-landing.html#process">Process</a
-          ><a href="esalesdata-landing.html#why">Why eSalesData</a          
+          ><a href="index.html">GDPR & CCPA</a
+          ><a href="index.html">Press release</a
           ><a href="contact.html">Contact us</a>
         </div>
         <address class="footer-column footer-contact">
@@ -9278,7 +9271,6 @@
         const industryGroups = [...document.querySelectorAll(".ind-section .ind-group")];
         const industryQuery = document.querySelector("#ind-q");
         const industryClear = document.querySelector("#ind-clear");
-        const industryCount = document.querySelector("#ind-count");
         const industryHint = document.querySelector("#ind-hint");
         const industryEmpty = document.querySelector("#ind-empty");
         const defaultIndustryByGroup = {
@@ -9312,11 +9304,10 @@
             group.hidden = groupCount === 0;
             shown += groupCount;
           });
-          industryCount.textContent =
-            shown + (shown === 1 ? " industry shown" : " industries shown");
           industryHint.textContent = query
             ? "Matching “" + industryQuery.value.trim() + "”"
-            : "All categories";
+            : "";
+          industryHint.hidden = !query;
           industryEmpty.classList.toggle("is-on", shown === 0);
           industryClear.classList.toggle("is-on", !!query);
         }

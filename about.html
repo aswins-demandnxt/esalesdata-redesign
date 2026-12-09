@@ -6446,58 +6446,86 @@
           <form class="form-grid reveal" id="sample-form" novalidate>
             <!-- Replace the client-side handler with the real form endpoint here. -->
             <div class="field">
-              <label for="full-name">Full name</label
-              ><input
-                id="full-name"
-                name="full_name"
-                type="text"
-                autocomplete="name"
-                placeholder="Full name"
-                required
-              />
+              <label for="full-name">Name</label>
+              <div class="field-control">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="8" r="3.6" />
+                  <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" />
+                </svg>
+                <input
+                  id="full-name"
+                  name="full_name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Full name"
+                  required
+                />
+              </div>
               <p class="field-error" id="full-name-error"></p>
             </div>
             <div class="field">
-              <label for="company">Company name</label
-              ><input
-                id="company"
-                name="company"
-                type="text"
-                autocomplete="organization"
-                placeholder="Company name"
-                required
-              />
+              <label for="company">Company</label>
+              <div class="field-control">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="5" y="3.5" width="10" height="17" rx="1.5" />
+                  <path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3" />
+                </svg>
+                <input
+                  id="company"
+                  name="company"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="Company name"
+                  required
+                />
+              </div>
               <p class="field-error" id="company-error"></p>
             </div>
             <div class="field">
-              <label for="phone">Phone number</label
-              ><input
-                id="phone"
-                name="phone"
-                type="tel"
-                autocomplete="tel"
-                placeholder="Phone number"
-              />
+              <label for="phone">Phone</label>
+              <div class="field-control">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z" />
+                </svg>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="Phone number"
+                />
+              </div>
             </div>
             <div class="field">
-              <label for="work-email">Work email</label
-              ><input
-                id="work-email"
-                name="work_email"
-                type="email"
-                autocomplete="email"
-                placeholder="Work email"
-                required
-              />
+              <label for="work-email">Email</label>
+              <div class="field-control">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2.2" />
+                  <path d="M3.5 7 12 13.2 20.5 7" />
+                </svg>
+                <input
+                  id="work-email"
+                  name="work_email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="Work email"
+                  required
+                />
+              </div>
               <p class="field-error" id="work-email-error"></p>
             </div>
             <div class="field field-wide">
               <label for="project-requirements">Requirements</label>
-              <textarea
-                id="project-requirements"
-                name="project_requirements"
-                placeholder="Describe your market, job roles, countries and data fields."
-              ></textarea>
+              <div class="field-control is-textarea">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 5h14v10H10l-5 4z" />
+                </svg>
+                <textarea
+                  id="project-requirements"
+                  name="project_requirements"
+                  placeholder="Describe your market, job roles, countries and data fields."
+                ></textarea>
+              </div>
             </div>
             <button class="button" type="submit">Send enquiry</button>
           </form>
@@ -6568,8 +6596,9 @@
         <div class="footer-column">
           <strong>Company</strong
           ><a href="about.html">About us</a
-          ><a href="index.html#process">Process</a><a href="index.html#why">Why eSalesData</a
-          ><a href="https://www.esalesdata.com/contact-us/">Contact us</a>
+          ><a href="index.html">GDPR & CCPA</a
+          ><a href="index.html">Press release</a
+          ><a href="contact.html">Contact us</a>
         </div>
         <address class="footer-column footer-contact">
           <strong>Contact</strong>
