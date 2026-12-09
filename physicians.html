@@ -7244,23 +7244,24 @@
       .pc-head h2 { margin: 0; color: #061426; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.05; letter-spacing: -0.04em; }
       .pc-head p { max-width: 26em; margin: 0; color: #5b2635; line-height: 1.55; }
       .pc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-      .pc-card { display: flex; flex-direction: column; padding: 28px; border-radius: 22px; background: #fff; color: #061426; box-shadow: 0 1px 0 rgba(6, 20, 38, 0.04); transition: transform 200ms ease; }
+      .pc-card { display: flex; flex-direction: column; padding: 24px 26px; border-radius: 22px; background: #fff; color: #061426; box-shadow: 0 1px 0 rgba(6, 20, 38, 0.04); transition: transform 200ms ease; }
       .pc-card:hover { transform: translateY(-3px); }
       .pc-card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
       .pc-icon { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #f5dbe2; color: #7a1230; }
       .pc-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
       .pc-card h3 { margin: 0; font-size: 1.35rem; }
-      .pc-card > p { margin: 0 0 22px; color: #5b2635; font-size: 15px; line-height: 1.55; }
-      .pc-donut { display: block; width: 190px; margin: 0 auto 24px; }
+      .pc-card > p { margin: 0 0 18px; color: #5b2635; font-size: 15px; line-height: 1.55; }
+      .pc-body { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 22px; margin-top: auto; }
+      .pc-donut { display: block; width: 128px; margin: 0; }
       .pc-seg { fill: none; stroke-width: 6; }
-      .pc-donut text { fill: currentColor; font-family: "Familjen Grotesk", Arial, sans-serif; font-size: 6px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
+      .pc-donut text { fill: currentColor; font-family: "Familjen Grotesk", Arial, sans-serif; font-size: 7px; font-weight: 700; text-anchor: middle; dominant-baseline: middle; }
       .js .pc-card .pc-donut { transform: rotate(-90deg) scale(0.9); opacity: 0; transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms, opacity 500ms ease 150ms; }
       .js .pc-card.is-visible .pc-donut { transform: none; opacity: 1; }
       .js .pc-card .pc-donut text { opacity: 1; }
       @media (prefers-reduced-motion: reduce) { .js .pc-card .pc-donut { transform: none; opacity: 1; transition: none; } }
-      .pc-rows { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
-      .pc-rows li { display: grid; grid-template-columns: 12px 1fr auto; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
-      .pc-rows i { width: 12px; height: 12px; border-radius: 4px; }
+      .pc-rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+      .pc-rows li { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; }
+      .pc-rows i { width: 10px; height: 10px; border-radius: 3px; }
       .pc-rows b { color: #7a1230; font-variant-numeric: tabular-nums; }
       .pc-card.is-wine { background: #7a1230; color: #fff; }
       .pc-card.is-wine .pc-icon { background: #fff; color: #7a1230; }
@@ -7274,23 +7275,25 @@
       .r4-left p { margin: 0; color: #f5dbe2; line-height: 1.6; }
       .r4-all { margin-top: auto; color: #ffb3c1; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; transition: text-underline-offset 160ms ease; }
       .r4-all:hover { text-underline-offset: 7px; }
-      .r4-right { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 40px; padding: 40px 44px; }
-      .r4-g h3 { margin: 0 0 8px; color: #7a1230; font-size: 14px; font-weight: 700; }
-      .r4-g ul { margin: 0; padding: 0; list-style: none; }
-      .r4-g a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #eef0f4; color: #061426; font-weight: 600; transition: color 200ms ease, padding 200ms ease; }
-      .r4-g a:hover, .r4-g a:focus-visible { padding-left: 6px; color: #7a1230; }
-      .r4-g b { color: #5b2635; font-variant-numeric: tabular-nums; }
+      .r4-right { display: block; margin: 0; padding: 32px 44px; list-style: none; columns: 3; column-gap: 36px; }
+      .r4-right li { break-inside: avoid; }
+      .r4-right a { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #eef0f4; color: #061426; font-size: 15px; font-weight: 600; transition: color 200ms ease, padding 200ms ease; }
+      .r4-right a:hover, .r4-right a:focus-visible { padding-left: 6px; color: #7a1230; }
+      .r4-right b { flex: none; color: #5b2635; font-variant-numeric: tabular-nums; }
       @media (max-width: 1000px) {
         .pc-grid { grid-template-columns: 1fr; }
         .r4 { grid-template-columns: 1fr; }
         .r4-all { margin-top: 8px; }
+        .r4-right { columns: 2; }
       }
       @media (max-width: 720px) {
         .pc-head { flex-direction: column; align-items: flex-start; gap: 12px; }
         .pc-card { padding: 22px; }
+        .pc-body { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; }
+        .pc-donut { width: 104px; }
         .r4 { border-radius: 22px; }
         .r4-left { padding: 28px 22px; }
-        .r4-right { grid-template-columns: 1fr; gap: 20px; padding: 24px 22px; }
+        .r4-right { columns: 1; padding: 16px 22px 20px; }
       }
     </style>
 
@@ -8239,18 +8242,15 @@
             <article class="pc-card reveal">
               <div class="pc-card-head"><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><h3>By region</h3></div>
               <p>Physicians across 75+ countries, with the deepest coverage in North America.</p>
-              <svg class="pc-donut" viewBox="0 0 42 42" aria-hidden="true"><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#7a1230" stroke-dasharray="59.40 40.60" stroke-dashoffset="25.00" style="--d: 0ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#c91839" stroke-dasharray="19.40 80.60" stroke-dashoffset="-35.00" style="--d: 90ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ff8296" stroke-dasharray="11.40 88.60" stroke-dashoffset="-55.00" style="--d: 180ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffb3c1" stroke-dasharray="4.40 95.60" stroke-dashoffset="-67.00" style="--d: 270ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#f5dbe2" stroke-dasharray="2.40 97.60" stroke-dashoffset="-72.00" style="--d: 360ms" /><text x="21" y="22.4">500K+</text></svg>
-              <ul class="pc-rows"><li><i style="background: #7a1230"></i><span>North America</span><b>300K+</b></li><li><i style="background: #c91839"></i><span>Europe</span><b>100K+</b></li><li><i style="background: #ff8296"></i><span>Asia-Pacific</span><b>60K+</b></li><li><i style="background: #ffb3c1"></i><span>Latin America</span><b>25K+</b></li><li><i style="background: #f5dbe2"></i><span>Middle East and Africa</span><b>15K+</b></li></ul>
+              <div class="pc-body"><svg class="pc-donut" viewBox="0 0 42 42" aria-hidden="true"><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#7a1230" stroke-dasharray="59.40 40.60" stroke-dashoffset="25.00" style="--d: 0ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#c91839" stroke-dasharray="19.40 80.60" stroke-dashoffset="-35.00" style="--d: 90ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ff8296" stroke-dasharray="11.40 88.60" stroke-dashoffset="-55.00" style="--d: 180ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffb3c1" stroke-dasharray="4.40 95.60" stroke-dashoffset="-67.00" style="--d: 270ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#f5dbe2" stroke-dasharray="2.40 97.60" stroke-dashoffset="-72.00" style="--d: 360ms" /><text x="21" y="22.4">500K+</text></svg><ul class="pc-rows"><li><i style="background: #7a1230"></i><span>North America</span><b>300K+</b></li><li><i style="background: #c91839"></i><span>Europe</span><b>100K+</b></li><li><i style="background: #ff8296"></i><span>Asia-Pacific</span><b>60K+</b></li><li><i style="background: #ffb3c1"></i><span>Latin America</span><b>25K+</b></li><li><i style="background: #f5dbe2"></i><span>Middle East and Africa</span><b>15K+</b></li></ul></div>
             </article><article class="pc-card is-wine reveal">
-              <div class="pc-card-head"><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="10" r="2"/></svg></span><h3>By specialty</h3></div>
-              <p>Primary care and the specialties most often requested.</p>
-              <svg class="pc-donut" viewBox="0 0 42 42" aria-hidden="true"><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffffff" stroke-dasharray="43.75 56.25" stroke-dashoffset="25.00" style="--d: 0ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffb3c1" stroke-dasharray="17.14 82.86" stroke-dashoffset="-19.35" style="--d: 90ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ff8296" stroke-dasharray="16.03 83.97" stroke-dashoffset="-37.08" style="--d: 180ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#f5dbe2" stroke-dasharray="6.72 93.28" stroke-dashoffset="-53.71" style="--d: 270ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#c98a9b" stroke-dasharray="4.50 95.50" stroke-dashoffset="-61.03" style="--d: 360ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#e9a3b4" stroke-dasharray="4.50 95.50" stroke-dashoffset="-66.13" style="--d: 450ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#f7c9d4" stroke-dasharray="3.17 96.83" stroke-dashoffset="-71.23" style="--d: 540ms" /><text x="21" y="22.4">Top 7</text></svg>
-              <ul class="pc-rows"><li><i style="background: #ffffff"></i><span>Primary care</span><b>200K+</b></li><li><i style="background: #ffb3c1"></i><span>Internal medicine</span><b>80K+</b></li><li><i style="background: #ff8296"></i><span>Family medicine</span><b>75K+</b></li><li><i style="background: #f5dbe2"></i><span>Anesthesiology</span><b>33K+</b></li><li><i style="background: #c98a9b"></i><span>Pediatrics</span><b>23K+</b></li><li><i style="background: #e9a3b4"></i><span>Radiology</span><b>23K+</b></li><li><i style="background: #f7c9d4"></i><span>Cardiology</span><b>17K+</b></li></ul>
+              <div class="pc-card-head"><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2.5 3 5"/></svg></span><h3>By practice size</h3></div>
+              <p>From solo practitioners to large physician groups.</p>
+              <div class="pc-body"><svg class="pc-donut" viewBox="0 0 42 42" aria-hidden="true"><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffffff" stroke-dasharray="23.40 76.60" stroke-dashoffset="25.00" style="--d: 0ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffb3c1" stroke-dasharray="33.40 66.60" stroke-dashoffset="1.00" style="--d: 90ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ff8296" stroke-dasharray="21.40 78.60" stroke-dashoffset="-33.00" style="--d: 180ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#f5dbe2" stroke-dasharray="19.40 80.60" stroke-dashoffset="-55.00" style="--d: 270ms" /><text x="21" y="22.4">500K+</text></svg><ul class="pc-rows"><li><i style="background: #ffffff"></i><span>Solo practice</span><b>120K+</b></li><li><i style="background: #ffb3c1"></i><span>2 to 10 physicians</span><b>170K+</b></li><li><i style="background: #ff8296"></i><span>11 to 50 physicians</span><b>110K+</b></li><li><i style="background: #f5dbe2"></i><span>51+ physicians</span><b>100K+</b></li></ul></div>
             </article><article class="pc-card reveal">
-              <div class="pc-card-head"><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5h16v16M9 21v-4h6v4M12 8v5M9.5 10.5h5"/></svg></span><h3>By practice setting</h3></div>
-              <p>Where the physicians practice, from private offices to health systems.</p>
-              <svg class="pc-donut" viewBox="0 0 42 42" aria-hidden="true"><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#7a1230" stroke-dasharray="35.40 64.60" stroke-dashoffset="25.00" style="--d: 0ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#c91839" stroke-dasharray="29.40 70.60" stroke-dashoffset="-11.00" style="--d: 90ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ff8296" stroke-dasharray="19.40 80.60" stroke-dashoffset="-41.00" style="--d: 180ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffb3c1" stroke-dasharray="7.40 92.60" stroke-dashoffset="-61.00" style="--d: 270ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#f5dbe2" stroke-dasharray="5.40 94.60" stroke-dashoffset="-69.00" style="--d: 360ms" /><text x="21" y="22.4">500K+</text></svg>
-              <ul class="pc-rows"><li><i style="background: #7a1230"></i><span>Private practices</span><b>180K+</b></li><li><i style="background: #c91839"></i><span>Hospitals and health systems</span><b>150K+</b></li><li><i style="background: #ff8296"></i><span>Group practices</span><b>100K+</b></li><li><i style="background: #ffb3c1"></i><span>Academic medical centers</span><b>40K+</b></li><li><i style="background: #f5dbe2"></i><span>Outpatient and urgent care</span><b>30K+</b></li></ul>
+              <div class="pc-card-head"><span class="pc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>By years in practice</h3></div>
+              <p>Early-career physicians through to senior practitioners.</p>
+              <div class="pc-body"><svg class="pc-donut" viewBox="0 0 42 42" aria-hidden="true"><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#7a1230" stroke-dasharray="11.40 88.60" stroke-dashoffset="25.00" style="--d: 0ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#c91839" stroke-dasharray="29.40 70.60" stroke-dashoffset="13.00" style="--d: 90ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ff8296" stroke-dasharray="27.40 72.60" stroke-dashoffset="-17.00" style="--d: 180ms" /><circle class="pc-seg" r="15.9155" cx="21" cy="21" stroke="#ffb3c1" stroke-dasharray="29.40 70.60" stroke-dashoffset="-45.00" style="--d: 270ms" /><text x="21" y="22.4">500K+</text></svg><ul class="pc-rows"><li><i style="background: #7a1230"></i><span>Under 5 years</span><b>60K+</b></li><li><i style="background: #c91839"></i><span>5 to 15 years</span><b>150K+</b></li><li><i style="background: #ff8296"></i><span>16 to 25 years</span><b>140K+</b></li><li><i style="background: #ffb3c1"></i><span>Over 25 years</span><b>150K+</b></li></ul></div>
             </article>
           </div>
         </div>
@@ -8334,7 +8334,7 @@
               <p>Healthcare audiences that are often combined with physicians in the same dataset.</p>
               <a class="r4-all" href="healthcare.html#industry-index">View all healthcare lists</a>
             </div>
-            <div class="r4-right"><div class="r4-g"><h3>Physicians</h3><ul><li><a href="healthcare.html#industry-index"><span>Primary Care Physicians</span><b>200K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Physician Assistants</span><b>55K+</b></a></li></ul></div><div class="r4-g"><h3>Nursing</h3><ul><li><a href="healthcare.html#industry-index"><span>Nurse Practitioners</span><b>120K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Registered Nurses</span><b>700K+</b></a></li></ul></div><div class="r4-g"><h3>Surgical</h3><ul><li><a href="healthcare.html#industry-index"><span>Surgeons</span><b>90K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Orthopedic Surgeon</span><b>25K+</b></a></li></ul></div><div class="r4-g"><h3>Executives</h3><ul><li><a href="healthcare.html#industry-index"><span>Medical Directors</span><b>25K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Healthcare Executives</span><b>100K+</b></a></li></ul></div><div class="r4-g"><h3>Facilities</h3><ul><li><a href="healthcare.html#industry-index"><span>Hospitals</span><b>6K+</b></a></li></ul></div><div class="r4-g"><h3>Pharmacy</h3><ul><li><a href="healthcare.html#industry-index"><span>Pharmacist</span><b>120K+</b></a></li></ul></div></div>
+            <ul class="r4-right"><li><a href="healthcare.html#industry-index"><span>Acupuncturist</span><b>4K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Anesthesiologist</span><b>33K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Bariatric Physician</span><b>400+</b></a></li><li><a href="healthcare.html#industry-index"><span>Cardiologist</span><b>17K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Chiropractors</span><b>19K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Dermatologists</span><b>2K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Diabetes Specialist</span><b>1K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Emergency Physicians</span><b>14K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Endocrinologists</span><b>5K+</b></a></li><li><a href="healthcare.html#industry-index"><span>ENT Specialists</span><b>240K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Family Medicine Specialist</span><b>75K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Gastroenterologist</span><b>11K+</b></a></li><li><a href="healthcare.html#industry-index"><span>General Practitioners</span><b>80K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Hematologist</span><b>2K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Neurosurgeons</span><b>5K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Nutritionists</span><b>10K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Oncologist</span><b>9K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Optician</span><b>15K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Orthopedic Surgeon</span><b>25K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Pathologist</span><b>10K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Pediatricians</span><b>23K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Psychiatrists</span><b>21K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Psychologists</span><b>30K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Pulmonologist</span><b>5K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Radiologists</span><b>23K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Registered Dietitians</span><b>24K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Traumatologist</span><b>1K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Veterinarians</span><b>13K+</b></a></li></ul>
           </div>
         </div>
       </section>
