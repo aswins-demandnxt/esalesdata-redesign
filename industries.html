@@ -6848,7 +6848,7 @@
           transition: none;
         }
       }
-
+    
 #fields-filters.fld-section { background: #f5f2ed; }
 #fields-filters .fld-head { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
 #fields-filters .fld-head h2 { margin: 0; color: #061426; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: clamp(1.75rem, 3.2vw, 2.375rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
@@ -9581,7 +9581,6 @@
           };
         function renderFbRail() {
           const rail = document.querySelector("#fb-family-rail");
-          if (!rail) return;
           const industryFamilies = active === "it" ? IT_FAMILIES : FB_FAMILIES;
           const mode = active === "it" ? "it" : "standard";
           if (!industryFamilies.some((f) => f.id === fbState.family)) {
@@ -9635,7 +9634,6 @@
             .join("");
         }
         function renderFbPanel() {
-          if (!document.querySelector("#fb-panel")) return;
           const families = active === "it" ? IT_FAMILIES : FB_FAMILIES;
           const family = families.find((item) => item.id === fbState.family);
           const industry =
@@ -9667,7 +9665,7 @@
         }
         document
           .querySelector("#fb-family-rail")
-          ?.addEventListener("click", (event) => {
+          .addEventListener("click", (event) => {
             const button = event.target.closest(".ff-tab");
             if (!button) return;
             fbState.family = button.dataset.family;
@@ -9676,7 +9674,7 @@
           });
         document
           .querySelector("#fb-family-rail")
-          ?.addEventListener("keydown", (event) => {
+          .addEventListener("keydown", (event) => {
             if (
               ![
                 "ArrowLeft",
