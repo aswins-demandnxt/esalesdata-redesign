@@ -7320,25 +7320,25 @@
 #fields-filters .fld-items li.fld-more { padding-left: 32px; color: #8a6b74; font-size: 13px; font-weight: 600; }
 
 /* Closing call-to-action band */
-#fields-filters .fld-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 16px; padding: 24px 22px; border-radius: 24px; background: linear-gradient(160deg, #8a1536 0%, #7a1230 50%, #5e0d25 100%); color: #fff; }
+#fields-filters .fld-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 16px; padding: 14px 18px; border-radius: 24px; background: linear-gradient(160deg, #8a1536 0%, #7a1230 50%, #5e0d25 100%); color: #fff; }
 #fields-filters .fld-cta-icon { display: grid; width: 52px; height: 52px; flex: 0 0 52px; place-items: center; border-radius: 15px; background: rgba(255, 255, 255, 0.14); color: #fff; }
 #fields-filters .fld-cta-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 #fields-filters .fld-cta-copy { min-width: 0; flex: 1; }
 #fields-filters .fld-cta h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: #fff; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 #fields-filters .fld-badge { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #fff; font-family: "Switzer", Arial, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.4; }
 #fields-filters .fld-cta p { max-width: 640px; margin: 6px 0 0; color: #f5dbe2; font-size: 15px; line-height: 1.55; }
-#fields-filters .fld-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; background: #fff; color: #7a1230; font-family: "Switzer", Arial, sans-serif; font-size: 16px; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; text-decoration: none; white-space: nowrap; transition: background-color 160ms ease-out, color 160ms ease-out; }
+#fields-filters .fld-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; background: #fff; color: #7a1230; font-family: "Switzer", Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color 160ms ease-out, color 160ms ease-out; }
 #fields-filters .fld-btn:hover { background: #f5dbe2; color: #5e0d25; }
 #fields-filters .fld-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55); }
 
 @media (min-width: 720px) {
-  #fields-filters .fld-cta { flex-direction: row; align-items: center; gap: 22px; padding: 24px 32px; }
+  #fields-filters .fld-cta { flex-direction: row; align-items: center; gap: 22px; padding: 12px 24px; }
   #fields-filters .fld-btn { flex: none; margin-left: auto; }
 }
 @media (min-width: 1000px) {
   #fields-filters .fld-head { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 48px; }
   #fields-filters .fld-head p { flex: 0 0 min(640px, 50%); padding-top: 6px; }
-  #fields-filters .fld-thead, #fields-filters .fld-row { display: grid; grid-template-columns: 320px minmax(0, 1fr) minmax(0, 1fr); }
+  #fields-filters .fld-thead, #fields-filters .fld-row { display: grid; grid-template-columns: minmax(190px, 24%) repeat(2, minmax(0, 1fr)); }
   #fields-filters .fld-thead { background: linear-gradient(160deg, #8a1536 0%, #7a1230 50%, #5e0d25 100%); color: #fff; }
   #fields-filters .fld-thead span { display: flex; align-items: center; gap: 10px; padding: 12px 26px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   #fields-filters .fld-thead i { display: inline-grid; width: 24px; height: 24px; place-items: center; border-radius: 7px; background: rgba(255, 255, 255, 0.16); }
@@ -7350,6 +7350,153 @@
   #fields-filters .fld-cta { margin-top: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { #fields-filters .fld-btn { transition: none; } }
+
+      /* ===== Custom filters request dialog ===== */
+      .fields-request-dialog {
+        width: min(calc(100% - 32px), 640px);
+        max-height: calc(100dvh - 32px);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        overflow: visible;
+        color: #fff;
+      }
+      .fields-request-dialog::backdrop {
+        background: rgba(6, 20, 38, 0.6);
+        backdrop-filter: blur(3px);
+      }
+      .fields-request-dialog[open] {
+        animation: fields-request-pop 220ms ease-out;
+      }
+      @keyframes fields-request-pop {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .fields-request-dialog .wc-v3-form {
+        position: relative;
+        max-height: calc(100dvh - 32px);
+        overflow-y: auto;
+        padding: clamp(16px, 5vw, 30px);
+      }
+      .fields-request-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        cursor: pointer;
+        transition: background-color 160ms;
+      }
+      .fields-request-close:hover {
+        background: rgba(255, 255, 255, 0.28);
+      }
+      .fields-request-close:focus-visible {
+        outline: 3px solid #ffb3bd;
+        outline-offset: 2px;
+      }
+      .fields-request-close svg {
+        width: 18px;
+        height: 18px;
+      }
+      .fields-request-dialog h3 {
+        padding-right: 44px;
+        color: #fff;
+      }
+      .fields-request-dialog .fields-request-status:empty { display: none; }
+      .fields-request-dialog .fields-request-status { margin: 12px 0 0; }
+      @media (prefers-reduced-motion: reduce) {
+        .fields-request-dialog[open] { animation: none; }
+      }
+
+/* Row colour bands: one tone runs edge to edge across category, filters and fields. Palette = main site tokens only. */
+#fields-filters .fld-row[data-tone="1"] { --tone-a: #8a1536; --tone-b: #6b102b; --accent: #7a1230; --soft: #f7e9ee; --tint: #fbf3f6; --on-tone: #fff; background: linear-gradient(90deg, #f7e9ee 0%, #fbf3f6 100%); }
+#fields-filters .fld-row[data-tone="2"] { --tone-a: #0f2238; --tone-b: #061426; --accent: #061426; --soft: #e6ecf4; --tint: #f2f5f9; --on-tone: #fff; background: linear-gradient(90deg, #e6ecf4 0%, #f2f5f9 100%); }
+#fields-filters .fld-row[data-tone="3"] { --tone-a: #d7193f; --tone-b: #ad0f32; --accent: #ad0f32; --soft: #fde3e8; --tint: #fff1f4; --on-tone: #fff; background: linear-gradient(90deg, #fde3e8 0%, #fff1f4 100%); }
+#fields-filters .fld-row[data-tone="4"] { --tone-a: #5e0d25; --tone-b: #3d0711; --accent: #5e0d25; --soft: #f1ebe4; --tint: #f8f4ef; --on-tone: #fff; background: linear-gradient(90deg, #f1ebe4 0%, #f8f4ef 100%); }
+#fields-filters .fld-row[data-tone="5"] { --tone-a: #ff8296; --tone-b: #f2627c; --accent: #8f1739; --soft: #f3e8ec; --tint: #faf3f5; --on-tone: #061426; background: linear-gradient(90deg, #f3e8ec 0%, #faf3f5 100%); }
+#fields-filters .fld-row[data-tone="6"] { --tone-a: #a3173f; --tone-b: #8f1739; --accent: #8f1739; --soft: #ede6df; --tint: #f7f4f1; --on-tone: #fff; background: linear-gradient(90deg, #ede6df 0%, #f7f4f1 100%); }
+#fields-filters .fld-row + .fld-row { border-top: 0; }
+#fields-filters .fld-cat, #fields-filters .fld-col { background: transparent; border: 0; box-shadow: none; }
+#fields-filters .fld-cat-icon { background: linear-gradient(160deg, var(--tone-a), var(--tone-b)); color: var(--on-tone); }
+#fields-filters .fld-cat h3 { color: #061426; }
+#fields-filters .fld-cat p { color: var(--accent); font-weight: 500; }
+#fields-filters .fld-items li { cursor: default; }
+#fields-filters .fld-items.is-filter { display: flex; flex-wrap: wrap; align-content: center; gap: 8px 12px; }
+#fields-filters .fld-items.is-filter li { flex: 0 1 auto; padding: 0; color: #061426; font-size: 0.875rem; font-weight: 600; }
+#fields-filters .fld-items.is-filter .fld-ico { border-radius: 50%; background: var(--soft); color: var(--accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent); }
+#fields-filters .fld-items.is-field { gap: 8px 18px; }
+#fields-filters .fld-items.is-field li { padding: 0; color: #33445a; font-weight: 500; }
+#fields-filters .fld-items.is-field .fld-ico { border-radius: 6px; background: #fff; color: var(--accent); }
+#fields-filters .fld-items li.fld-more { padding: 0 0 0 32px; color: var(--accent); font-size: 13px; font-weight: 700; font-style: italic; letter-spacing: 0.01em; }
+#fields-filters .fld-items.is-filter li.fld-more { padding: 0; }
+#fields-filters .fld-mlabel { color: var(--accent); }
+#fields-filters .fld-mlabel span { background: #fff; }
+
+/* Align category bands and separate the two data columns. */
+#fields-filters.fld-section { padding-block: clamp(40px, 5vw, 56px); }
+#fields-filters .fld-row[data-tone="1"] { background: #f5eee7; }
+#fields-filters .fld-row[data-tone="3"] { background: #fcebf0; }
+#fields-filters .fld-row + .fld-row { border-top: 1px solid #cdbfc3; }
+#fields-filters .fld-cat { padding: 8px 16px; }
+#fields-filters .fld-col { min-width: 0; padding: 8px 16px; }
+#fields-filters .fld-col:last-child {
+  margin: 0 12px 8px;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.66);
+  box-shadow: none;
+}
+#fields-filters .fld-items,
+#fields-filters .fld-items.is-filter,
+#fields-filters .fld-items.is-field {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  justify-items: stretch;
+  gap: 4px 12px;
+}
+#fields-filters .fld-items li,
+#fields-filters .fld-items.is-filter li,
+#fields-filters .fld-items.is-field li {
+  justify-content: flex-start;
+  margin: 0;
+  text-align: start;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+#fields-filters .fld-items li > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+#fields-filters .fld-items li.fld-more { padding: 0; align-self: center; color: var(--accent); }
+@media (min-width: 1000px) {
+  #fields-filters .fld-row { align-items: start; }
+  #fields-filters .fld-cat { align-self: center; }
+  #fields-filters .fld-thead span { padding-inline: 16px; }
+  #fields-filters .fld-col:last-child {
+    align-self: stretch;
+    margin: 3px 10px 3px 4px;
+    padding: 4px 11px;
+  }
+}
+@media (max-width: 440px) {
+  #fields-filters .fld-items,
+  #fields-filters .fld-items.is-filter,
+  #fields-filters .fld-items.is-field { column-gap: 8px; }
+  #fields-filters .fld-items li { gap: 6px; }
+  #fields-filters .fld-ico { width: 18px; height: 18px; flex-basis: 18px; }
+}
 
       /* ===== Salesforce child page ===== */
       .sf-about {
@@ -7414,42 +7561,67 @@
         .sf-ab-art { display: none; }
       }
       .sf-dist { background: #eef2f7; }
-      .sf-dist-card { display: flex; flex-direction: column; gap: 24px; border: 1px solid #dde3ec; border-radius: 22px; padding: clamp(16px, 3vw, 40px); background: #fff; box-shadow: 0 10px 28px rgba(6, 20, 38, 0.05); }
+      .sf-ban { position: relative; display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: center; min-height: 580px; overflow: hidden; border-radius: 32px; background: #fff; box-shadow: 0 14px 34px rgba(6, 20, 38, 0.1); isolation: isolate; }
+      .sf-ban::before { position: absolute; z-index: -2; inset: 0 auto 0 0; width: 45%; border-radius: 0 120px 120px 0; background: linear-gradient(160deg, #a3264b 0%, #7a1230 52%, #5e0d25 100%); content: ""; }
+      .sf-ban::after { position: absolute; z-index: -1; top: 0; left: 0; width: 44%; height: 84px; background: #061426; clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%); content: ""; }
+      .sf-ban-text { padding: 80px clamp(24px, 3vw, 48px) 40px; color: #fff; }
+      .sf-ban h2 { margin: 0; color: #fff; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: clamp(1.75rem, 3.2vw, 2.375rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
+      .sf-ban h2 span { display: block; color: #ffc6d0; }
+      .sf-ban-rule { width: 64px; height: 2px; margin: 18px 0; background: rgba(255, 255, 255, 0.7); }
+      .sf-ban-text > p { max-width: 400px; margin: 0 0 26px; color: #fbe6ea; font-size: 1rem; line-height: 1.6; }
+      .sf-tabs { display: flex; flex-wrap: wrap; gap: 8px; max-width: 420px; }
+      .sf-tab { display: inline-flex; align-items: center; gap: 8px; border: 1px solid transparent; border-radius: 10px; padding: 9px 14px 9px 9px; background: #061426; color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: 0.01em; cursor: pointer; transition: background-color 160ms, color 160ms, transform 160ms; }
+      .sf-tab-ico { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 7px; background: rgba(255, 130, 150, 0.2); color: #ff8296; }
+      .sf-tab-ico svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .sf-tab:hover { transform: translateY(-1px); }
+      .sf-tab[aria-selected="true"] { background: #fff; color: #7a1230; }
+      .sf-tab[aria-selected="true"] .sf-tab-ico { background: #f6e3e8; color: #7a1230; }
+      .sf-tab:focus-visible, .sf-panel:focus-visible, .sf-sim-grid a:focus-visible { outline: 3px solid #ff8296; outline-offset: 3px; }
+      .sf-frame { position: relative; z-index: 1; margin: 32px clamp(16px, 3vw, 40px) 32px 0; border: 1px solid #dde3ec; border-radius: 28px; padding: 24px 28px 26px; background: #fff; box-shadow: 0 18px 40px rgba(6, 20, 38, 0.18); }
       .sf-panel[hidden] { display: none; }
-      .sf-panel:focus-visible, .sf-tab:focus-visible, .sf-sim-grid a:focus-visible { outline: 3px solid #ff8296; outline-offset: 3px; }
-      .sf-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; margin: 0; padding: 0; list-style: none; }
-      .sf-card { display: flex; flex-direction: column; border: 1px solid #f0d5dc; border-radius: 16px; padding: 16px; background: #fdf5f7; }
-      .sf-card:nth-child(even) { border-color: #061426; background: #061426; box-shadow: 0 18px 36px rgba(6, 20, 38, 0.18); }
-      .sf-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #ecd0d8; }
-      .sf-card-rank { color: #7a1230; font-size: 2rem; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-      .sf-card-sub { color: #5b2635; font-size: 13px; font-weight: 600; }
-      .sf-rows { margin: 0; padding: 0; list-style: none; }
-      .sf-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 12px 0; }
-      .sf-row + .sf-row { border-top: 1px solid #f0dce1; }
-      .sf-tile-ico { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 11px; background: #f6e3e8; color: #7a1230; }
-      .sf-tile-ico svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-      .sf-tile-ico b { font-size: 12px; font-weight: 700; }
-      .sf-tile-lab { color: #061426; font-size: 0.9375rem; font-weight: 600; overflow-wrap: anywhere; line-height: 1.3; }
-      .sf-tile-val { color: #7a1230; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.02em; }
-      .sf-card:nth-child(even) .sf-card-head { border-bottom-color: rgba(255, 255, 255, 0.16); }
-      .sf-card:nth-child(even) .sf-card-rank, .sf-card:nth-child(even) .sf-tile-val { color: #ff8296; }
-      .sf-card:nth-child(even) .sf-card-sub { color: #f5dbe2; }
-      .sf-card:nth-child(even) .sf-row + .sf-row { border-top-color: rgba(255, 255, 255, 0.12); }
-      .sf-card:nth-child(even) .sf-tile-ico { background: rgba(255, 130, 150, 0.16); color: #ff8296; }
-      .sf-card:nth-child(even) .sf-tile-lab { color: #fff; }
-      .sf-dist-copy { display: flex; flex-direction: column; align-items: center; text-align: center; }
-      .sf-dist-copy h2 { margin: 0 0 12px; color: #061426; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: clamp(1.75rem, 3.2vw, 2.375rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; text-wrap: balance; }
-      .sf-dist-copy h2 span { color: #7a1230; }
-      .sf-dist-copy > p { max-width: 64ch; margin: 0 0 20px; color: #5b2635; font-size: 1rem; line-height: 1.6; }
-      .sf-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-      .sf-tab { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #e3cdd3; border-radius: 999px; padding: 9px 16px 9px 10px; background: #fff; color: #061426; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color 160ms, border-color 160ms, color 160ms; }
-      .sf-tab-ico { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: #f6e3e8; color: #7a1230; }
-      .sf-tab-ico svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-      .sf-tab:hover { border-color: #7a1230; }
-      .sf-tab[aria-selected="true"] { border-color: #7a1230; background: #7a1230; color: #fff; }
-      .sf-tab[aria-selected="true"] .sf-tab-ico { background: rgba(255, 255, 255, 0.18); color: #fff; }
-      .sf-dist-copy > .sf-cap { margin: 16px 0 0; color: #5b2635; font-size: 14px; }
-      @media (max-width: 960px) { .sf-cards { grid-template-columns: minmax(0, 1fr); max-width: 520px; margin-inline: auto; } }
+      .sf-frame-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f0d5dc; }
+      .sf-frame-head h3 { margin: 0; color: #061426; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+      .sf-frame-head span { color: #7a1230; font-size: 13px; font-weight: 600; }
+      .sf-hbars { margin: 0; padding: 0; list-style: none; }
+      .sf-hrow { display: grid; grid-template-columns: 30px minmax(150px, 210px) minmax(0, 1fr) 52px; align-items: center; gap: 12px; padding: 5px 0; }
+      .sf-tile-ico { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 9px; background: #f6e3e8; color: #7a1230; }
+      .sf-tile-ico svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+      .sf-tile-ico b { font-size: 11px; font-weight: 700; }
+      .sf-hlab { color: #061426; font-size: 14px; font-weight: 600; line-height: 1.25; }
+      .sf-htrack { display: block; height: 10px; overflow: hidden; border-radius: 999px; background: #f6e9ed; }
+      .sf-htrack i { display: block; width: var(--w); height: 100%; border-radius: inherit; background: linear-gradient(90deg, #7a1230, #ff8296); }
+      .sf-hrow.is-top .sf-htrack i { background: #061426; }
+      .sf-hval, .sf-vval { color: #7a1230; font-size: 14px; font-weight: 700; text-align: right; }
+      .sf-vbars { display: flex; align-items: stretch; gap: 10px; height: 340px; margin: 0; padding: 0; list-style: none; }
+      .sf-vcol { display: grid; flex: 1 1 0; min-width: 0; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: 8px; }
+      .sf-vval { text-align: center; }
+      .sf-vtrack { display: flex; width: 100%; align-items: flex-end; justify-content: center; border-bottom: 2px solid #f0d5dc; }
+      .sf-vtrack i { display: block; width: min(100%, 52px); height: max(var(--h), 3%); border-radius: 10px 10px 0 0; background: linear-gradient(180deg, #ff8296, #7a1230); }
+      .sf-vcol.is-top .sf-vtrack i { background: #061426; }
+      .sf-vlab { min-height: 32px; color: #061426; font-size: 12px; font-weight: 600; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+      .sf-dots { position: absolute; z-index: 0; width: 84px; height: 30px; background: radial-gradient(circle, currentColor 1.6px, transparent 1.8px) 0 0 / 14px 10px; color: #061426; opacity: 0.55; }
+      .sf-dots-a { top: 22px; right: 70px; }
+      .sf-dots-b { bottom: 20px; left: 48px; color: #fff; opacity: 0.6; }
+      @media (max-width: 1100px) { .sf-hrow { grid-template-columns: 30px minmax(0, 1fr) 48px; } .sf-htrack { grid-column: 2 / 4; grid-row: 2; } .sf-hrow .sf-tile-ico { grid-row: 1 / 3; } .sf-hrow { row-gap: 4px; } }
+      @media (max-width: 960px) {
+        .sf-ban { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+        .sf-ban::before, .sf-ban::after, .sf-dots-a { display: none; }
+        .sf-ban-text { padding: 28px; background: #7a1230; }
+        .sf-frame { margin: 24px; }
+        .sf-dots-a { top: 20px; right: 28px; }
+        .sf-dots-b { display: none; }
+      }
+      @media (max-width: 700px) {
+        .sf-ban { border-radius: 24px; }
+        .sf-frame { margin: 16px 12px 20px; padding: 18px 16px 20px; border-radius: 22px; }
+        .sf-vbars { flex-direction: column; height: auto; gap: 8px; }
+        .sf-vcol { display: grid; grid-template-columns: minmax(0, 6rem) minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; justify-items: stretch; gap: 10px; }
+        .sf-vlab { order: 1; min-height: 0; text-align: left; }
+        .sf-vtrack { order: 2; height: 12px; align-items: stretch; justify-content: flex-start; border: 0; border-radius: 999px; background: #f6e9ed; overflow: hidden; }
+        .sf-vtrack i { width: max(var(--h), 3%); height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7a1230, #ff8296); }
+        .sf-vval { order: 3; text-align: right; }
+      }
+      .sf-chart-note { margin: 16px 0 0; color: #5b2635; font-size: 0.875rem; }
       .sf-sim { background: #eef2f7; }
       .sf-sim .fld-head { margin-bottom: 28px; }
       .sf-sim-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -8242,7 +8414,11 @@
       <section class="ind-hero it-hero" id="top">
         <div class="ind-hero-layout shell">
           <div class="ind-hero-copy">
-            <p class="ind-breadcrumb"><a href="index.html">Home</a><span>/</span><a href="technology.html">Technology</a><span>/</span><a href="technology.html#g0">CRM and sales</a><span>/</span><span aria-current="page">Salesforce CRM Users List</span></p>
+            <p class="ind-breadcrumb">
+              <a href="index.html">Home</a><span>/</span
+              ><a href="technology.html">Technology</a><span>/</span
+              ><span aria-current="page">Salesforce CRM Users List</span>
+            </p>
             <h1>Salesforce CRM <br /> Users List</h1>
             <p>Connect with the key decision-makers at companies that use Salesforce CRM. eSalesData's Salesforce CRM Users List offers verified B2B company and contact data, customized to your targeting requirements and business objectives.</p>
             <div class="ind-actions">
@@ -8319,19 +8495,22 @@
 
     <section class="section sf-dist" id="user-distribution" aria-labelledby="sf-dist-title">
       <div class="shell">
-        <div class="sf-dist-card">
-          <div class="sf-dist-copy">
+        <div class="sf-ban">
+          <div class="sf-ban-text">
             <h2 id="sf-dist-title">Salesforce CRM <span>User Distribution</span></h2>
+            <div class="sf-ban-rule" aria-hidden="true"></div>
             <p>Explore the distribution of companies using Salesforce CRM based on technology adoption and usage.</p>
             <div class="sf-tabs" role="tablist" aria-label="Salesforce CRM user distribution views"><button class="sf-tab" type="button" role="tab" id="sf-tab-industry" aria-controls="sf-panel-industry" aria-selected="true" tabindex="0"><span class="sf-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg></span>By industry</button><button class="sf-tab" type="button" role="tab" id="sf-tab-region" aria-controls="sf-panel-region" aria-selected="false" tabindex="-1"><span class="sf-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>By region</button><button class="sf-tab" type="button" role="tab" id="sf-tab-size" aria-controls="sf-panel-size" aria-selected="false" tabindex="-1"><span class="sf-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span>By employee size</button><button class="sf-tab" type="button" role="tab" id="sf-tab-revenue" aria-controls="sf-panel-revenue" aria-selected="false" tabindex="-1"><span class="sf-tab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span>By revenue</button></div>
-            <p class="sf-cap" id="sf-cap" aria-live="polite">Top 10 industries · Companies using Salesforce CRM</p>
           </div>
-          <div class="sf-stage">
-            <div class="sf-panel" role="tabpanel" id="sf-panel-industry" aria-labelledby="sf-tab-industry" tabindex="0" data-cap="Top 10 industries · Companies using Salesforce CRM"><ul class="sf-cards"><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">1&ndash;4</span><span class="sf-card-sub">Industries</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></span><span class="sf-tile-lab">Information Technology and Services</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M9 15V8m6 7V8"/></svg></span><span class="sf-tile-lab">Construction</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/></svg></span><span class="sf-tile-lab">Retail</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h2m4 0h2M8 11h2m4 0h2M10 21v-4h4v4"/></svg></span><span class="sf-tile-lab">Real Estate</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">5&ndash;7</span><span class="sf-card-sub">Industries</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-6 9 6M5 10h14M6 10v8m4-8v8m4-8v8M4 21h16"/></svg></span><span class="sf-tile-lab">Financial Services</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span><span class="sf-tile-lab">Hospital and Healthcare</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v3l12 5V6zM15 8c3 1 5 2 5 4s-2 3-5 4"/></svg></span><span class="sf-tile-lab">Marketing and Advertising</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">8&ndash;10</span><span class="sf-card-sub">Industries</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16"/></svg></span><span class="sf-tile-lab">Manufacturing</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-5 9 5-9 5-9-5ZM7 12v5c3 2 7 2 10 0v-5"/></svg></span><span class="sf-tile-lab">Education</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7zM6 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0M16 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></svg></span><span class="sf-tile-lab">Transportation and Logistics</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li></ul></div>
-            <div class="sf-panel" role="tabpanel" id="sf-panel-region" aria-labelledby="sf-tab-region" tabindex="0" data-cap="Top 10 countries · Companies using Salesforce CRM" hidden><ul class="sf-cards"><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">1&ndash;4</span><span class="sf-card-sub">Countries</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>US</b></span><span class="sf-tile-lab">United States</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>UK</b></span><span class="sf-tile-lab">United Kingdom</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>CA</b></span><span class="sf-tile-lab">Canada</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>DE</b></span><span class="sf-tile-lab">Germany</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">5&ndash;7</span><span class="sf-card-sub">Countries</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>AU</b></span><span class="sf-tile-lab">Australia</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>FR</b></span><span class="sf-tile-lab">France</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>IN</b></span><span class="sf-tile-lab">India</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">8&ndash;10</span><span class="sf-card-sub">Countries</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>ES</b></span><span class="sf-tile-lab">Spain</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>IT</b></span><span class="sf-tile-lab">Italy</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><b>BR</b></span><span class="sf-tile-lab">Brazil</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li></ul></div>
-            <div class="sf-panel" role="tabpanel" id="sf-panel-size" aria-labelledby="sf-tab-size" tabindex="0" data-cap="Number of employees · Companies using Salesforce CRM" hidden><ul class="sf-cards"><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">1&ndash;3</span><span class="sf-card-sub">Employee bands</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">1 to 10</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">11 to 50</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">51 to 200</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">4&ndash;6</span><span class="sf-card-sub">Employee bands</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">201 to 500</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">501 to 1,000</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">1,001 to 5,000</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">7&ndash;8</span><span class="sf-card-sub">Employee bands</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">5,001 to 10,000</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 21v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 4.5a3.5 3.5 0 0 1 0 6.5M22 21v-1a5 5 0 0 0-3-4.5"/></svg></span><span class="sf-tile-lab">Over 10,000</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li></ul></div>
-            <div class="sf-panel" role="tabpanel" id="sf-panel-revenue" aria-labelledby="sf-tab-revenue" tabindex="0" data-cap="Annual revenue in US dollars · Companies using Salesforce CRM" hidden><ul class="sf-cards"><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">1&ndash;3</span><span class="sf-card-sub">Revenue bands</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">Up to $1M</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">$1M to $10M</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">$10M to $50M</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">4&ndash;5</span><span class="sf-card-sub">Revenue bands</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">$50M to $100M</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">$100M to $200M</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li><li class="sf-card"><div class="sf-card-head"><span class="sf-card-rank">6&ndash;7</span><span class="sf-card-sub">Revenue bands</span></div><ul class="sf-rows"><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">$200M to $1B</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li><li class="sf-row"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM14.5 9.2c-.4-.8-1.4-1.2-2.5-1.2-1.4 0-2.5.7-2.5 1.800 0 2.600 5 1.400 5 4 0 1.100-1.100 1.900-2.500 1.900-1.200 0-2.200-.5-2.600-1.300M12 6.500V8m0 8v1.500"/></svg></span><span class="sf-tile-lab">Over $1B</span><span class="sf-tile-val" title="Count provided with your quote">XXXX</span></li></ul></li></ul></div>
+          <div class="sf-frame">
+            <div class="sf-panel" role="tabpanel" id="sf-panel-industry" aria-labelledby="sf-tab-industry" tabindex="0"><div class="sf-frame-head"><h3>Top 10 industries</h3><span>Companies using Salesforce CRM</span></div><ol class="sf-hbars"><li class="sf-hrow is-top"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></span><span class="sf-hlab">Information Technology and Services</span><span class="sf-htrack" aria-hidden="true"><i style="--w:100%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M5 18v-3a7 7 0 0 1 14 0v3M9 15V8m6 7V8"/></svg></span><span class="sf-hlab">Construction</span><span class="sf-htrack" aria-hidden="true"><i style="--w:86%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 12H5zM9 8a3 3 0 0 1 6 0"/></svg></span><span class="sf-hlab">Retail</span><span class="sf-htrack" aria-hidden="true"><i style="--w:74%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v18H4zM8 7h2m4 0h2M8 11h2m4 0h2M10 21v-4h4v4"/></svg></span><span class="sf-hlab">Real Estate</span><span class="sf-htrack" aria-hidden="true"><i style="--w:64%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-6 9 6M5 10h14M6 10v8m4-8v8m4-8v8M4 21h16"/></svg></span><span class="sf-hlab">Financial Services</span><span class="sf-htrack" aria-hidden="true"><i style="--w:55%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></span><span class="sf-hlab">Hospital and Healthcare</span><span class="sf-htrack" aria-hidden="true"><i style="--w:47%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11v3l12 5V6zM15 8c3 1 5 2 5 4s-2 3-5 4"/></svg></span><span class="sf-hlab">Marketing and Advertising</span><span class="sf-htrack" aria-hidden="true"><i style="--w:40%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16"/></svg></span><span class="sf-hlab">Manufacturing</span><span class="sf-htrack" aria-hidden="true"><i style="--w:34%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-5 9 5-9 5-9-5ZM7 12v5c3 2 7 2 10 0v-5"/></svg></span><span class="sf-hlab">Education</span><span class="sf-htrack" aria-hidden="true"><i style="--w:29%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7zM6 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0M16 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></svg></span><span class="sf-hlab">Transportation and Logistics</span><span class="sf-htrack" aria-hidden="true"><i style="--w:24%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li></ol></div>
+            <div class="sf-panel" role="tabpanel" id="sf-panel-region" aria-labelledby="sf-tab-region" tabindex="0" hidden><div class="sf-frame-head"><h3>Top 10 countries</h3><span>Companies using Salesforce CRM</span></div><ol class="sf-hbars"><li class="sf-hrow is-top"><span class="sf-tile-ico" aria-hidden="true"><b>US</b></span><span class="sf-hlab">United States</span><span class="sf-htrack" aria-hidden="true"><i style="--w:100%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>UK</b></span><span class="sf-hlab">United Kingdom</span><span class="sf-htrack" aria-hidden="true"><i style="--w:82%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>CA</b></span><span class="sf-hlab">Canada</span><span class="sf-htrack" aria-hidden="true"><i style="--w:66%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>DE</b></span><span class="sf-hlab">Germany</span><span class="sf-htrack" aria-hidden="true"><i style="--w:55%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>AU</b></span><span class="sf-hlab">Australia</span><span class="sf-htrack" aria-hidden="true"><i style="--w:47%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>FR</b></span><span class="sf-hlab">France</span><span class="sf-htrack" aria-hidden="true"><i style="--w:40%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>IN</b></span><span class="sf-hlab">India</span><span class="sf-htrack" aria-hidden="true"><i style="--w:34%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>ES</b></span><span class="sf-hlab">Spain</span><span class="sf-htrack" aria-hidden="true"><i style="--w:29%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>IT</b></span><span class="sf-hlab">Italy</span><span class="sf-htrack" aria-hidden="true"><i style="--w:25%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li><li class="sf-hrow"><span class="sf-tile-ico" aria-hidden="true"><b>BR</b></span><span class="sf-hlab">Brazil</span><span class="sf-htrack" aria-hidden="true"><i style="--w:21%"></i></span><span class="sf-hval" title="Count provided with your quote">XXXX</span></li></ol></div>
+            <div class="sf-panel" role="tabpanel" id="sf-panel-size" aria-labelledby="sf-tab-size" tabindex="0" hidden><div class="sf-frame-head"><h3>Number of employees</h3><span>Companies using Salesforce CRM</span></div><ol class="sf-vbars"><li class="sf-vcol is-top"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:100%"></i></span><span class="sf-vlab">1 to 10</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:54%"></i></span><span class="sf-vlab">11 to 50</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:34%"></i></span><span class="sf-vlab">51 to 200</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:16%"></i></span><span class="sf-vlab">201 to 500</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:9%"></i></span><span class="sf-vlab">501 to 1,000</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:8%"></i></span><span class="sf-vlab">1,001 to 5,000</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:4%"></i></span><span class="sf-vlab">5,001 to 10,000</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:3%"></i></span><span class="sf-vlab">Over 10,000</span></li></ol></div>
+            <div class="sf-panel" role="tabpanel" id="sf-panel-revenue" aria-labelledby="sf-tab-revenue" tabindex="0" hidden><div class="sf-frame-head"><h3>Annual revenue in US dollars</h3><span>Companies using Salesforce CRM</span></div><ol class="sf-vbars"><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:40%"></i></span><span class="sf-vlab">Up to $1M</span></li><li class="sf-vcol is-top"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:100%"></i></span><span class="sf-vlab">$1M to $10M</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:44%"></i></span><span class="sf-vlab">$10M to $50M</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:13%"></i></span><span class="sf-vlab">$50M to $100M</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:7%"></i></span><span class="sf-vlab">$100M to $200M</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:6%"></i></span><span class="sf-vlab">$200M to $1B</span></li><li class="sf-vcol"><span class="sf-vval" title="Count provided with your quote">XXXX</span><span class="sf-vtrack" aria-hidden="true"><i style="--h:4%"></i></span><span class="sf-vlab">Over $1B</span></li></ol></div>
+            <p class="sf-chart-note">Bar lengths are illustrative. Counts are provided with your quote.</p>
           </div>
+          <span class="sf-dots sf-dots-a" aria-hidden="true"></span>
+          <span class="sf-dots sf-dots-b" aria-hidden="true"></span>
         </div>
       </div>
     </section>
@@ -8340,7 +8519,7 @@
       <div class="shell">
         <div class="fld-head">
           <h2 id="fields-heading">Filters and available fields</h2>
-          <p>Standard criteria to scope your market, alongside fields that can be included in each custom dataset.</p>
+          <p>Use these core filters to define your audience and choose the fields for your dataset.</p>
         </div>
         <div class="fld-sheet" role="table" aria-label="Filters and available fields by category">
           <div class="fld-thead" role="row">
@@ -8348,40 +8527,253 @@
             <span role="columnheader"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></i>Filter by</span>
             <span role="columnheader"><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></i>Available fields</span>
           </div>
-          <div class="fld-row" role="row">
-            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div><h3>Technology</h3><p>What they use</p></div></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span>Salesforce CRM in use</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span>Software category</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9 5 4h14l1 5M4 9v11h16V9M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0"/></svg></span><span>Software vendor</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5v9L12 21l9-4.5v-9zM3 7.5l9 4.5 9-4.5M12 12v9"/></svg></span><span>Other technologies in use</span></li></ul></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><span>Technology name</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg></span><span>Software category</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9 5 4h14l1 5M4 9v11h16V9M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0"/></svg></span><span>Vendor</span></li><li class="fld-more">+3 more</li></ul></div>
+          <div class="fld-row" data-tone="2" role="row">
+            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-14a4 4 0 0 1 0 8"/></svg></span><div><h3>Professional &amp; Contact</h3></div></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 16c.5-2 3.5-2 7 0M15 9h3M15 13h3"/></svg></span><span>Job Title</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span>First and Last Name</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-14a4 4 0 0 1 0 8"/></svg></span><span>Official Email Address</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-14a4 4 0 0 1 0 8"/></svg></span><span>Business Phone Number</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
           </div>
-          <div class="fld-row" role="row">
-            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"/></svg></span><div><h3>Industry and company</h3><p>Who the business is</p></div></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h3v15zM7 17h2M12 17h2"/></svg></span><span>Industry</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></span><span>Sub-industry</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 010 6M18 15c2 .5 3 2.5 3 5"/></svg></span><span>Employee size</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v11M15 9.5c0-1.2-1.5-1.8-3-1.8s-3 .7-3 2 1.5 1.7 3 2.1 3 .9 3 2.2-1.5 2-3 2-3-.7-3-1.8"/></svg></span><span>Revenue range</span></li></ul></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span><span>Company name</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span>Website</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Ownership type</span></li><li class="fld-more">+3 more</li></ul></div>
+          <div class="fld-row" data-tone="1" role="row">
+            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"/></svg></span><div><h3>Company &amp; Organization</h3></div></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"/></svg></span><span>Company Size</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"/></svg></span><span>Annual Revenue</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V10l6 4v-4l6 4V6h3v15zM7 17h2M12 17h2"/></svg></span><span>Industry</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span><span>Company Name</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5 3v-3l5 3V5h4v16M8 17h1m3 0h1m3 0h1"/></svg></span><span>Company Website</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5l8-2v18M12 9h8v12M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></span><span>Company Size</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
           </div>
-          <div class="fld-row" role="row">
-            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m1-14a4 4 0 0 1 0 8"/></svg></span><div><h3>Role and seniority</h3><p>Who to reach inside it</p></div></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 16c.5-2 3.5-2 7 0M15 9h3M15 13h3"/></svg></span><span>Job title</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5zM3 13l9 5 9-5"/></svg></span><span>Seniority level</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg></span><span>Department</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></span><span>Job function</span></li></ul></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span>First name</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span>Last name</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M5.5 16c.5-2 3.5-2 7 0M15 9h3M15 13h3"/></svg></span><span>Job title</span></li><li class="fld-more">+3 more</li></ul></div>
+          <div class="fld-row" data-tone="3" role="row">
+            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h3>Location</h3></div></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></span><span>Country</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>State</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><span>City</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Postal Address</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><span>City and State</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>ZIP Code</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
           </div>
-          <div class="fld-row" role="row">
-            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h3>Location</h3><p>Where they are</p></div></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></span><span>Country</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span><span>State / region</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><span>City</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 21"/></svg></span><span>ZIP / postal code</span></li></ul></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9a3 3 0 013-3h12a3 3 0 013 3v9H3zM3 12h18M12 12v-6"/></svg></span><span>Address</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg></span><span>City</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></svg></span><span>State / region</span></li><li class="fld-more">+3 more</li></ul></div>
+          <div class="fld-row" data-tone="4" role="row">
+            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><div><h3>Technology &amp; Software</h3></div></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Salesforce CRM in Use</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Software Vendor</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Software Category</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
+            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields">
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Salesforce CRM in Use</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Software Vendor</span></li>
+              <li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><span>Other Technologies in Use</span></li>
+              <li class="fld-more">and more</li>
+            </ul></div>
           </div>
-          <div class="fld-row" role="row">
-            <div class="fld-cat" role="rowheader"><span class="fld-cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><h3>Contact details</h3><p>How to reach them</p></div></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></span>Filter by</p><ul class="fld-items is-filter" aria-label="Filter by"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Email available</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span>Phone available</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Verified contacts</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 7.5v.01M12 17v-6M12 13a3 3 0 016 0v4"/></svg></span><span>LinkedIn available</span></li></ul></div>
-            <div class="fld-col" role="cell"><p class="fld-mlabel" aria-hidden="true"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg></span>Available fields</p><ul class="fld-items is-field" aria-label="Available fields"><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span>Business email</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span><span>Direct phone</span></li><li><span class="fld-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><span>Mobile number</span></li><li class="fld-more">+3 more</li></ul></div>
-          </div>
-          </div> <aside class="fld-cta" aria-label="Custom fields">
+        </div>
+        <aside class="fld-cta" aria-label="Custom fields">
           <span class="fld-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span>
           <div class="fld-cta-copy">
-            <h3>Custom fields &amp; specialist criteria supported <span class="fld-badge">Tailored on Demand</span></h3>
-            <p>We research bespoke firmographics, proprietary taxonomies, and custom verification rules to match your specific requirement.</p>
+            <h3>Need a filter that isn’t listed?</h3>
+            <p>Tell us which filters or fields you need and we’ll add them to your request.</p>
           </div>
-          <a class="fld-btn" href="index.html#contact">Request a free sample file</a>
+          <a class="fld-btn" href="index.html#contact" aria-haspopup="dialog" aria-controls="fields-request-dialog">Fill out the form</a>
         </aside>
       </div>
+    <dialog class="fields-request-dialog" id="fields-request-dialog" aria-labelledby="fields-request-title">
+      <form class="wc-v3-form" id="fields-request-form" method="dialog">
+        <button
+          class="fields-request-close"
+          type="button"
+          aria-label="Close"
+          data-close-fields-request
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+        <h3 id="fields-request-title">Request custom filters or fields</h3>
+        <p class="wc-v3-form-sub">
+          Tell us which filters or fields you need for your dataset.
+        </p>
+        <div class="wc-v3-fields">
+          <div class="wc-v3-field">
+            <label for="fields-request-name">Name</label>
+            <div class="wc-v3-control">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="3.6" />
+                <path d="M5 20c.7-3.6 3.4-5.5 7-5.5s6.3 1.9 7 5.5" /></svg
+              ><input
+                id="fields-request-name"
+                name="full_name"
+                type="text"
+                autocomplete="name"
+                autofocus
+                placeholder="Full name"
+                required
+              />
+            </div>
+          </div>
+          <div class="wc-v3-field">
+            <label for="fields-request-company">Company</label>
+            <div class="wc-v3-control">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="5" y="3.5" width="10" height="17" rx="1.5" />
+                <path d="M15 9h4v11.5h-4M8.5 8h3M8.5 12h3M8.5 16h3" /></svg
+              ><input
+                id="fields-request-company"
+                name="company"
+                type="text"
+                autocomplete="organization"
+                placeholder="Company name"
+                required
+              />
+            </div>
+          </div>
+          <div class="wc-v3-field">
+            <label for="fields-request-phone">Phone<span>Optional</span></label>
+            <div class="wc-v3-control">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 4h4l1.6 4-2.2 1.4a11 11 0 0 0 5.2 5.2l1.4-2.2 4 1.6v4a2 2 0 0 1-2 2A13 13 0 0 1 3 6a2 2 0 0 1 2-2z"
+                /></svg
+              ><input
+                id="fields-request-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                placeholder="Phone number"
+              />
+            </div>
+          </div>
+          <div class="wc-v3-field">
+            <label for="fields-request-email">Email</label>
+            <div class="wc-v3-control">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2.2" />
+                <path d="M3.5 7 12 13.2 20.5 7" /></svg
+              ><input
+                id="fields-request-email"
+                name="work_email"
+                type="email"
+                autocomplete="email"
+                placeholder="Work email"
+                required
+              />
+            </div>
+          </div>
+          <div class="wc-v3-field is-wide">
+            <label for="fields-request-req">Requirements</label>
+            <div class="wc-v3-control is-textarea">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M5 5h14v10H10l-5 4z" /></svg
+              ><textarea
+                id="fields-request-req"
+                name="requirements"
+                required
+                placeholder="Describe the filters or fields you need."
+              ></textarea>
+            </div>
+          </div>
+        </div>
+        <button class="wc-v3-submit" type="submit">
+          <span>Continue to email</span>
+        </button>
+        <p
+          class="fields-request-status"
+          id="fields-request-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </dialog>
+    <script>
+      (() => {
+        const trigger = document.querySelector("#fields-filters .fld-btn");
+        const dialog = document.getElementById("fields-request-dialog");
+        const form = document.getElementById("fields-request-form");
+        const status = document.getElementById("fields-request-status");
+
+        trigger.addEventListener("click", (event) => {
+          if (typeof dialog.showModal !== "function") return;
+          event.preventDefault();
+          status.textContent = "";
+          dialog.showModal();
+        });
+        dialog.querySelector("[data-close-fields-request]").addEventListener("click", () => dialog.close());
+        dialog.addEventListener("close", () => trigger.focus());
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const { full_name, company, phone, work_email, requirements } =
+            Object.fromEntries(new FormData(form));
+          const subject = "Custom filters and fields enquiry";
+          const body = [
+            "Page: " + document.title,
+            "Name: " + full_name,
+            "Company: " + company,
+            "Phone: " + phone,
+            "Email: " + work_email,
+            "",
+            "Requested filters or fields:",
+            requirements,
+          ].join("\n");
+          status.textContent = "Send the enquiry from your email app to complete your request.";
+          window.location.href =
+            "mailto:sales@esalesdata.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        });
+      })();
+    </script>
     </section>
       <section class="section smp-section" id="sample" aria-labelledby="sample-heading">
       <div class="shell">
@@ -9809,14 +10201,12 @@
       (() => {
         const tabs = [...document.querySelectorAll(".sf-tab")];
         const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-        const cap = document.getElementById("sf-cap");
         const select = (i, focus) => {
           tabs.forEach((t, j) => {
             t.setAttribute("aria-selected", String(j === i));
             t.tabIndex = j === i ? 0 : -1;
             panels[j].hidden = j !== i;
           });
-          cap.textContent = panels[i].dataset.cap;
           if (focus) tabs[i].focus();
         };
         tabs.forEach((t, i) => {
