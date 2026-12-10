@@ -7325,7 +7325,7 @@
 #fields-filters .fld-cta h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; color: #fff; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 #fields-filters .fld-badge { padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); color: #fff; font-family: "Switzer", Arial, sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.4; }
 #fields-filters .fld-cta p { max-width: 640px; margin: 6px 0 0; color: #f5dbe2; font-size: 15px; line-height: 1.55; }
-#fields-filters .fld-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 20px; border-radius: 8px; background: #fff; color: #7a1230; font-family: "Switzer", Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color 160ms ease-out, color 160ms ease-out; }
+#fields-filters .fld-btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; padding: 11px 20px; border: 0; border-radius: 8px; cursor: pointer; background: #fff; color: #7a1230; font-family: "Switzer", Arial, sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; line-height: 1.2; text-align: center; text-decoration: none; transition: background-color 160ms ease-out, color 160ms ease-out; }
 #fields-filters .fld-btn:hover { background: #f5dbe2; color: #5e0d25; }
 #fields-filters .fld-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55); }
 
@@ -8403,7 +8403,7 @@
             <h3>Need a filter that isn’t listed?</h3>
             <p>Tell us which filters or fields you need and we’ll add them to your request.</p>
           </div>
-          <a class="fld-btn" href="index.html#contact" aria-haspopup="dialog" aria-controls="fields-request-dialog">Fill out the form</a>
+          <button class="fld-btn" type="button" aria-haspopup="dialog" aria-controls="fields-request-dialog">Fill out the form</button>
         </aside>
       </div>
     <dialog class="fields-request-dialog" id="fields-request-dialog" aria-labelledby="fields-request-title">
@@ -8556,14 +8556,12 @@
         const form = document.getElementById("fields-request-form");
         const status = document.getElementById("fields-request-status");
 
-        trigger.addEventListener("click", (event) => {
-          if (typeof dialog.showModal !== "function") return;
-          event.preventDefault();
+        trigger.addEventListener("click", () => {
           status.textContent = "";
           dialog.showModal();
         });
         dialog.querySelector("[data-close-fields-request]").addEventListener("click", () => dialog.close());
-        dialog.addEventListener("close", () => trigger.focus());
+        dialog.addEventListener("close", () => trigger.focus({ preventScroll: true }));
         form.addEventListener("submit", (event) => {
           event.preventDefault();
           const { full_name, company, phone, work_email, requirements } =
