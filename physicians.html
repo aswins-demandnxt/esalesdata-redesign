@@ -7554,6 +7554,34 @@
   #fields-filters .fld-ico { width: 18px; height: 18px; flex-basis: 18px; }
 }
 </style>
+    <style id="physicians-related-styles">
+      .rl-section { padding-bottom: clamp(36px, 4vw, 48px); background: #fff; }
+      .ra-heading { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr); align-items: end; gap: 24px; margin-bottom: 34px; }
+      .ra-heading h2 { margin: 0; color: #8f1735; font-size: clamp(2rem, 3vw, 2.75rem); line-height: 1.15; letter-spacing: -0.035em; }
+      .ra-heading p { max-width: 470px; margin: 0 0 3px auto; color: #4e4650; font-size: 15px; line-height: 1.55; }
+      .ra-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 34px; align-items: start; padding-inline: clamp(8px, 2vw, 24px); }
+      .ra-category { min-width: 0; }
+      .ra-category h3 { margin: 0 0 13px; padding-bottom: 11px; border-bottom: 1px solid #f0e1e4; color: #67243a; font-size: 20px; line-height: 1.3; letter-spacing: -0.2px; }
+      .ra-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; }
+      .ra-link { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px 12px 16px; border: 1px solid #f0e1e4; border-radius: 13px; background: #fff5f6; color: #111d31; transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease; }
+      .ra-link:hover, .ra-link:focus-visible { border-color: #e4c8cf; background: #fbe9ed; transform: translateY(-1px); }
+      .ra-name { min-width: 0; font-size: 16px; line-height: 1.35; font-weight: 600; }
+      .ra-meta { flex: 0 0 auto; display: inline-flex; align-items: center; }
+      .ra-count { display: none; }
+      .ra-arrow { width: 16px; height: 16px; color: #9b1739; transition: transform 180ms ease; }
+      .ra-link:hover .ra-arrow, .ra-link:focus-visible .ra-arrow { transform: translate(2px, -2px); }
+      @media (max-width: 1000px) {
+        .ra-grid { gap: 26px 22px; }
+      }
+      @media (max-width: 720px) {
+        .ra-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
+        .ra-heading p { margin: 0; }
+        .ra-grid { grid-template-columns: 1fr; gap: 25px; }
+        .ra-list { grid-template-columns: 1fr; gap: 8px; }
+        .ra-link { min-height: 49px; }
+      }
+    </style>
+    <link rel="stylesheet" href="assets/footer-parity.css" />
 </head>
   <body>
     <header class="site-header">
@@ -7645,9 +7673,8 @@
                   </svg>
                   Industries
                 </a>
-                <button
-                  class="b2b-tab"
-                  type="button"
+                <a
+                  class="b2b-tab" href="professionals.html"
                   role="tab"
                   id="b2b-tab-professionals"
                   aria-controls="b2b-panel-professionals"
@@ -7666,7 +7693,7 @@
                     />
                   </svg>
                   Professionals
-                </button>
+                </a>
                 <a
                   class="b2b-tab"
                   href="healthcare.html"
@@ -7686,9 +7713,8 @@
                   </svg>
                   Healthcare
                 </a>
-                <button
-                  class="b2b-tab"
-                  type="button"
+                <a
+                  class="b2b-tab" href="technology.html"
                   role="tab"
                   id="b2b-tab-technology"
                   aria-controls="b2b-panel-technology"
@@ -7704,10 +7730,10 @@
                     <path d="M9 9l-2 3 2 3m6-6 2 3-2 3m-2-7-2 8" />
                   </svg>
                   Technology
-                </button>
+                </a>
                 <a
                   class="b2b-tab"
-                  type="button"
+                 
                   role="tab"
                   id="b2b-tab-international"
                   aria-controls="b2b-panel-international"
@@ -7776,48 +7802,48 @@
               >
                 <ul>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">CEO</a>
+                    <a href="ceo.html">CEO</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">CFO</a>
+                    <a href="professionals.html">CFO</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">CIO</a>
+                    <a href="professionals.html">CIO</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">CMO</a>
+                    <a href="professionals.html">CMO</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">CTO</a>
+                    <a href="professionals.html">CTO</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
+                    <a href="professionals.html"
                       >Business Owners</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
+                    <a href="professionals.html"
                       >Decision Makers</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/"
+                    <a href="professionals.html"
                       >IT Decision Makers</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">HR Managers</a>
+                    <a href="professionals.html">HR Managers</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">Accountants</a>
+                    <a href="professionals.html">Accountants</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/professionals/">Attorneys</a>
+                    <a href="professionals.html">Attorneys</a>
                   </li>
                   <li>
                     <a
                       class="b2b-panel-cta"
-                      href="https://www.esalesdata.com/professionals/"
+                      href="professionals.html"
                       >View all professional lists</a
                     >
                   </li>
@@ -7890,46 +7916,46 @@
               >
                 <ul>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">Salesforce</a>
+                    <a href="salesforce.html">Salesforce</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">AWS</a>
+                    <a href="technology.html">AWS</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">SAP</a>
+                    <a href="technology.html">SAP</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">Oracle</a>
+                    <a href="technology.html">Oracle</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
+                    <a href="technology.html"
                       >Microsoft Dynamics 365</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">NetSuite</a>
+                    <a href="technology.html">NetSuite</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">HubSpot</a>
+                    <a href="technology.html">HubSpot</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">Workday</a>
+                    <a href="technology.html">Workday</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">ServiceNow</a>
+                    <a href="technology.html">ServiceNow</a>
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/"
+                    <a href="technology.html"
                       >Cloud Computing</a
                     >
                   </li>
                   <li>
-                    <a href="https://www.esalesdata.com/technology/">Fortune 500</a>
+                    <a href="technology.html">Fortune 500</a>
                   </li>
                   <li>
                     <a
                       class="b2b-panel-cta"
-                      href="https://www.esalesdata.com/technology/"
+                      href="technology.html"
                       >View all technology lists</a
                     >
                   </li>
@@ -7943,12 +7969,12 @@
                 hidden
               >
                 <ul>
-                  <li><a href="#services">Asia</a></li>
-                  <li><a href="#services">Africa</a></li>
-                  <li><a href="#services">North America</a></li>
-                  <li><a href="#services">Latin America</a></li>
-                  <li><a href="#services">Oceania</a></li>
-                  <li><a href="#services">Europe</a></li>
+                  <li><a href="international.html#regions">Asia</a></li>
+                  <li><a href="international.html#regions">Africa</a></li>
+                  <li><a href="international.html#regions">North America</a></li>
+                  <li><a href="international.html#regions">Latin America</a></li>
+                  <li><a href="international.html#regions">Oceania</a></li>
+                  <li><a href="international.html#regions">Europe</a></li>
                 </ul>
               </section>
             </div>
@@ -8019,13 +8045,15 @@
             </ul>
           </div>
           <div class="dd legacy-b2b-dd" hidden>
+            <a class="navbtn" href="professionals.html">Professionals</a>
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Professionals menu"
               aria-expanded="false"
               aria-controls="menu-professionals"
             >
-              Professionals<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -8043,60 +8071,62 @@
               hidden
             >
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >C-Level Executives</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >Business Leadership</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >Finance &amp; Accounting</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >HR &amp; Recruitment</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >Marketing &amp; Commercial</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >Legal Professionals</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >IT &amp; Engineering</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >Construction &amp; Real Estate Professionals</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/professionals/"
+                <a href="professionals.html"
                   >Education Professionals</a
                 >
               </li>
             </ul>
           </div>
           <div class="dd legacy-b2b-dd" hidden>
+            <a class="navbtn" href="healthcare.html">Healthcare</a>
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Healthcare menu"
               aria-expanded="false"
               aria-controls="menu-healthcare"
             >
-              Healthcare<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -8166,13 +8196,15 @@
             </ul>
           </div>
           <div class="dd legacy-b2b-dd" hidden>
+            <a class="navbtn" href="technology.html">Technology</a>
             <button
               type="button"
-              class="navbtn"
+              class="navbtn navbtn-toggle"
+              aria-label="Toggle Technology menu"
               aria-expanded="false"
               aria-controls="menu-technology"
             >
-              Technology<svg
+              <svg
                 class="navchev"
                 viewBox="0 0 10 10"
                 fill="none"
@@ -8190,52 +8222,52 @@
               hidden
             >
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >ERP Software</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >Accounting Software</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >CRM Software</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >Customer Service &amp; IT Management</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >Communication &amp; Collaboration</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >HRMS, HCM &amp; Payroll</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >E-commerce Platforms</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >Cloud &amp; IT Infrastructure</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >Database &amp; Business Intelligence</a
                 >
               </li>
               <li>
-                <a href="https://www.esalesdata.com/technology/"
+                <a href="technology.html"
                   >Enterprise Technology &amp; Development</a
                 >
               </li>
@@ -8270,17 +8302,17 @@
               aria-label="Data management services"
               hidden
             >
-              <li><a href="#services">Data Cleansing</a></li>
-              <li><a href="#services">Data Verification</a></li>
-              <li><a href="#services">Data Standardization</a></li>
-              <li><a href="#services">Data Appending</a></li>
-              <li><a href="#services">Email Appending</a></li>
-              <li><a href="#services">CRM Data Enrichment</a></li>
-              <li><a href="#services">Data Enrichment</a></li>
-              <li><a href="#services">Data Licensing</a></li>
-              <li><a href="#services">Account Profiling</a></li>
-              <li><a href="#services">Email Marketing</a></li>
-              <li><a href="#services">Data Resellers</a></li>
+              <li><a href="data-management.html#svc-cleansing">Data Cleansing</a></li>
+              <li><a href="data-management.html#svc-verification">Data Verification</a></li>
+              <li><a href="data-management.html#svc-standardization">Data Standardization</a></li>
+              <li><a href="data-management.html#svc-appending">Data Appending</a></li>
+              <li><a href="data-management.html#svc-email-appending">Email Appending</a></li>
+              <li><a href="data-management.html#svc-crm-enrichment">CRM Data Enrichment</a></li>
+              <li><a href="data-management.html#svc-enrichment">Data Enrichment</a></li>
+              <li><a href="data-management.html#svc-licensing">Data Licensing</a></li>
+              <li><a href="data-management.html#svc-account-profiling">Account Profiling</a></li>
+              <li><a href="data-management.html#svc-email-marketing">Email Marketing</a></li>
+              <li><a href="data-management.html#svc-reseller-supply">Data Resellers</a></li>
             </ul>
           </div>
           <div class="dd">
@@ -8683,14 +8715,56 @@
       </div>
     </section>
       <section class="section rl-section" id="related" aria-labelledby="related-heading">
-        <div class="shell">
-          <div class="r4 reveal">
-            <div class="r4-left">
-              <h2 id="related-heading">Lists often paired with physicians</h2>
-              <p>Healthcare audiences that are often combined with physicians in the same dataset.</p>
-              <a class="r4-all" href="healthcare.html#industry-index">View all healthcare lists</a>
-            </div>
-            <ul class="r4-right"><li><a href="healthcare.html#industry-index"><span>Acupuncturist</span><b>4K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Anesthesiologist</span><b>33K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Bariatric Physician</span><b>400+</b></a></li><li><a href="healthcare.html#industry-index"><span>Cardiologist</span><b>17K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Chiropractors</span><b>19K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Dermatologists</span><b>2K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Diabetes Specialist</span><b>1K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Emergency Physicians</span><b>14K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Endocrinologists</span><b>5K+</b></a></li><li><a href="healthcare.html#industry-index"><span>ENT Specialists</span><b>240K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Family Medicine Specialist</span><b>75K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Gastroenterologist</span><b>11K+</b></a></li><li><a href="healthcare.html#industry-index"><span>General Practitioners</span><b>80K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Hematologist</span><b>2K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Neurosurgeons</span><b>5K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Nutritionists</span><b>10K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Oncologist</span><b>9K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Optician</span><b>15K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Orthopedic Surgeon</span><b>25K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Pathologist</span><b>10K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Pediatricians</span><b>23K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Psychiatrists</span><b>21K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Psychologists</span><b>30K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Pulmonologist</span><b>5K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Radiologists</span><b>23K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Registered Dietitians</span><b>24K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Traumatologist</span><b>1K+</b></a></li><li><a href="healthcare.html#industry-index"><span>Veterinarians</span><b>13K+</b></a></li></ul>
+        <div class="shell reveal">
+          <header class="ra-heading">
+            <h2 id="related-heading">Explore More Healthcare Audiences</h2>
+            <p>Discover key healthcare specialties and professionals to expand your audience reach.</p>
+          </header>
+          <div class="ra-grid">
+            <section class="ra-category" aria-labelledby="related-primary-care">
+              <h3 id="related-primary-care">Primary &amp; General Care</h3>
+              <div class="ra-list">
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Family Medicine Specialist</span><span class="ra-meta"><span class="ra-count">75K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">General Practitioners</span><span class="ra-meta"><span class="ra-count">80K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Emergency Physicians</span><span class="ra-meta"><span class="ra-count">14K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Pediatricians</span><span class="ra-meta"><span class="ra-count">23K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Bariatric Physician</span><span class="ra-meta"><span class="ra-count">400+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Chiropractors</span><span class="ra-meta"><span class="ra-count">19K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+              </div>
+            </section>
+            <section class="ra-category" aria-labelledby="related-medical-specialties">
+              <h3 id="related-medical-specialties">Medical &amp; Surgical Specialties</h3>
+              <div class="ra-list">
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Anesthesiologist</span><span class="ra-meta"><span class="ra-count">33K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Cardiologist</span><span class="ra-meta"><span class="ra-count">17K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Dermatologists</span><span class="ra-meta"><span class="ra-count">2K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Endocrinologists</span><span class="ra-meta"><span class="ra-count">5K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Gastroenterologist</span><span class="ra-meta"><span class="ra-count">11K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Neurosurgeons</span><span class="ra-meta"><span class="ra-count">5K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+              </div>
+            </section>
+            <section class="ra-category" aria-labelledby="related-diagnostic-specialties">
+              <h3 id="related-diagnostic-specialties">Diagnostic &amp; Clinical Specialties</h3>
+              <div class="ra-list">
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Diabetes Specialist</span><span class="ra-meta"><span class="ra-count">1K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">ENT Specialists</span><span class="ra-meta"><span class="ra-count">240K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Hematologist</span><span class="ra-meta"><span class="ra-count">2K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Oncologist</span><span class="ra-meta"><span class="ra-count">9K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Pathologist</span><span class="ra-meta"><span class="ra-count">10K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Pulmonologist</span><span class="ra-meta"><span class="ra-count">5K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+              </div>
+            </section>
+            <section class="ra-category" aria-labelledby="related-allied-health">
+              <h3 id="related-allied-health">Behavioral &amp; Allied Health</h3>
+              <div class="ra-list">
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Nutritionists</span><span class="ra-meta"><span class="ra-count">10K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Registered Dietitians</span><span class="ra-meta"><span class="ra-count">24K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Psychiatrists</span><span class="ra-meta"><span class="ra-count">21K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Psychologists</span><span class="ra-meta"><span class="ra-count">30K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Optician</span><span class="ra-meta"><span class="ra-count">15K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+                <a class="ra-link" href="healthcare.html#industry-index"><span class="ra-name">Traumatologist</span><span class="ra-meta"><span class="ra-count">1K+</span><svg class="ra-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg></span></a>
+              </div>
+            </section>
           </div>
         </div>
       </section>
@@ -9130,7 +9204,7 @@
             style="display: inline-flex; align-items: center; gap: 0; line-height: 1"
            ><img src="assets/esalesdata-emblem.png" alt="" style="display: block; height: 35px; width: auto; flex: none; margin-right: 7px" /><span class="brand-e">e</span><span class="brand-sales">Sales</span><span class="brand-data" style="color: var(--green)">Data</span></a
           >
-          <p>B2B contact data and data appending since 2008.</p>
+          <p>Tailored B2B contact data and database solutions, backed by 17+ years of expertise.</p>
           <address class="footer-address">5700 Tennyson Pkwy, Suite 300<br />Plano, TX 75024</address>
           <div class="footer-subgroup">
             <strong>Ask AI about eSalesData</strong>
@@ -9144,9 +9218,9 @@
         <div class="footer-column">
           <strong>B2B Data</strong
           ><a href="industries.html#industry-index">Industries</a
-          ><a href="https://www.esalesdata.com/professionals/">Professionals</a
+          ><a href="professionals.html">Professionals</a
           ><a href="healthcare.html">Healthcare</a
-          ><a href="https://www.esalesdata.com/technology/">Technology</a
+          ><a href="technology.html">Technology</a
           ><a href="international.html">International</a>
         </div>
         <div class="footer-column">
@@ -9154,13 +9228,12 @@
           ><a href="index.html#services">B2B Data</a
           ><a href="b2c.html">B2C Data</a
           ><a href="data-management.html#top">Data management</a
-          ><a href="data-management.html#svc-reseller-supply">Data reseller services</a>
+          >
         </div>
         <div class="footer-column">
           <strong>Company</strong
           ><a href="about.html">About us</a
-          ><a href="index.html">GDPR & CCPA</a
-          ><a href="index.html">Press release</a
+          ><a href="https://www.esalesdata.com/privacy-policy/">GDPR & CCPA</a
           ><a href="contact.html">Contact us</a>
         </div>
         <address class="footer-column footer-contact">
