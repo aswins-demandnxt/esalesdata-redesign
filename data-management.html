@@ -8437,6 +8437,69 @@
       }
     </style>
     <link rel="stylesheet" href="assets/footer-parity.css" />
+<style id="gx-css">
+.gx { position: relative; }
+.gx-anchor { position: absolute; top: 0; }
+.gx-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.gx-list { display: grid; gap: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 18px 44px rgba(6, 20, 38, 0.06); }
+.gx-gl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 0 0 8px; padding: 0 4px 8px; border-bottom: 1px solid var(--line); color: #061426; font-family: "Familjen Grotesk", "Switzer", Arial, sans-serif; font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+.gx-gl span { color: #5b2635; font-family: "Switzer", Arial, sans-serif; font-size: 13px; font-weight: 400; letter-spacing: 0; }
+.gx-tab { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; gap: 14px; width: 100%; margin: 0 0 2px; padding: 8px 10px; border: 0; border-radius: 14px; background: transparent; color: #061426; font: inherit; text-align: left; cursor: pointer; transition: background 0.25s, color 0.25s; }
+.gx-gt { font-size: 16.5px; font-weight: 600; line-height: 1.3; }
+.gx-ch { display: grid; place-items: center; color: #7a1230; opacity: 0; transform: translateX(-4px); transition: opacity 0.25s, transform 0.25s; }
+.gx-ch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gx-tab:hover { background: #fbf6f7; }
+.gx-tab:hover .gx-ch { opacity: 1; transform: none; }
+.gx-tab[aria-selected="true"] { background: #7a1230; color: #fff; }
+.gx-tab[aria-selected="true"] .dm-ic { background: #fff; }
+.gx-tab[aria-selected="true"] .gx-ch { color: #fff; opacity: 1; transform: none; }
+.gx-tab:focus-visible { outline: 3px solid #7a1230; outline-offset: 2px; }
+.gx-tab[aria-selected="true"]:focus-visible { outline-color: #061426; }
+.gx-stage { display: grid; position: sticky; top: 110px; }
+.gx-pn { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 22px; padding: 30px; border-radius: 22px; background: radial-gradient(120% 80% at 90% 0%, rgba(122, 18, 48, 0.55), transparent 60%), #061426; color: #fff; box-shadow: 0 26px 64px rgba(6, 20, 38, 0.2); visibility: hidden; opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s, visibility 0s 0.35s; }
+.gx-pn.is-on { visibility: visible; opacity: 1; transform: none; transition: opacity 0.35s, transform 0.35s, visibility 0s; }
+.gx-ph { display: flex; align-items: center; gap: 18px; }
+.gx-pic { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(145deg, #a3132f, #7a1230); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 22px rgba(122, 18, 48, 0.4); }
+.gx-pic svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.gx-pill { display: inline-block; margin-bottom: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); color: #ffb3c1; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.gx-ph h3 { margin: 0; color: #fff; font-size: clamp(1.6rem, 2.4vw, 2.1rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; }
+.gx-ph p { margin: 4px 0 0; color: #f5dbe2; font-size: 15.5px; }
+.gx-flow { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: stretch; }
+.gx-box { padding: 18px 20px; border: 1px solid rgba(245, 219, 226, 0.22); border-radius: 16px; background: rgba(255, 255, 255, 0.06); }
+.gx-get { border-color: #c8102e; background: #7a1230; }
+.gx-box h4, .gx-more h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-family: "Switzer", Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #ffb3c1; }
+.gx-box h4 svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gx-box p, .gx-more p { margin: 0; color: #fff; font-size: 15px; line-height: 1.5; }
+.gx-arr { display: grid; place-items: center; }
+.gx-arr svg { width: 22px; height: 22px; fill: none; stroke: #ffb3c1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gx-more { display: grid; gap: 0; margin: 0; padding: 0; border-top: 1px solid rgba(245, 219, 226, 0.18); list-style: none; }
+.gx-more li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(245, 219, 226, 0.12); }
+.gx-mi { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; }
+.gx-mi svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gx-more p { color: #f5dbe2; }
+.gx-cta { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; padding: 12px 22px; border-radius: 999px; background: #fff; color: #7a1230; font-size: 14.5px; font-weight: 700; transition: gap 0.25s, background 0.25s; }
+.gx-cta svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gx-cta:hover, .gx-cta:focus-visible { gap: 14px; background: #f5dbe2; outline: none; }
+.gx-cta:focus-visible { box-shadow: 0 0 0 3px #061426, 0 0 0 6px #fff; }
+@media (max-width: 1000px) {
+  .gx-wrap { grid-template-columns: 1fr; }
+  .gx-stage { position: static; }
+  .gx-list { padding: 18px; }
+}
+@media (max-width: 640px) {
+  .gx-pn { padding: 22px 18px; }
+  .gx-flow { grid-template-columns: 1fr; gap: 0; }
+  .gx-arr { padding: 8px 0; }
+  .gx-arr svg { transform: rotate(90deg); }
+  .gx-ph { align-items: flex-start; }
+  .gx-pic { width: 52px; height: 52px; }
+  .gx-cta { width: 100%; justify-content: center; }
+  .gx-gt { font-size: 15.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .gx-pn, .gx-pn.is-on, .gx-tab, .gx-ch, .gx-cta { transition: none; } .gx-pn { transform: none; } }
+#improve .gx-related { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 12px 4px 0; border-top: 1px solid var(--line); font-size: 0.9375rem; }
+#improve .gx-related a { text-decoration: underline; text-underline-offset: 3px; }
+</style>
 </head>
   <body>
     <header class="site-header">
@@ -10676,656 +10739,21 @@
           </div>
         </div>
       </section>
-      <section class="dm-sec dm-white" id="find">
-        <div class="shell">
-          <div class="dm-head reveal">
-            <h2>What would you like to do with your data?</h2>
-            <p>
-              Choose your goal and we will take you to the matching service.
-            </p>
-          </div>
-          <div class="dm-board reveal">
-            <a
-              class="dm-fr"
-              href="data-cleansing-services.html"
-              aria-label="Remove duplicate and outdated records: Data Cleansing"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"
-                  />
-                  <path
-                    d="M18 15l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z"
-                  /></svg></span
-              ><span class="dm-fp">Remove duplicate and outdated records</span
-              ><span class="dm-go"
-                ><em>Data Cleansing</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-verification"
-              aria-label="Confirm every contact detail is valid: Data Verification"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
-                  <path d="M9 12l2 2 4-4" /></svg></span
-              ><span class="dm-fp">Confirm every contact detail is valid</span
-              ><span class="dm-go"
-                ><em>Data Verification</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-standardization"
-              aria-label="Give every field one consistent format: Data Standardization"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 6h16M4 10h10M4 14h16M4 18h10" /></svg></span
-              ><span class="dm-fp">Give every field one consistent format</span
-              ><span class="dm-go"
-                ><em>Data Standardization</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-appending"
-              aria-label="Complete the fields in your records: Data Appending"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 3h10l4 4v14H5z" />
-                  <path d="M12 11v6M9 14h6" /></svg></span
-              ><span class="dm-fp">Complete the fields in your records</span
-              ><span class="dm-go"
-                ><em>Data Appending</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-email-appending"
-              aria-label="Match emails to your contact records: Email Appending"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="M3 7l9 7 9-7" /></svg></span
-              ><span class="dm-fp">Match emails to your contact records</span
-              ><span class="dm-go"
-                ><em>Email Appending</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-enrichment"
-              aria-label="Add company and contact detail: Data Enrichment"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 3l9 5-9 5-9-5z" />
-                  <path d="M3 13l9 5 9-5" /></svg></span
-              ><span class="dm-fp">Add company and contact detail</span
-              ><span class="dm-go"
-                ><em>Data Enrichment</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-crm-enrichment"
-              aria-label="Fill the gaps in your CRM records: CRM Data Enrichment"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <ellipse cx="12" cy="6" rx="8" ry="3" />
-                  <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
-                  <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg></span
-              ><span class="dm-fp">Fill the gaps in your CRM records</span
-              ><span class="dm-go"
-                ><em>CRM Data Enrichment</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="account-profiling-services.html"
-              aria-label="Profile your target accounts in depth: Account Profiling"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path
-                    d="M6 21V4h9v17M15 9h3v12M9 8h3M9 12h3M9 16h3"
-                  /></svg></span
-              ><span class="dm-fp">Profile your target accounts in depth</span
-              ><span class="dm-go"
-                ><em>Account Profiling</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="#svc-licensing"
-              aria-label="License B2B data with agreed usage terms: Data Licensing"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="8" cy="12" r="4" />
-                  <path d="M12 12h9M18 12v4M15 12v3" /></svg></span
-              ><span class="dm-fp"
-                >License B2B data with agreed usage terms</span
-              ><span class="dm-go"
-                ><em>Data Licensing</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span></a
-            ><a
-              class="dm-fr"
-              href="email-marketing-services.html"
-              aria-label="Launch a targeted email campaign: Email Marketing"
-              ><span class="dm-ic"
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="8.5" />
-                  <circle cx="12" cy="12" r="4.5" />
-                  <circle cx="12" cy="12" r="1" /></svg></span
-              ><span class="dm-fp">Launch a targeted email campaign</span
-              ><span class="dm-go"
-                ><em>Email Marketing</em
-                ><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" /></svg></span
-            ></a>
-          </div>
-        </div>
-      </section>
-      <section class="dm-sec dm-soft" id="improve">
-        <div class="shell">
-          <div class="dm-head reveal">
-            <h2>Services for the data you already hold</h2>
-            <p>
-              Each service starts from the file you send. Open one to see what
-              you send, what comes back and what it covers.
-            </p>
-          </div>
-          <div class="dm-grp reveal">
-            <div class="dm-gh">
-              <h3>Fix what you have</h3>
-              <p>Records that are valid, consistent and free of repeats.</p>
-            </div>
-            <div class="dm-led">
-              <details class="dm-svc" id="svc-cleansing" open>
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"
-                      />
-                      <path
-                        d="M18 15l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z"
-                      /></svg></span
-                  ><span class="dm-sn">Data Cleansing</span
-                  ><span class="dm-sd"
-                    >Remove duplicate and outdated business records so each
-                    contact appears once.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>
-                      Your B2B contact or account list, or a CRM export, as an
-                      XLS, CSV or TXT file.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>
-                      The same file with repeat records merged out and outdated
-                      records removed, so every contact appears once.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Duplicate detection across names, companies and emails,
-                      plus removal of records that are out of date.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>
-                      Data Appending and Data Enrichment add new fields to the
-                      cleansed file.
-                    </p>
-                  </div>
-                </div>
-              </details>
-              <details class="dm-svc" id="svc-verification">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
-                      <path d="M9 12l2 2 4-4" /></svg></span
-                  ><span class="dm-sn">Data Verification</span
-                  ><span class="dm-sd"
-                    >Confirm that business contact details are valid and
-                    current.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>
-                      Your B2B contact records, with the emails, phone numbers
-                      or addresses you want checked.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>
-                      Your records with each checked contact detail confirmed
-                      for validity.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Validity checks on the emails, phone numbers and addresses
-                      you send.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>Data Appending adds the details that are missing.</p>
-                  </div>
-                </div>
-              </details>
-              <details class="dm-svc" id="svc-standardization">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M4 6h16M4 10h10M4 14h16M4 18h10" /></svg></span
-                  ><span class="dm-sn">Data Standardization</span
-                  ><span class="dm-sd"
-                    >One consistent format for names, companies and phone
-                    numbers.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>
-                      A B2B file with mixed formats, spellings and
-                      capitalization.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>
-                      The same file with names, company names and phone numbers
-                      in one consistent format.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Consistent capitalization, company naming and phone
-                      formatting across every row.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>
-                      Data Cleansing removes repeats. Data Enrichment adds
-                      detail.
-                    </p>
-                  </div>
-                </div>
-              </details>
-            </div>
-          </div>
-          <div class="dm-grp reveal">
-            <div class="dm-gh">
-              <h3>Complete what is missing</h3>
-              <p>Add the fields and detail your records are missing.</p>
-            </div>
-            <div class="dm-led">
-              <details class="dm-svc" id="svc-appending">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 3h10l4 4v14H5z" />
-                      <path d="M12 11v6M9 14h6" /></svg></span
-                  ><span class="dm-sn">Data Appending</span
-                  ><span class="dm-sd"
-                    >Add the fields your B2B lists are missing.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>
-                      A B2B contact or account list with gaps in its fields.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>
-                      The same list with the missing fields added, such as
-                      email, phone number or job title.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Matching each record to verified sources and adding the
-                      fields you name.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>
-                      Fields are added where a verified match is found. Data
-                      Enrichment adds company detail.
-                    </p>
-                  </div>
-                </div>
-              </details>
-              <details class="dm-svc" id="svc-email-appending">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <rect x="3" y="5" width="18" height="14" rx="2" />
-                      <path d="M3 7l9 7 9-7" /></svg></span
-                  ><span class="dm-sn">Email Appending</span
-                  ><span class="dm-sd"
-                    >Match and add verified business email addresses.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>
-                      Business contact records, with a name and company, that
-                      have no email address.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>
-                      The same records with matched emails added. Unmatched
-                      records stay as you sent them.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Matching each contact to a verified business email and
-                      adding it to your file.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>
-                      Data Appending adds other missing fields, such as phone
-                      number or job title.
-                    </p>
-                  </div>
-                </div>
-              </details>
-              <details class="dm-svc" id="svc-enrichment">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 3l9 5-9 5-9-5z" />
-                      <path d="M3 13l9 5 9-5" /></svg></span
-                  ><span class="dm-sn">Data Enrichment</span
-                  ><span class="dm-sd"
-                    >Add firmographic and demographic detail to your B2B
-                    records.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>A B2B company or contact list.</p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>
-                      The list with firmographic and demographic fields added,
-                      such as industry, company size and job function.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Firmographic and demographic fields added to every record,
-                      as agreed in scoping.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>Data Cleansing tidies the fields you already hold.</p>
-                  </div>
-                </div>
-              </details>
-              <details class="dm-svc" id="svc-crm-enrichment">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <ellipse cx="12" cy="6" rx="8" ry="3" />
-                      <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" />
-                      <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg></span
-                  ><span class="dm-sn">CRM Data Enrichment</span
-                  ><span class="dm-sd"
-                    >Fuller business records for your CRM, built from your own
-                    export.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>Business records exported from your CRM.</p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>Fuller records, ready to go back into your CRM.</p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      Fields added to every record in your CRM export, as agreed
-                      in scoping.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>
-                      Updates made directly inside your CRM can be agreed during
-                      scoping.
-                    </p>
-                  </div>
-                </div>
-              </details>
-              <details class="dm-svc" id="svc-account-profiling">
-                <summary>
-                  <span class="dm-ic"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M6 21V4h9v17M15 9h3v12M9 8h3M9 12h3M9 16h3"
-                      /></svg></span
-                  ><span class="dm-sn">Account Profiling</span
-                  ><span class="dm-sd"
-                    >A detailed profile for each target account you name.</span
-                  ><span class="dm-tg" aria-hidden="true"
-                    ><svg viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M6 9l6 6 6-6" /></svg
-                  ></span>
-                </summary>
-                <div class="dm-pn">
-                  <div class="dm-f dm-f-send">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg
-                    ></span>
-                    <h4>You send</h4>
-                    <p>Your list of target business accounts.</p>
-                  </div>
-                  <div class="dm-f dm-f-get">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg
-                    ></span>
-                    <h4>You get back</h4>
-                    <p>A detailed profile of each account on your list.</p>
-                  </div>
-                  <div class="dm-f dm-f-yes">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M4 12l5 5L20 6" /></svg
-                    ></span>
-                    <h4>Included</h4>
-                    <p>
-                      A profile for every account you name, built around the
-                      fields you choose.
-                    </p>
-                  </div>
-                  <div class="dm-f dm-f-no">
-                    <span class="dm-fi"
-                      ><svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14M13 6l6 6-6 6" /></svg
-                    ></span>
-                    <h4>Also available</h4>
-                    <p>B2B Data finds new accounts to add.</p>
-                  </div>
-                </div>
-              </details>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section class="dm-sec dm-soft gx" id="improve" aria-labelledby="gx-title">
+  <span id="find" class="gx-anchor"></span>
+  <div class="shell">
+    <div class="dm-head">
+      <h2 id="gx-title">What would you like to do with your data?</h2>
+      <p>Pick your goal to see the matching service. Each service starts from the file you send.</p>
+    </div>
+    <div class="gx-wrap">
+      <div class="gx-list" role="tablist" aria-orientation="vertical" aria-label="Your data goals"><div class="gx-grp" role="presentation"><p class="gx-gl">Fix what you have<span>Records that are valid, consistent and free of repeats.</span></p><button class="gx-tab" type="button" role="tab" id="gx-t-0" data-svc="svc-cleansing" aria-selected="true" aria-controls="gx-p-0" tabindex="0"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" /> <path d="M18 15l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" /></svg></span><span class="gx-gt">Remove duplicate and outdated records</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="gx-tab" type="button" role="tab" id="gx-t-1" data-svc="svc-verification" aria-selected="false" aria-controls="gx-p-1" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /> <path d="M9 12l2 2 4-4" /></svg></span><span class="gx-gt">Confirm every contact detail is valid</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="gx-tab" type="button" role="tab" id="gx-t-2" data-svc="svc-standardization" aria-selected="false" aria-controls="gx-p-2" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M4 6h16M4 10h10M4 14h16M4 18h10" /></svg></span><span class="gx-gt">Give every field one consistent format</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div><div class="gx-grp" role="presentation"><p class="gx-gl">Complete what is missing<span>Add the fields and detail your records are missing.</span></p><button class="gx-tab" type="button" role="tab" id="gx-t-3" data-svc="svc-appending" aria-selected="false" aria-controls="gx-p-3" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M5 3h10l4 4v14H5z" /> <path d="M12 11v6M9 14h6" /></svg></span><span class="gx-gt">Complete the fields in your records</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="gx-tab" type="button" role="tab" id="gx-t-4" data-svc="svc-email-appending" aria-selected="false" aria-controls="gx-p-4" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <rect x="3" y="5" width="18" height="14" rx="2" /> <path d="M3 7l9 7 9-7" /></svg></span><span class="gx-gt">Match emails to your contact records</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="gx-tab" type="button" role="tab" id="gx-t-5" data-svc="svc-enrichment" aria-selected="false" aria-controls="gx-p-5" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 3l9 5-9 5-9-5z" /> <path d="M3 13l9 5 9-5" /></svg></span><span class="gx-gt">Add company and contact detail</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="gx-tab" type="button" role="tab" id="gx-t-6" data-svc="svc-crm-enrichment" aria-selected="false" aria-controls="gx-p-6" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <ellipse cx="12" cy="6" rx="8" ry="3" /> <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /> <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg></span><span class="gx-gt">Fill the gaps in your CRM records</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button class="gx-tab" type="button" role="tab" id="gx-t-7" data-svc="svc-account-profiling" aria-selected="false" aria-controls="gx-p-7" tabindex="-1"><span class="dm-ic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M6 21V4h9v17M15 9h3v12M9 8h3M9 12h3M9 16h3" /></svg></span><span class="gx-gt">Profile your target accounts in depth</span><span class="gx-ch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div>
+        <div class="gx-related"><a class="text-link" href="#svc-licensing">Data Licensing</a><a class="text-link" href="email-marketing-services.html">Email Marketing</a></div>
+      </div>
+      <div class="gx-stage"><article class="gx-pn is-on" role="tabpanel" id="gx-p-0" aria-labelledby="gx-t-0"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" /> <path d="M18 15l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" /></svg></span><div><span class="gx-pill">Fix what you have</span><h3>Data Cleansing</h3><p>Remove duplicate and outdated records</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>Your B2B contact or account list, or a CRM export, as an XLS, CSV or TXT file.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>The same file with repeat records merged out and outdated records removed, so every contact appears once.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Duplicate detection across names, companies and emails, plus removal of records that are out of date.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Data Appending and Data Enrichment add new fields to the cleansed file.</p></div></li></ul><a class="gx-cta" href="data-cleansing-services.html" tabindex="0">Explore Data Cleansing<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-1" aria-labelledby="gx-t-1" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /> <path d="M9 12l2 2 4-4" /></svg></span><div><span class="gx-pill">Fix what you have</span><h3>Data Verification</h3><p>Confirm every contact detail is valid</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>Your B2B contact records, with the emails, phone numbers or addresses you want checked.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>Your records with each checked contact detail confirmed for validity.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Validity checks on the emails, phone numbers and addresses you send.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Data Appending adds the details that are missing.</p></div></li></ul><a class="gx-cta" href="#contact" tabindex="-1">Send your file for Data Verification<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-2" aria-labelledby="gx-t-2" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M4 6h16M4 10h10M4 14h16M4 18h10" /></svg></span><div><span class="gx-pill">Fix what you have</span><h3>Data Standardization</h3><p>Give every field one consistent format</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>A B2B file with mixed formats, spellings and capitalization.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>The same file with names, company names and phone numbers in one consistent format.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Consistent capitalization, company naming and phone formatting across every row.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Data Cleansing removes repeats. Data Enrichment adds detail.</p></div></li></ul><a class="gx-cta" href="#contact" tabindex="-1">Send your file for Data Standardization<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-3" aria-labelledby="gx-t-3" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M5 3h10l4 4v14H5z" /> <path d="M12 11v6M9 14h6" /></svg></span><div><span class="gx-pill">Complete what is missing</span><h3>Data Appending</h3><p>Complete the fields in your records</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>A B2B contact or account list with gaps in its fields.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>The same list with the missing fields added, such as email, phone number or job title.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Matching each record to verified sources and adding the fields you name.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Fields are added where a verified match is found. Data Enrichment adds company detail.</p></div></li></ul><a class="gx-cta" href="#contact" tabindex="-1">Send your file for Data Appending<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-4" aria-labelledby="gx-t-4" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <rect x="3" y="5" width="18" height="14" rx="2" /> <path d="M3 7l9 7 9-7" /></svg></span><div><span class="gx-pill">Complete what is missing</span><h3>Email Appending</h3><p>Match emails to your contact records</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>Business contact records, with a name and company, that have no email address.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>The same records with matched emails added. Unmatched records stay as you sent them.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Matching each contact to a verified business email and adding it to your file.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Data Appending adds other missing fields, such as phone number or job title.</p></div></li></ul><a class="gx-cta" href="#contact" tabindex="-1">Send your file for Email Appending<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-5" aria-labelledby="gx-t-5" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M12 3l9 5-9 5-9-5z" /> <path d="M3 13l9 5 9-5" /></svg></span><div><span class="gx-pill">Complete what is missing</span><h3>Data Enrichment</h3><p>Add company and contact detail</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>A B2B company or contact list.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>The list with firmographic and demographic fields added, such as industry, company size and job function.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Firmographic and demographic fields added to every record, as agreed in scoping.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Data Cleansing tidies the fields you already hold.</p></div></li></ul><a class="gx-cta" href="#contact" tabindex="-1">Send your file for Data Enrichment<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-6" aria-labelledby="gx-t-6" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <ellipse cx="12" cy="6" rx="8" ry="3" /> <path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" /> <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></svg></span><div><span class="gx-pill">Complete what is missing</span><h3>CRM Data Enrichment</h3><p>Fill the gaps in your CRM records</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>Business records exported from your CRM.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>Fuller records, ready to go back into your CRM.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>Fields added to every record in your CRM export, as agreed in scoping.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>Updates made directly inside your CRM can be agreed during scoping.</p></div></li></ul><a class="gx-cta" href="#contact" tabindex="-1">Send your file for CRM Data Enrichment<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article><article class="gx-pn" role="tabpanel" id="gx-p-7" aria-labelledby="gx-t-7" aria-hidden="true"><header class="gx-ph"><span class="gx-pic"><svg viewBox="0 0 24 24" aria-hidden="true"> <path d="M6 21V4h9v17M15 9h3v12M9 8h3M9 12h3M9 16h3" /></svg></span><div><span class="gx-pill">Complete what is missing</span><h3>Account Profiling</h3><p>Profile your target accounts in depth</p></div></header><div class="gx-flow"><div class="gx-box gx-send"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>You send</h4><p>Your list of target business accounts.</p></div><span class="gx-arr" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="gx-box gx-get"><h4><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></svg>You get back</h4><p>A detailed profile of each account on your list.</p></div></div><ul class="gx-more"><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></span><div><h4>Included</h4><p>A profile for every account you name, built around the fields you choose.</p></div></li><li><span class="gx-mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><div><h4>Also available</h4><p>B2B Data finds new accounts to add.</p></div></li></ul><a class="gx-cta" href="account-profiling-services.html" tabindex="-1">Explore Account Profiling<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></article></div>
+    </div>
+  </div>
+</section>
       <section class="dm-sec dm-supply" id="supply">
         <div class="shell">
           <div class="dm-head reveal">
@@ -13413,5 +12841,27 @@
         } else pflowStart();
       })();
     </script>
-  </body>
+  <script>
+(() => {
+  const root = document.getElementById("improve");
+  const tabs = [...root.querySelectorAll(".gx-tab")];
+  const panels = [...root.querySelectorAll(".gx-pn")];
+  const select = (i, focus) => {
+    tabs.forEach((t, n) => { const on = n === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    panels.forEach((p, n) => { const on = n === i; p.classList.toggle("is-on", on); if (on) p.removeAttribute("aria-hidden"); else p.setAttribute("aria-hidden", "true"); p.querySelector(".gx-cta").tabIndex = on ? 0 : -1; });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => select(i));
+    t.addEventListener("keydown", (e) => {
+      const k = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); select((k + tabs.length) % tabs.length, true);
+    });
+  });
+  const go = () => { const m = location.hash.match(/^#(svc-[a-z-]+)$/); if (!m) return; const i = tabs.findIndex((t) => t.dataset.svc === m[1]); if (i > -1) { select(i); root.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); } };
+  addEventListener("hashchange", go); go();
+})();
+</script>
+</body>
 </html>
